@@ -4,23 +4,50 @@ export function LocalBusinessSchema() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    name: 'Net Bots (SMC-Private) Limited',
-    image: 'https://netbots.io/images/netbots-logo-original.avif',
+    name: 'NetBots (SMC-Private) Limited',
+    image: 'https://netbots.io/og-image.jpg',
+    logo: 'https://netbots.io/web-app-manifest-512x512.png',
     '@id': 'https://netbots.io',
     url: 'https://netbots.io',
-    telephone: '+923433757373',
+    telephone: '+923433757372',
+    email: 'info@netbots.io',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '2nd Floor, Shah Plaza, Opp. Pakeeza Bakers, Near Karasmathang Chowk',
       addressLocality: 'Skardu',
       addressRegion: 'Gilgit-Baltistan',
       postalCode: '16100',
-      addressCountry: 'PK'
+      addressCountry: 'PK',
     },
+    location: [
+      {
+        '@type': 'Place',
+        name: 'NetBots Head Office - Skardu',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '2nd Floor, Shah Plaza, Opp. Pakeeza Bakers, Near Karasmathang Chowk',
+          addressLocality: 'Skardu',
+          addressRegion: 'Gilgit-Baltistan',
+          postalCode: '16100',
+          addressCountry: 'PK',
+        },
+      },
+      {
+        '@type': 'Place',
+        name: 'NetBots Regional Branch - Rawalpindi',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Basement, Opp. Shah Plaza, Souq e Idrees Market, Murree Rd',
+          addressLocality: 'Rawalpindi',
+          addressRegion: 'Punjab',
+          addressCountry: 'PK',
+        },
+      },
+    ],
     geo: {
       '@type': 'GeoCoordinates',
       latitude: 35.3023,
-      longitude: 75.6416
+      longitude: 75.6416,
     },
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
@@ -30,11 +57,11 @@ export function LocalBusinessSchema() {
         'Wednesday',
         'Thursday',
         'Friday',
-        'Saturday'
+        'Saturday',
       ],
       opens: '09:00',
-      closes: '18:00'
-    }
+      closes: '18:00',
+    },
   };
 
   return (

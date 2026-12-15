@@ -25,7 +25,7 @@ function isEmailAllowed(email: string | undefined): boolean {
 export function StudioAccessGuard(props: LayoutProps) {
   const currentUser = useCurrentUser();
 
-  // Still loading or not logged in — let Studio handle the login flow
+  // Still loading or not logged in - let Studio handle the login flow
   if (!currentUser) {
     return props.renderDefault(props);
   }
@@ -116,6 +116,6 @@ export function StudioAccessGuard(props: LayoutProps) {
     );
   }
 
-  // Authorized — render the Studio normally
+  // Authorized - render the Studio normally
   return props.renderDefault(props);
 }

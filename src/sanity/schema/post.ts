@@ -89,7 +89,7 @@ export const postSchema = {
       type: 'string',
       title: 'Experience Highlight (E-E-A-T: First-hand Experience)',
       description: 'One-line statement of first-hand experience or case-study result. E.g. "60% faster load time achieved on 3 enterprise clients in 2025."',
-      placeholder: 'e.g. Deployed at scale for 3 Pakistani enterprises — 60% faster load time.',
+      placeholder: 'e.g. Deployed at scale for 3 Pakistani enterprises - 60% faster load time.',
     },
 
     // ─────────────────────────────────────────────────────────────────
@@ -137,7 +137,7 @@ export const postSchema = {
     {
       name: 'faqs',
       type: 'array',
-      title: 'FAQs — Frequently Asked Questions (E-E-A-T: Trustworthiness)',
+      title: 'FAQs - Frequently Asked Questions (E-E-A-T: Trustworthiness)',
       description: 'Rendered at the end of the post. Feeds Google FAQPage structured data schema for rich search snippets.',
       of: [
         {

@@ -2,31 +2,50 @@ import { Metadata } from 'next';
 import HotelSyncClient from './client';
 import { SoftwareApplicationSchema } from '@/components/structured-data/SoftwareApplicationSchema';
 import { BreadcrumbSchema } from '@/components/structured-data/BreadcrumbSchema';
-import { FaqAEO } from '@/components/seo/FaqAEO';
-import { ComparisonTable } from '@/components/seo/ComparisonTable';
+import { FAQPageSchema } from '@/components/structured-data/FAQPageSchema';
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'HotelSync - Best Offline Hotel Management System (PMS) in Pakistan',
-    description: 'HotelSync is a 100% offline desktop property management system for hotels, motels, and guest houses in Pakistan. Features Front Desk, POS, and automated WhatsApp reports.',
-    alternates: {
-      canonical: 'https://netbots.io/products/hotel-sync',
-    },
-    openGraph: {
-      title: 'HotelSync - Best Offline Hotel Management System in Pakistan',
-      description: 'The ultimate offline desktop hotel software (PMS) for remote locations in Pakistan.',
-      url: 'https://netbots.io/products/hotel-sync',
-      images: [
-        {
-          url: 'https://netbots.io/images/hotel-sync/1.avif',
-          width: 1200,
-          height: 630,
-          alt: 'HotelSync Dashboard',
-        },
-      ],
-    },
-  };
-}
+export const metadata: Metadata = {
+  title: 'HotelSync | Best Offline Hotel Management System & PMS Software Pakistan',
+  description: 'HotelSync is a 100% offline-first desktop Property Management System (PMS) and POS for hotels, motels, and guest houses in Pakistan. Features Front Desk, POS, multi-terminal LAN sync, and automated WhatsApp owner reports.',
+  keywords: [
+    'hotel management system pakistan',
+    'best hotel software pakistan',
+    'hotel PMS software offline',
+    'offline hotel software',
+    'hotel billing software POS',
+    'hotel sync desktop software',
+    'hotel channel manager pakistan',
+    'hospitality management software Hunza',
+    'hotel operations software Skardu',
+    'FBR POS hotel software',
+    'NetBots hotel software PMS',
+  ],
+  alternates: {
+    canonical: 'https://netbots.io/products/hotel-sync',
+  },
+  openGraph: {
+    title: 'HotelSync | Best Offline Hotel Management System in Pakistan',
+    description: 'Run front desk, restaurant POS, payroll, and accounting offline. Zero commissions, LAN multi-terminal sync, and automated WhatsApp owner alerts.',
+    url: 'https://netbots.io/products/hotel-sync',
+    siteName: 'NetBots',
+    type: 'website',
+    images: [
+      {
+        url: 'https://netbots.io/images/hotel-sync/1.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'HotelSync Offline PMS Dashboard',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'HotelSync | Best Offline Hotel Management System in Pakistan',
+    description: '100% offline desktop Hotel PMS and POS built for hospitality teams in Skardu, Hunza, and across Pakistan.',
+    creator: '@thenetbots',
+    images: ['https://netbots.io/images/hotel-sync/1.jpg'],
+  },
+};
 
 export default function HotelSyncPage() {
   const faqs = [
@@ -69,30 +88,15 @@ export default function HotelSyncPage() {
         name="HotelSync"
         description="Offline-first desktop Property Management System (PMS) for hotels and guest houses in Pakistan."
         applicationCategory="BusinessApplication"
-        operatingSystem="Windows"
+        operatingSystem="Windows Desktop / LAN"
         url="https://netbots.io/products/hotel-sync"
-        imageUrl="https://netbots.io/images/hotel-sync/1.avif"
+        imageUrl="https://netbots.io/images/hotel-sync/1.jpg"
         offers={{
           price: "4500",
           priceCurrency: "PKR"
         }}
-        aggregateRating={{
-          ratingValue: "4.9",
-          reviewCount: "42"
-        }}
       />
-      
-      {/* We pass the schemas to the DOM, and let the client component render the visual page */}
-      {/* Note: In a real refactor, the FAQ and Comparison Table UI would replace the hardcoded ones inside client.tsx */}
-      <div style={{ display: 'none' }}>
-        <FaqAEO faqs={faqs} />
-        <ComparisonTable 
-          title="HotelSync vs Cloud PMS" 
-          ourProductName="HotelSync" 
-          competitorName="Cloud PMS (e.g. Munshi10)" 
-          features={comparisonFeatures} 
-        />
-      </div>
+      <FAQPageSchema faqs={faqs} />
 
       <HotelSyncClient />
     </>

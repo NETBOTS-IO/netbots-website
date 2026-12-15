@@ -13,7 +13,7 @@
 .heroSection {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 140px 2rem 6rem 2rem;
+  padding: 96px 2rem 2rem 2rem;
 }
 
 .preHeadline {
@@ -22,8 +22,8 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   color: #0052ff;
-  margin-bottom: 1.5rem;
-  padding: 0.5rem 1.25rem;
+  margin-bottom: 0.85rem;
+  padding: 0.45rem 1.15rem;
   background: rgba(0, 82, 255, 0.06);
   border-radius: 30px;
   border: 1px solid rgba(0, 82, 255, 0.12);
@@ -34,7 +34,7 @@
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.1;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.85rem;
 }
 
 .description {
@@ -42,7 +42,7 @@
   color: #475569;
   line-height: 1.65;
   max-width: 640px;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .stackGrid {

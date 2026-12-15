@@ -1,512 +1,469 @@
-'use client';
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Minus } from "lucide-react";
 
-import React, { useState } from 'react';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import styles from './page.module.css';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { GeometricIcon } from '@/components/ui/GeometricIcons';
-import { LeadCaptureModal } from '@/components/lead-capture/LeadCaptureModal';
-import Link from 'next/link';
-import { LocalBusinessSchema } from '@/components/structured-data/LocalBusinessSchema';
-import { FAQPageSchema } from '@/components/structured-data/FAQPageSchema';
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://netbots.io",
+  },
+};
 
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { ClientLogosSlider } from "@/components/site/ClientLogosSlider";
+import { TestimonialsSlider } from "@/components/site/TestimonialsSlider";
+import { BtnArrow, CtaBand, Eyebrow, btn, container } from "@/components/site/ui";
+import { Reveal } from "@/components/ui/Reveal";
+import { FAQPageSchema } from "@/components/structured-data/FAQPageSchema";
+import { LocalBusinessSchema } from "@/components/structured-data/LocalBusinessSchema";
 import {
-  services,
-  stats,
-  successStories,
-  featuredReport,
-  cSuiteBook,
-  partners,
-  blogPosts,
-  faqItems,
-  companyInfo,
-} from '@/lib/content';
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { caseStudies } from "@/content/case-studies";
+import { clients, media } from "@/content/media";
+import { faqs, principles, services, specialties, stats, testimonials } from "@/content/site";
+import { getPosts } from "@/lib/sanity/client";
+import { cn } from "@/lib/utils";
 
-const CLIENT_LOGOS = [
-  { src: '/client-logos/allied.avif', alt: 'Allied Hotel & Resort client partner logo' },
-  { src: '/client-logos/avicena.avif', alt: 'Avicena Medical Institute client partner logo' },
-  { src: '/client-logos/belenia.avif', alt: 'Belenia Luxury Hotel client partner logo' },
-  { src: '/client-logos/blocket.avif', alt: 'Blocket Tech client partner logo' },
-  { src: '/client-logos/bzangmo.avif', alt: 'Bzangmo Hospitality client partner logo' },
-  { src: '/client-logos/dhs.avif', alt: 'DHS Healthcare Services client partner logo' },
-  { src: '/client-logos/ecoutourism.avif', alt: 'Eco Tourism Pakistan client partner logo' },
-  { src: '/client-logos/fjwc.avif', alt: 'FJWC Enterprise client partner logo' },
-  { src: '/client-logos/harriot.avif', alt: 'Harriot Hotel & Suites client partner logo' },
-  { src: '/client-logos/hasansadpara.avif', alt: 'Hasan Sadpara Expedition client partner logo' },
-  { src: '/client-logos/holiday-resort.avif', alt: 'Holiday Resort Skardu client partner logo' },
-  { src: '/client-logos/ilyas.avif', alt: 'Ilyas Trading client partner logo' },
-  { src: '/client-logos/klooma.avif', alt: 'Klooma Digital client partner logo' },
-  { src: '/client-logos/mapseeker.avif', alt: 'Mapseeker GIS Technologies client partner logo' },
-  { src: '/client-logos/mtp.avif', alt: 'MTP Logistics client partner logo' },
-  { src: '/client-logos/nazararesort.avif', alt: 'Nazara Resort client partner logo' },
-  { src: '/client-logos/noregna.avif', alt: 'Noregna Hospitality client partner logo' },
-  { src: '/client-logos/northscape.avif', alt: 'Northscape Adventures client partner logo' },
-  { src: '/client-logos/rinor.avif', alt: 'Rinor Engineering client partner logo' },
-  { src: '/client-logos/rmc.avif', alt: 'RMC Clinical Center client partner logo' },
-  { src: '/client-logos/summit.avif', alt: 'Summit Treks client partner logo' },
-  { src: '/client-logos/tourmaker.avif', alt: 'Tourmaker Travel Agency client partner logo' },
-  { src: '/client-logos/trans-karakoram.avif', alt: 'Trans Karakoram Enterprise client partner logo' },
-  { src: '/client-logos/yakandbullcafe.avif', alt: 'Yak and Bull Cafe client partner logo' },
-  { src: '/client-logos/yham.avif', alt: 'YHAM Foundation client partner logo' },
-  { src: '/client-logos/zamitix.avif', alt: 'Zamitix Global client partner logo' }
-];
+export const revalidate = 300;
 
-export default function Home() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+const legacy = ["Disconnected software", "Manual data entry", "A weak digital footprint"];
+const modern = ["Modern frameworks", "Containerized deployments", "Agentic AI workflows"];
 
-  const extendedPartners = [...partners, ...partners, ...partners];
+export default async function HomePage() {
+  const allPosts = await getPosts().catch(() => []);
+  const [featured, ...otherPosts] = allPosts;
+  const sidePosts = otherPosts.slice(0, 5);
+  const getSlug = (s: string | { current: string } | undefined) => (typeof s === "string" ? s : s?.current ?? "");
 
-  const faqPreview = faqItems.slice(0, 4);
+  const faqSchemaItems = faqs.slice(0, 4).map((f) => ({
+    question: f.q,
+    answer: f.a,
+  }));
 
   return (
-    <main className={styles.main}>
+    <div className="min-h-screen bg-background text-foreground">
       <LocalBusinessSchema />
-      <FAQPageSchema faqs={faqPreview} />
+      <FAQPageSchema faqs={faqSchemaItems} />
       <Header />
 
-      {/* Hero Section */}
-      <section className={styles.hero}>
-        <div className={styles.heroContent}>
-          <motion.span
-            className={styles.preHeadline}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            NET BOTS (SMC-PRIVATE) LIMITED
-          </motion.span>
-
-          <motion.h1
-            className={styles.heroTitle}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-          >
-            Custom Software, AI Automation{' '}
-            <br />& Growth Marketing,{' '}
-            <span className={styles.heroTitleBlue}>Engineered to Scale.</span>
-          </motion.h1>
-
-          <motion.p
-            className={styles.heroSubtitle}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-          >
-            NetBots is a premier B2B software and digital marketing agency based in <strong>Skardu, Gilgit-Baltistan</strong>. We specialize in engineering enterprise-grade <Link href="/services#web-architecture" style={{ textDecoration: 'underline' }}>web platforms</Link>, deploying secure autonomous <Link href="/services#ai-integration" style={{ textDecoration: 'underline' }}>AI agents</Link>, and executing high-ROI <Link href="/services#digital-marketing" style={{ textDecoration: 'underline' }}>growth marketing campaigns</Link>. Our custom software solutions transform traditional operations into measurable, self-improving growth engines for businesses across Pakistan and globally.
-          </motion.p>
-
-          <motion.div
-            className={styles.heroActions}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-          >
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className={styles.heroCta}
-            >
-              Book Your Free Architecture Audit
-            </button>
-            <a href="#approach" className={styles.heroSecondary}>
-              See how it works ↓
-            </a>
-          </motion.div>
-
-          <motion.div
-            className={styles.heroStatsRow}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-          >
-            {stats.map((stat, idx) => (
-              <div key={idx} className={styles.heroStatItem}>
-                <span className={styles.heroStatVal}>{stat.value}</span>
-                <span className={styles.heroStatLabel}>{stat.label}</span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Hero decorative element */}
-        <div className={styles.heroVisual}>
-          <motion.div
-            className={styles.heroOrbOuter}
-            animate={{ rotate: 360 }}
-            transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-          >
-            <div className={styles.heroOrbRing} />
-          </motion.div>
-          <motion.div
-            className={styles.heroOrbInner}
-            animate={{ scale: [1, 1.08, 1] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+      <main>
+        {/* Hero */}
+        <section className="relative isolate flex min-h-[44rem] flex-col text-ink-foreground lg:min-h-[50rem]">
+          <Image
+            src={media.hero}
+            alt="NetBots software engineering and AI architecture studio"
+            fill
+            priority
+            sizes="100vw"
+            className="-z-20 object-cover"
           />
-          <motion.div
-            className={styles.heroOrbDot1}
-            animate={{ y: [0, -15, 0], x: [0, 10, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <motion.div
-            className={styles.heroOrbDot2}
-            animate={{ y: [0, 12, 0], x: [0, -8, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          />
-        </div>
-      </section>
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/60 to-ink/90" />
 
-      {/* Trust Bar */}
-      <section className={styles.trustBar}>
-        <p className={styles.trustText}>{companyInfo.tagline}</p>
-      </section>
-
-      {/* Clients Marquee Segment */}
-      <section style={{ background: '#f8fafc', padding: '3.5rem 0', borderTop: '1px solid rgba(0,0,0,0.05)', borderBottom: '1px solid rgba(0,0,0,0.05)', overflow: 'hidden' }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto 1.5rem auto', padding: '0 2rem' }}>
-          <p style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#64748b', textAlign: 'center', margin: 0 }}>Trusted by Operations & Infrastructure Leaders</p>
-        </div>
-        <div className={styles.marqueeContainer}>
-          <div className={styles.marqueeContent}>
-            {CLIENT_LOGOS.concat(CLIENT_LOGOS, CLIENT_LOGOS).map((client, idx) => (
-              <div key={idx} className={styles.marqueeItem}>
-                <Image
-                  src={client.src}
-                  alt={client.alt}
-                  width={120}
-                  height={42}
-                  sizes="120px"
-                  style={{
-                    objectFit: 'contain',
-                    filter: 'grayscale(100%) opacity(70%)',
-                    transition: 'filter 0.3s',
-                  }}
-                  onMouseOver={(e) => e.currentTarget.style.filter = 'grayscale(0%) opacity(100%)'}
-                  onMouseOut={(e) => e.currentTarget.style.filter = 'grayscale(100%) opacity(70%)'}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section id="services" className={styles.servicesSection}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Our services</h2>
-          <Link href="/services" className={styles.viewAllLink} prefetch={false}>
-            View all services &rarr;
-          </Link>
-        </div>
-
-        <div className={styles.servicesGrid}>
-          {services.map((service, i) => (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-            >
-              <Link href={service.href} className={styles.serviceCard}>
-                <div className={styles.serviceIconWrapper}>
-                  <GeometricIcon type={service.iconType} size={80} />
-                </div>
-                <h3 className={styles.serviceCardTitle}>{service.title}</h3>
-                <p className={styles.serviceCardDesc}>
-                  {service.description}
-                </p>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Stats Banner Section */}
-      <section className={styles.statsSection}>
-        <div className={styles.statsContainer}>
-          <h2 className={styles.statsHeader}>
-            We're committed to lead your digital journey to success
-          </h2>
-          <div className={styles.statsGrid}>
-            {stats.map((stat, i) => (
-              <motion.div
-                key={i}
-                className={styles.statItem}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-              >
-                <div className={styles.statValue}>{stat.value}</div>
-                <div className={styles.statLabel}>{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Problem / Agitate Section */}
-      <section id="approach" className={styles.problemSection}>
-        <div className={styles.problemContainer}>
-          <motion.div
-            className={styles.problemLeft}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <h2 className={styles.problemTitle}>
-              The Real Cost of Outdated Systems
-            </h2>
-            <p className={styles.problemDesc}>
-              Disconnected software, manual data entry, and a weak digital
-              footprint aren't just inconveniences; they're a recurring tax on
-              your revenue. Off-the-shelf tools force your business to bend
-              around their limits instead of the other way around.
-            </p>
-          </motion.div>
-
-          <motion.div
-            className={styles.problemRight}
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            <h2 className={styles.problemTitle}>The NetBots Approach in GB & Beyond</h2>
-            <p className={styles.problemDesc}>
-              We build technology that adapts to <em>you</em>. Serving from Skardu, Gilgit-Baltistan to the rest of the world, we use modern
-              frameworks, containerized deployments, and agentic AI workflows to
-              architect bespoke <Link href="/products" style={{ textDecoration: 'underline' }}>software products</Link> that absorb the operational load, so you
-              get your time back, and your business gets its momentum back.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Success Stories Section */}
-      <section id="success-stories" className={styles.storiesSection}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Results, Not Promises</h2>
-          <Link href="/case-studies" className={styles.viewAllLink} prefetch={false}>
-            View all case studies &rarr;
-          </Link>
-        </div>
-
-        <div className={styles.storiesGrid}>
-          {successStories.map((story, i) => (
-            <motion.div
-              key={story.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-              style={{ height: '100%' }}
-            >
-              <Link href={story.link} className={styles.storyCard}>
-                <div>
-                  <div className={styles.storyCategory}>{story.category}</div>
-                  <h3 className={styles.storyTitle}>{story.title}</h3>
-                  <p className={styles.storyDesc}>{story.description}</p>
-                </div>
-                <div className={styles.storyTags}>
-                  {story.tags.map((tag, tagIdx) => (
-                    <span key={tagIdx} className={styles.storyTag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Highlight / Approach Banner */}
-      <section className={styles.highlightSection}>
-        <motion.div
-          className={styles.highlightContainer}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <span className={styles.highlightTag}>{featuredReport.tag}</span>
-          <h2 className={styles.highlightTitle}>{featuredReport.title}</h2>
-          <p className={styles.highlightDesc}>{featuredReport.description}</p>
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className={styles.highlightButton}
-          >
-            {featuredReport.buttonText}
-          </button>
-        </motion.div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section style={{ maxWidth: '1280px', margin: '6rem auto', padding: '0 2rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <span className={styles.preHeadline}>TESTIMONIALS</span>
-          <h2 style={{ fontSize: '2.5rem', fontWeight: 800, marginTop: '1rem', letterSpacing: '-0.03em' }}>What Our Clients Say</h2>
-          <p style={{ color: '#64748b', fontSize: '1.1rem', maxWidth: '600px', margin: '1rem auto 0 auto', lineHeight: 1.6 }}>
-            Read how we have helped companies automate, scale, and capture markets.
-          </p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }} className={styles.testimonialsGrid}>
-          {[
-            {
-              quote: "NetBots transformed our manual auditing process into an automated, sub-second workspace. Their custom AI agents saved our operations over 30 hours a week.",
-              author: "Hamza Ali",
-              role: "Director of Operations",
-              company: "Apex Global Solutions"
-            },
-            {
-              quote: "The Hotel Sync platform is incredibly responsive. We saw a 40% increase in direct bookings in our first two months of deployment.",
-              author: "Zeeshan Ahmed",
-              role: "General Manager",
-              company: "Karakoram Resorts"
-            },
-            {
-              quote: "Accounta has made financial reconciliation effortless across our multi-currency operations. Highly recommended systems architecture team.",
-              author: "Sara Khan",
-              role: "Chief Financial Officer",
-              company: "Lumina Tech Group"
-            }
-          ].map((item, i) => (
-            <motion.div
-              key={i}
-              style={{ background: '#f8fafc', padding: '2.5rem', borderRadius: '20px', border: '1px solid rgba(0,82,255,0.05)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-            >
-              <p style={{ fontSize: '1rem', color: '#334155', lineHeight: 1.7, fontStyle: 'italic', margin: '0 0 2rem 0', position: 'relative' }}>
-                "{item.quote}"
+          <div className={cn(container, "flex flex-1 flex-col items-center justify-center pt-28 pb-14 text-center")}>
+            <Reveal y={18}>
+              <p className="eyebrow">Enterprise Software · AI Systems · Global Delivery</p>
+              <h1 className="mt-5 max-w-4xl text-4xl leading-[1.1] font-medium sm:text-5xl lg:text-6xl">
+                We Engineer Software &amp; AI Systems That{" "}
+                <span className="text-brand">Multiply Enterprise Revenue.</span>
+              </h1>
+              <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-foreground/85">
+                Trusted by 50+ leadership teams across Pakistan, the UK, Europe, and North America.
+                We replace manual bottlenecks with sub-second web platforms, private AI agents, and
+                predictable growth pipelines, delivered in 4–12 weeks.
               </p>
-              <div>
-                <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.25rem 0' }}>{item.author}</h4>
-                <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0 }}>{item.role}, <span style={{ color: '#0052ff', fontWeight: 600 }}>{item.company}</span></p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Link href="/contact" className={btn.light}>
+                  <BtnArrow />
+                  Book Your Free Architecture Audit
+                </Link>
+                <a href="#approach" className={btn.outline}>
+                  Explore Our Architecture
+                  <ArrowDown className="size-4" aria-hidden="true" />
+                </a>
               </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Partners / Tech Marquee Section */}
-      <section id="partners" className={styles.partnersSection}>
-        <h2 className={styles.partnersTitle}>
-          Industries & Technologies We Specialize In
-        </h2>
-        <div className={styles.marqueeWrapper}>
-          <div className={styles.marqueeRow}>
-            {extendedPartners.map((partner, idx) => (
-              <span key={idx} className={styles.partnerName}>
-                {partner.name}
-              </span>
-            ))}
+            </Reveal>
           </div>
-        </div>
-      </section>
 
-      {/* FAQ Snippet Section */}
-      <section className={styles.faqSection}>
-        <div className={styles.faqContainer}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Frequently Asked Questions</h2>
-            <Link href="/faq" className={styles.viewAllLink} prefetch={false}>
-              See all FAQs &rarr;
+          <div className={cn(container, "pb-9")}>
+            <p className="eyebrow text-ink-foreground/80">
+              Engineering digital infrastructure from Gilgit-Baltistan to global markets.
+            </p>
+          </div>
+        </section>
+
+        {/* The real cost */}
+        <section className="px-2 pt-3 sm:px-4">
+          <div className="rounded-3xl bg-surface">
+            <Reveal className={cn(container, "grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center")}>
+              <div>
+                <Eyebrow>The shift</Eyebrow>
+                <h2 className="mt-4 text-3xl leading-tight font-medium sm:text-4xl lg:text-5xl">
+                  The Real Cost of Outdated Systems
+                </h2>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                  Disconnected software, manual data entry, and a weak digital footprint aren&apos;t just
+                  inconveniences; they&apos;re a recurring tax on your revenue. Off-the-shelf tools force
+                  your business to bend around their limits instead of the other way around.
+                </p>
+              </div>
+
+              <div className="grid overflow-hidden rounded-2xl bg-card shadow-card sm:grid-cols-2">
+                <div className="border-t-4 border-border p-7">
+                  <p className="eyebrow text-muted-foreground">Off-the-shelf tools</p>
+                  <h3 className="mt-4 text-2xl text-muted-foreground">A recurring tax</h3>
+                  <ul className="mt-6 space-y-4 text-muted-foreground">
+                    {legacy.map((item) => (
+                      <li key={item} className="flex gap-3">
+                        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-muted">
+                          <Minus className="size-3" aria-hidden="true" />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="border-t-4 border-brand bg-ink p-7 text-ink-foreground">
+                  <p className="eyebrow text-brand">The NetBots approach</p>
+                  <h3 className="mt-4 text-2xl">Technology that adapts to you</h3>
+                  <ul className="mt-6 space-y-4 text-ink-muted">
+                    {modern.map((item) => (
+                      <li key={item} className="flex gap-3">
+                        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand/20 text-brand">
+                          <Check className="size-3" aria-hidden="true" />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Services */}
+        <section className="px-2 pt-3 sm:px-4">
+          <div className="rounded-3xl bg-surface">
+            <div className={cn(container, "py-14 sm:py-20")}>
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <Eyebrow>Our services</Eyebrow>
+                  <h2 className="mt-4 max-w-3xl text-3xl leading-tight font-medium sm:text-4xl lg:text-5xl">
+                    Comprehensive Software, AI &amp; Marketing Services
+                  </h2>
+                </div>
+                <Link href="/services" className={cn(btn.light, "self-start sm:self-auto")}>
+                  <BtnArrow />
+                  View all services
+                </Link>
+              </div>
+
+              <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+                {services.map((s, idx) => (
+                  <li
+                    key={s.id}
+                    className={cn(
+                      idx < 3
+                        ? "lg:col-span-2"
+                        : idx === 3
+                          ? "lg:col-span-3"
+                          : "sm:col-span-2 lg:col-span-3",
+                    )}
+                  >
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="card-hover group flex h-full flex-col rounded-2xl bg-card p-7 shadow-card"
+                    >
+                      <span className="flex size-12 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
+                        <s.icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <h3 className="mt-6 text-xl font-medium">{s.title}</h3>
+                      <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{s.summary}</p>
+                      <span className="mt-6 flex items-center justify-between text-brand-strong">
+                        Learn more
+                        <span className="flex size-9 items-center justify-center rounded-full bg-brand-soft transition-colors group-hover:bg-brand group-hover:text-brand-foreground">
+                          <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Stats */}
+        <section className="ink-glow mt-3 text-ink-foreground">
+          <Reveal className={cn(container, "py-16 sm:py-24")}>
+            <h2 className="max-w-3xl text-4xl leading-[1.15] font-medium sm:text-5xl">
+              We&apos;re committed to lead your{" "}
+              <span className="text-brand">digital journey to success</span>
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted">
+              Our custom software solutions transform traditional operations into measurable,
+              self-improving growth engines for businesses across Pakistan and globally.
+            </p>
+            <dl className="mt-12 grid grid-cols-2 gap-y-10 lg:grid-cols-4">
+              {stats.map((s, i) => (
+                <div
+                  key={s.label}
+                  className={cn("flex flex-col-reverse", i > 0 && "lg:border-l lg:border-ink-border lg:pl-8")}
+                >
+                  <dt className="eyebrow mt-4 text-ink-muted">{s.label}</dt>
+                  <dd className="font-display text-5xl sm:text-6xl">
+                    {s.value}
+                    <span className="text-brand">{s.suffix}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </section>
+
+        {/* Clients - Uniform normalized slider */}
+        <section className={cn(container, "py-16 sm:py-24")}>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <Eyebrow>Selected clients</Eyebrow>
+              <h2 className="mt-4 text-3xl leading-tight font-medium sm:text-4xl">
+                Trusted by Operations &amp; Infrastructure Leaders
+              </h2>
+            </div>
+            <p className="max-w-md text-sm text-muted-foreground">
+              26+ organizations across hospitality, healthcare, logistics, and enterprise tech rely on NetBots systems.
+            </p>
+          </div>
+
+          <ClientLogosSlider clients={clients} />
+        </section>
+
+        {/* Case studies */}
+        <section className={cn(container, "pb-16 sm:pb-24")}>
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <Eyebrow>Case studies</Eyebrow>
+              <h2 className="mt-4 text-3xl leading-tight font-medium sm:text-4xl lg:text-5xl">
+                Results, Not Promises
+              </h2>
+            </div>
+            <Link href="/portfolio" className={cn(btn.dark, "self-start sm:self-auto")}>
+              <BtnArrow />
+              View all case studies
             </Link>
           </div>
 
-          <div className={styles.faqGrid}>
-            {faqPreview.map((item, i) => (
-              <motion.div
-                key={i}
-                className={styles.faqCard}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-              >
-                <h4 className={styles.faqQuestion}>{item.question}</h4>
-                <p className={styles.faqAnswer}>{item.answer}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Conversations / Blog Section */}
-      <section className={styles.blogSection}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>
-            Conversations that go beyond the code
-          </h2>
-          <Link href="/case-studies" className={styles.viewAllLink} prefetch={false}>
-            Read more &rarr;
-          </Link>
-        </div>
-
-        <div className={styles.blogGrid}>
-          {blogPosts.map((post, i) => (
-            <motion.div
-              key={post.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-            >
-              <Link href={post.link} className={styles.blogCard}>
-                <div>
-                  <div className={styles.blogCategoryRow}>
-                    <span className={styles.blogCategory}>
-                      {post.category}
+          <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+            {caseStudies.map((c) => (
+              <li key={c.id}>
+                <Link
+                  href={`/portfolio#${c.id}`}
+                  className="card-hover group flex h-full flex-col overflow-hidden rounded-3xl bg-ink text-ink-foreground"
+                >
+                  <div className="relative aspect-2/1 overflow-hidden">
+                    <Image
+                      src={c.image}
+                      alt={c.imageAlt}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="eyebrow absolute top-4 left-4 rounded-full bg-ink/75 px-3 py-1.5 text-xs backdrop-blur-sm">
+                      {c.industry}
                     </span>
-                    <span>{post.readTime}</span>
                   </div>
-                  <h3 className={styles.blogTitle}>{post.title}</h3>
-                </div>
-                <div className={styles.blogReadMore}>Read Article &rarr;</div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className="text-xl leading-snug">{c.title}</h3>
+                    <p className="eyebrow mt-5 text-xs text-ink-muted">{c.tags.slice(0, 3).join(" · ")}</p>
+                    <span className="mt-auto flex items-center justify-between border-t border-ink-border pt-6 font-mono text-sm">
+                      <span>Read the case study</span>
+                      <span className="flex size-11 items-center justify-center rounded-full bg-brand text-brand-foreground">
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      {/* Final CTA Band */}
-      <section className={styles.finalCtaSection}>
-        <motion.div
-          className={styles.finalCtaContainer}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <h2 className={styles.finalCtaTitle}>
-            {cSuiteBook.title}
-          </h2>
-          <p className={styles.finalCtaDesc}>
-            {cSuiteBook.description}
-          </p>
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className={styles.heroCta}
-          >
-            {cSuiteBook.buttonText}
-          </button>
-        </motion.div>
-      </section>
+        {/* Testimonials Slider */}
+        <section className="px-2 sm:px-4">
+          <div className="ink-glow rounded-3xl text-ink-foreground">
+            <Reveal className={cn(container, "py-14 sm:py-20")}>
+              <p className="eyebrow text-ink-muted">Testimonials</p>
+              <h2 className="mt-4 text-3xl leading-tight font-medium sm:text-4xl lg:text-5xl">
+                What Our Clients Say
+              </h2>
+              <p className="mt-4 max-w-xl text-lg text-ink-muted">
+                Read how we have helped regional and international teams automate, scale, and capture markets.
+              </p>
+              <TestimonialsSlider testimonials={testimonials} />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Approach */}
+        <section id="approach" className="scroll-mt-24 px-2 pt-3 sm:px-4">
+          <div className="ink-glow rounded-3xl text-ink-foreground">
+            <div className={cn(container, "py-14 sm:py-20")}>
+              <p className="eyebrow text-ink-muted">The NetBots approach</p>
+              <div className="mt-4 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-3xl">
+                  <h2 className="text-3xl leading-tight font-medium sm:text-4xl lg:text-5xl">
+                    Technology That Adapts to You,{" "}
+                    <span className="text-brand">Not the Other Way Around</span>
+                  </h2>
+                  <p className="mt-5 text-lg leading-relaxed text-ink-muted">
+                    Using modern frameworks, containerized deployments, and agentic AI workflows, we
+                    architect bespoke systems that absorb the operational load, so you get your time
+                    back and your business gets its momentum back.
+                  </p>
+                </div>
+                <Link href="/about" className={cn(btn.light, "self-start lg:self-auto")}>
+                  <BtnArrow />
+                  How we think
+                </Link>
+              </div>
+
+              <ul className="mt-12 grid gap-5 lg:grid-cols-3">
+                {principles.map((p, i) => (
+                  <li key={p.title} className="card-hover rounded-2xl border border-ink-border bg-ink-raised/60 p-7">
+                    <p className="font-mono text-brand">0{i + 1}</p>
+                    <h3 className="mt-4 text-xl">{p.title}</h3>
+                    <p className="mt-3 leading-relaxed text-ink-muted">{p.text}</p>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-12 border-t border-ink-border pt-8">
+                <p className="eyebrow text-ink-muted">Industries &amp; technologies we specialize in</p>
+                <ul className="mt-5 flex flex-wrap gap-3">
+                  {specialties.map((s) => (
+                    <li key={s} className="rounded-xl border border-ink-border px-4 py-2.5">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Blog (Live from Sanity) */}
+        <section className={cn(container, "py-16 sm:py-24")}>
+          <div className="flex items-end justify-between gap-6 border-b-2 border-foreground pb-6">
+            <div>
+              <Eyebrow>Engineering insights</Eyebrow>
+              <h2 className="mt-4 text-3xl leading-tight font-medium sm:text-4xl lg:text-5xl">
+                Conversations that go beyond the code
+              </h2>
+            </div>
+            <Link href="/blog" className="hidden shrink-0 items-center gap-2 font-medium text-primary hover:text-brand-strong sm:inline-flex">
+              All blogs <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-12 lg:grid-cols-2">
+            {featured ? (
+              <Link href={`/blog/${getSlug(featured.slug)}`} className="group block">
+                <div className="rounded-2xl bg-ink p-8 text-ink-foreground">
+                  <div className="flex justify-between border-b border-ink-border pb-4 font-mono text-xs tracking-widest text-ink-muted uppercase">
+                    <span>{featured.category}</span>
+                    <span>No. 01</span>
+                  </div>
+                  <p className="mt-8 font-display text-3xl leading-tight font-medium sm:text-4xl">
+                    {featured.title}
+                  </p>
+                  <div className="mt-6 h-px w-28 bg-brand" />
+                  <p className="mt-8 border-t border-ink-border pt-5 font-mono text-xs tracking-widest text-ink-muted uppercase">
+                    {featured.tags?.slice(0, 3).join(" · ") || "Engineering · Architecture · AI"}
+                  </p>
+                </div>
+                <p className="mt-6 font-mono text-sm text-muted-foreground">
+                  <span className="tracking-widest text-brand-strong uppercase">Featured insight</span>
+                  {"  ·  "}
+                  {featured.publishedAt ? new Date(featured.publishedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""}
+                  {featured.estimatedReadTime ? ` · ${featured.estimatedReadTime}` : ""}
+                </p>
+                <h3 className="mt-3 text-2xl leading-snug group-hover:text-brand-strong sm:text-3xl">
+                  {featured.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{featured.excerpt}</p>
+                {featured.author?.name ? (
+                  <p className="mt-4 text-muted-foreground">
+                    Written by <span className="font-semibold text-foreground">{featured.author.name}</span> · NetBots
+                  </p>
+                ) : null}
+              </Link>
+            ) : null}
+
+            <ol className="divide-y divide-border lg:pt-2">
+              {sidePosts.map((post, i) => {
+                const slug = getSlug(post.slug);
+                return (
+                <li key={post._id || slug}>
+                  <Link href={`/blog/${slug}`} className="group flex gap-5 py-6">
+                    <span className="pt-1 font-mono text-sm text-muted-foreground">0{i + 1}</span>
+                    <span className="min-w-0">
+                      <span className="block font-display text-xl leading-snug group-hover:text-brand-strong">
+                        {post.title}
+                      </span>
+                      <span className="mt-2 block font-mono text-sm text-muted-foreground">
+                        {post.category}
+                        {post.estimatedReadTime ? ` · ${post.estimatedReadTime}` : ""}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="px-2 sm:px-4">
+          <div className="rounded-3xl bg-surface">
+            <div className={cn(container, "grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.3fr]")}>
+              <div>
+                <Eyebrow>FAQ</Eyebrow>
+                <h2 className="mt-4 text-3xl leading-tight font-medium sm:text-4xl lg:text-5xl">
+                  Frequently Asked Questions
+                </h2>
+                <Link href="/faq" className="mt-7 inline-flex items-center gap-2 font-medium text-primary hover:text-brand-strong">
+                  See all FAQs <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <Accordion type="single" collapsible className="rounded-2xl bg-card px-6 shadow-card">
+                {faqs.slice(0, 4).map((f) => (
+                  <AccordionItem key={f.q} value={f.q}>
+                    <AccordionTrigger className="py-5 text-left font-display text-lg font-normal">
+                      {f.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-base leading-relaxed text-muted-foreground">
+                      {f.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </div>
+        </section>
+
+        <CtaBand
+          title="Ready to Architect Your Next Phase of Growth?"
+          text="Book a free, no-obligation technical audit. We'll map your current stack, flag the leaks, and show you exactly where automation and better architecture will pay for itself."
+        />
+      </main>
 
       <Footer />
-
-      <LeadCaptureModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
-    </main>
+    </div>
   );
 }

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: 'NetBots',
     images: [
       {
-        url: 'https://netbots.io/images/founder-lab/the-founder-lab-poster.avif',
+        url: 'https://netbots.io/images/founder-lab/the-founder-lab-poster.jpg',
         width: 1080,
         height: 1080,
         alt: 'The Founder Lab 21-Day Masterclass Poster - NetBots',
@@ -49,8 +49,8 @@ export const metadata: Metadata = {
     title: 'The Founder Lab: 21-Day Masterclass by Saqlain Shah | NetBots',
     description:
       'Build the company. Not just the resume. 21-day masterclass on Development, Automation, Sales & Leadership. On-site & Online.',
-    images: ['https://netbots.io/images/founder-lab/the-founder-lab-poster.avif'],
-    creator: '@netbotsio',
+    images: ['https://netbots.io/images/founder-lab/the-founder-lab-poster.jpg'],
+    creator: '@thenetbots',
   },
   robots: {
     index: true,
@@ -83,7 +83,7 @@ export default function FounderLabLayout({
       name: 'NetBots (SMC-Private) Limited',
       sameAs: 'https://netbots.io',
       url: 'https://netbots.io',
-      logo: 'https://netbots.io/images/netbots-logo-original.avif',
+      logo: 'https://netbots.io/web-app-manifest-512x512.png',
       address: {
         '@type': 'PostalAddress',
         streetAddress: '2nd Floor, Shah Plaza, Opp. Pakeeza Bakers, Near Karasmathang Chowk',

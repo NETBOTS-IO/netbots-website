@@ -1,77 +1,137 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { navigation } from '@/lib/content';
-import { LeadCaptureModal } from '@/components/lead-capture/LeadCaptureModal';
-import styles from './Header.module.css';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import { media } from "@/content/media";
+import { cn } from "@/lib/utils";
+import { BtnArrow, btn, container } from "@/components/site/ui";
+
+const nav = [
+  { href: "/services", label: "Services" },
+  { href: "/products", label: "Products" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/training", label: "Training" },
+  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
+] as const;
 
 export function Header() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  const darkHeroRoutes = new Set([
+    "/",
+    "/about",
+    "/services",
+    "/products",
+    "/products/hotel-sync",
+    "/products/hotel-sync/privacy",
+    "/products/hotel-sync/terms",
+    "/products/synapse-os",
+    "/portfolio",
+    "/blog",
+    "/careers",
+    "/faq",
+    "/contact",
+    "/training",
+    "/register/the-founder-lab-masterclass",
+    "/privacy",
+    "/terms",
+    "/refund",
+    "/cookies",
+    "/sitemap",
+  ]);
+  const hasDarkHero = darkHeroRoutes.has(pathname) || (pathname.startsWith("/services/") && pathname.split("/").length === 3);
+  const isLightTopPage = !hasDarkHero;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <>
-      <header className={styles.header}>
-        <div className={styles.navContainer}>
-          <Link href="/" className={styles.logo} style={{ display: 'flex', alignItems: 'center' }}>
-            <Image src="/images/netbots-logo-original.avif" alt="NetBots — Software Engineering, AI Automation & Growth Marketing Agency" width={120} height={36} style={{ objectFit: 'contain' }} priority />
-          </Link>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 text-ink-foreground transition-colors duration-300",
+        scrolled || open || isLightTopPage ? "bg-ink/95 shadow-sm backdrop-blur-md" : "bg-transparent",
+      )}
+    >
+      <div className={cn(container, "flex h-20 items-center justify-between gap-6")}>
+        <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
+          <img
+            src={media.logo}
+            alt="NetBots - Custom Software, AI Automation & Growth Marketing"
+            width={160}
+            height={42}
+            className="h-9 w-auto brightness-0 invert"
+          />
+        </Link>
 
-          <nav className={`${styles.nav} ${mobileMenuOpen ? styles.navActive : ''}`}>
-            {navigation.header.map((item, index) => (
+        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
+          {nav.map((item) => {
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
               <Link
-                key={index}
+                key={item.href}
                 href={item.href}
-                className={styles.navLink}
-                onClick={() => setMobileMenuOpen(false)}
+                className={cn(
+                  "text-[0.975rem] transition-colors hover:text-brand",
+                  active ? "text-brand" : "text-ink-foreground/90",
+                )}
               >
                 {item.label}
               </Link>
-            ))}
-            <Link
-              href="/contact"
-              className={styles.mobileContact}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Contact
-            </Link>
-            <button
-              onClick={() => {
-                setIsModalOpen(true);
-                setMobileMenuOpen(false);
-              }}
-              className={styles.mobileCta}
-            >
-              Book Your Free Audit
-            </button>
-          </nav>
+            );
+          })}
+        </nav>
 
-          <div className={styles.rightSection}>
-            <Link href="/contact" className={styles.contactLink}>
-              Contact
-            </Link>
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className={styles.ctaButton}
-            >
-              Book Your Free Audit
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={styles.hamburger}
-              aria-label="Toggle menu"
-            >
-              <span className={`${styles.bar} ${mobileMenuOpen ? styles.barOpen : ''}`} />
-              <span className={`${styles.bar} ${mobileMenuOpen ? styles.barOpen : ''}`} />
-              <span className={`${styles.bar} ${mobileMenuOpen ? styles.barOpen : ''}`} />
-            </button>
-          </div>
+        <div className="flex items-center gap-3">
+          <Link href="/contact" className={cn(btn.light, "hidden sm:inline-flex")}>
+            <BtnArrow />
+            Contact Us
+          </Link>
+          <button
+            type="button"
+            className="inline-flex size-11 items-center justify-center rounded-xl border border-ink-border lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
         </div>
-      </header>
+      </div>
 
-      <LeadCaptureModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-    </>
+      {open ? (
+        <nav aria-label="Mobile" className="border-t border-ink-border bg-ink/98 lg:hidden">
+          <div className={cn(container, "flex flex-col py-4")}>
+            {nav.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn("py-3 text-lg transition-colors", active && "text-brand")}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link href="/contact" className={cn(btn.light, "mt-3")} onClick={() => setOpen(false)}>
+              <BtnArrow />
+              Contact Us
+            </Link>
+          </div>
+        </nav>
+      ) : null}
+    </header>
   );
 }

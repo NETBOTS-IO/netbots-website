@@ -85,7 +85,7 @@ export async function getPostSlugs(): Promise<PostSlugEntry[]> {
     const entries = await sanityClient.fetch<PostSlugEntry[]>(
       postSlugsQuery,
       {},
-      // Revalidate every hour — sitemap rebuilds automatically when new posts are published.
+      // Revalidate every hour - sitemap rebuilds automatically when new posts are published.
       // For instant updates on publish, set up a Sanity webhook to /api/revalidate.
       { next: { revalidate: 3600 } }
     );

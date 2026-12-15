@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from 'next/server';
  *
  * Called by a Sanity webhook when a post is created/updated/deleted.
  * Instantly busts the sitemap and blog page cache so the new post
- * appears immediately — no waiting for the 1-hour revalidate interval.
+ * appears immediately - no waiting for the 1-hour revalidate interval.
  *
  * HOW TO SET UP THE SANITY WEBHOOK:
  * 1. Go to https://sanity.io/manage → your project → API → Webhooks
@@ -19,7 +19,7 @@ import { NextRequest, NextResponse } from 'next/server';
  * 3. Save. Publishing a blog post will now instantly update the live site.
  */
 
-// Next.js 16: revalidateTag requires (tag, profile) — pass empty CacheLifeConfig
+// Next.js 16: revalidateTag requires (tag, profile) - pass empty CacheLifeConfig
 const CACHE_PROFILE = {};
 
 function revalidateAll(slug?: string | null) {
@@ -30,12 +30,21 @@ function revalidateAll(slug?: string | null) {
   revalidateTag('post-slugs', CACHE_PROFILE);
 }
 
-export async function POST(request: NextRequest) {
-  const secret = request.nextUrl.searchParams.get('secret');
+function isRevalidateAuthorized(request: NextRequest): boolean {
   const expectedSecret = process.env.SANITY_REVALIDATE_SECRET;
+  if (!expectedSecret) {
+    return process.env.NODE_ENV === 'development';
+  }
+  const headerSecret =
+    request.headers.get('x-revalidate-secret') ||
+    request.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
+  const querySecret = request.nextUrl.searchParams.get('secret');
+  return headerSecret === expectedSecret || querySecret === expectedSecret;
+}
 
-  if (expectedSecret && secret !== expectedSecret) {
-    return NextResponse.json({ message: 'Invalid secret' }, { status: 401 });
+export async function POST(request: NextRequest) {
+  if (!isRevalidateAuthorized(request)) {
+    return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
   }
 
   try {
@@ -56,13 +65,9 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// GET for manual testing: /api/revalidate?secret=YOUR_SECRET
 export async function GET(request: NextRequest) {
-  const secret = request.nextUrl.searchParams.get('secret');
-  const expectedSecret = process.env.SANITY_REVALIDATE_SECRET;
-
-  if (expectedSecret && secret !== expectedSecret) {
-    return NextResponse.json({ message: 'Invalid secret' }, { status: 401 });
+  if (!isRevalidateAuthorized(request)) {
+    return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
   }
 
   revalidateAll();

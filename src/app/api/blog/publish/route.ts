@@ -3,11 +3,11 @@ import { createClient } from '@sanity/client';
 import { revalidatePath, revalidateTag } from 'next/cache';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CORS Headers — attached to EVERY response so local PC scripts never get
+// CORS Headers - attached to EVERY response so local PC scripts never get
 // blocked regardless of protocol (HTTP or HTTPS) or origin.
 // ─────────────────────────────────────────────────────────────────────────────
 const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': 'https://netbots.io',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-API-KEY, x-api-key, Accept',
   'Access-Control-Max-Age': '86400',
@@ -22,7 +22,7 @@ function corsResponse(body: any, init: ResponseInit = {}) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Sanity write client (server-side only — uses write token)
+// Sanity write client (server-side only - uses write token)
 // ─────────────────────────────────────────────────────────────────────────────
 const sanityWriteClient = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'utkskkc8',
@@ -127,30 +127,25 @@ function markdownToPortableText(paragraphs: string[]): any[] {
   return body;
 }
 
-/** Validate API key from multiple accepted locations */
+/** Validate API key from header locations only (fail-closed in production) */
 function isAuthorized(request: NextRequest): boolean {
   const apiKey = process.env.BLOG_API_KEY;
 
-  // In development with no key configured — allow open access
-  if (!apiKey) return true;
+  if (!apiKey) {
+    return process.env.NODE_ENV === 'development';
+  }
 
-  // Check x-api-key header (lowercase or uppercase)
   const xApiKey = request.headers.get('x-api-key') || request.headers.get('X-API-KEY');
   if (xApiKey === apiKey) return true;
 
-  // Check Authorization: Bearer <token>
   const authHeader = request.headers.get('Authorization') || request.headers.get('authorization');
   if (authHeader && authHeader.startsWith('Bearer ') && authHeader.slice(7) === apiKey) return true;
-
-  // Check ?apiKey= query param (for quick testing)
-  const queryKey = request.nextUrl.searchParams.get('apiKey');
-  if (queryKey === apiKey) return true;
 
   return false;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// OPTIONS — Preflight handler (browser CORS preflight from fetch/axios)
+// OPTIONS - Preflight handler (browser CORS preflight from fetch/axios)
 // ─────────────────────────────────────────────────────────────────────────────
 export async function OPTIONS() {
   return new NextResponse(null, {
@@ -160,7 +155,7 @@ export async function OPTIONS() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// GET — Self-documenting schema (health check + field reference)
+// GET - Self-documenting schema (health check + field reference)
 // ─────────────────────────────────────────────────────────────────────────────
 export async function GET(request: NextRequest) {
   // Optionally protect GET docs endpoint too
@@ -178,58 +173,57 @@ export async function GET(request: NextRequest) {
       methods: [
         'Header: x-api-key: <BLOG_API_KEY>',
         'Header: Authorization: Bearer <BLOG_API_KEY>',
-        'Query: ?apiKey=<BLOG_API_KEY>',
       ],
       note: 'Set BLOG_API_KEY in your .env file. Use the same value in your local automation scripts.',
     },
     fields: {
       required: {
-        title: 'string — Article title (max 100 chars). Slug is auto-generated from this.',
-        excerpt: 'string — Short excerpt / meta description (max 200 chars).',
-        category: "string — One of: 'Web Architecture' | 'AI & Automation' | 'Tech Entrepreneurship' | 'Cloud & DevOps' | 'Design & UI/UX'",
-        paragraphs: "string[] — Article content. Supports Markdown: '## ' for H2, '### ' for H3, '> ' for blockquote, '- ' for bullets, '1. ' for numbered lists.",
+        title: 'string - Article title (max 100 chars). Slug is auto-generated from this.',
+        excerpt: 'string - Short excerpt / meta description (max 200 chars).',
+        category: "string - One of: 'Web Architecture' | 'AI & Automation' | 'Tech Entrepreneurship' | 'Cloud & DevOps' | 'Design & UI/UX'",
+        paragraphs: "string[] - Article content. Supports Markdown: '## ' for H2, '### ' for H3, '> ' for blockquote, '- ' for bullets, '1. ' for numbered lists.",
       },
       optional: {
-        slug: 'string — Custom URL slug. Auto-generated from title if omitted.',
-        draft: 'boolean — Save as Sanity draft (default: true). Set to false to publish immediately. Drafts are invisible on the live site until published from Sanity Studio.',
-        tags: 'string[] — 3-5 keyword tags.',
-        estimatedReadTime: "string — e.g. '7 min read'. Auto-computed if omitted.",
-        featured: 'boolean — Feature this article in the homepage hero banner.',
-        coverImageUrl: 'string — External cover image URL (Unsplash, Cloudinary, etc).',
-        publishedAt: 'string — ISO 8601 datetime. Defaults to now.',
-        authorRef: "string — Sanity author document _id. Defaults to 'author-saqlain-shah'.",
-        youtubeUrl: 'string — YouTube video URL to embed in the article body.',
-        youtubeTitle: 'string — Title for the embedded YouTube video.',
+        slug: 'string - Custom URL slug. Auto-generated from title if omitted.',
+        draft: 'boolean - Save as Sanity draft (default: true). Set to false to publish immediately. Drafts are invisible on the live site until published from Sanity Studio.',
+        tags: 'string[] - 3-5 keyword tags.',
+        estimatedReadTime: "string - e.g. '7 min read'. Auto-computed if omitted.",
+        featured: 'boolean - Feature this article in the homepage hero banner.',
+        coverImageUrl: 'string - External cover image URL (Unsplash, Cloudinary, etc).',
+        publishedAt: 'string - ISO 8601 datetime. Defaults to now.',
+        authorRef: "string - Sanity author document _id. Defaults to 'author-saqlain-shah'.",
+        youtubeUrl: 'string - YouTube video URL to embed in the article body.',
+        youtubeTitle: 'string - Title for the embedded YouTube video.',
         seo: {
-          metaTitle: 'string — Override meta title.',
-          metaDescription: 'string — Override meta description.',
-          keywords: 'string[] — SEO keywords array.',
+          metaTitle: 'string - Override meta title.',
+          metaDescription: 'string - Override meta description.',
+          keywords: 'string[] - SEO keywords array.',
         },
         // ── E-E-A-T Fields ────────────────────────────────────────────────
-        'eeat.keyTakeaways': 'string[] — [EXPERIENCE] Key bullet-point learnings. Shown as a TL;DR box.',
-        'eeat.experienceHighlight': 'string — [EXPERIENCE] First-hand case study result (e.g. "60% faster load time").',
+        'eeat.keyTakeaways': 'string[] - [EXPERIENCE] Key bullet-point learnings. Shown as a TL;DR box.',
+        'eeat.experienceHighlight': 'string - [EXPERIENCE] First-hand case study result (e.g. "60% faster load time").',
         'eeat.reviewedBy': {
           description: '[EXPERTISE] Technical reviewer who fact-checked this article.',
           name: 'string',
           role: 'string',
           bio: 'string',
-          credentials: 'string — e.g. "AWS Certified Solutions Architect"',
-          linkedIn: 'string — LinkedIn profile URL.',
-          avatarUrl: 'string — Avatar image URL.',
+          credentials: 'string - e.g. "AWS Certified Solutions Architect"',
+          linkedIn: 'string - LinkedIn profile URL.',
+          avatarUrl: 'string - Avatar image URL.',
         },
         'eeat.citations': {
           description: '[AUTHORITATIVENESS] Array of authoritative sources.',
           _each: { title: 'string', url: 'string', publisher: 'string', year: 'string' },
         },
         'eeat.faqs': {
-          description: '[TRUSTWORTHINESS] FAQs — rendered at end of post and feed Google FAQPage schema.',
+          description: '[TRUSTWORTHINESS] FAQs - rendered at end of post and feed Google FAQPage schema.',
           _each: { question: 'string', answer: 'string' },
         },
-        'eeat.lastReviewedAt': 'string — [TRUSTWORTHINESS] ISO 8601 datetime of last content review.',
+        'eeat.lastReviewedAt': 'string - [TRUSTWORTHINESS] ISO 8601 datetime of last content review.',
       },
     },
     examplePayload: {
-      title: 'How AI Automation Is Transforming Small Businesses in Pakistan — 2026 Guide',
+      title: 'How AI Automation Is Transforming Small Businesses in Pakistan - 2026 Guide',
       excerpt: 'Discover how small businesses in Skardu and across Pakistan are using AI automation tools to cut costs, boost revenue, and compete globally. A NetBots 2026 guide.',
       category: 'AI & Automation',
       tags: ['AI Automation', 'Pakistan', 'Small Business', 'NetBots', 'Skardu'],
@@ -248,9 +242,9 @@ export async function GET(request: NextRequest) {
           'No-code AI integrations are now accessible even for startups.',
           'NetBots has deployed 5+ AI workflows for local businesses in 2025.',
         ],
-        experienceHighlight: 'Deployed RAG-based customer support for a Skardu hospitality chain — 70% reduction in support tickets.',
+        experienceHighlight: 'Deployed RAG-based customer support for a Skardu hospitality chain - 70% reduction in support tickets.',
         reviewedBy: {
-          name: 'Saqlain Shah',
+          name: 'Syed Saqlain Abbas',
           role: 'Founder & CEO, NetBots',
           credentials: 'Full-Stack Engineer, AI Systems Architect',
           linkedIn: 'https://www.linkedin.com/in/syedsaqlainabbas110',
@@ -269,7 +263,7 @@ export async function GET(request: NextRequest) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// POST — Main Blog Publishing Handler
+// POST - Main Blog Publishing Handler
 // ─────────────────────────────────────────────────────────────────────────────
 export async function POST(request: NextRequest) {
   // 0. Auth check
@@ -310,7 +304,7 @@ export async function POST(request: NextRequest) {
 
   // 2. Derive slug
   const slug = body.slug ? slugify(body.slug) : slugify(title);
-  // Sanity draft convention: prefix _id with 'drafts.' — keeps document
+  // Sanity draft convention: prefix _id with 'drafts.' - keeps document
   // invisible on the live site until explicitly published from Sanity Studio.
   const saveAsDraft = body.draft !== false; // default = true (draft)
   const baseDocId = `post-${slug}`;
@@ -340,7 +334,7 @@ export async function POST(request: NextRequest) {
     _type: 'post',
     title: title.trim(),
     slug: { _type: 'slug', current: slug },
-    // Draft: do NOT set publishedAt — Studio shows it as unpublished
+    // Draft: do NOT set publishedAt - Studio shows it as unpublished
     // Publish: set publishedAt so it sorts correctly on the live blog
     ...(saveAsDraft ? {} : { publishedAt: body.publishedAt || new Date().toISOString() }),
     excerpt: excerpt.trim().slice(0, 200),

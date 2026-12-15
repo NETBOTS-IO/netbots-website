@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 /**
- * proxy.ts — Next.js 16 proxy convention (replaces middleware.ts)
+ * proxy.ts - Next.js 16 proxy convention (replaces middleware.ts)
  *
  * Handles:
  * 1. www → non-www canonical redirect (production only, netbots.io domain only)

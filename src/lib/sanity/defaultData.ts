@@ -80,7 +80,7 @@ export const fallbackPosts: BlogPost[] = [
           {
             _key: 'c4',
             _type: 'span',
-            text: 'Server-Side Rendering is not just an SEO tactic—it is the bedrock of fast, accessible, and globally competitive web engineering.',
+            text: 'Server-Side Rendering is not just an SEO tactic, it is the bedrock of fast, accessible, and globally competitive web engineering.',
           },
         ],
       },
@@ -355,7 +355,7 @@ export const fallbackPosts: BlogPost[] = [
           {
             _key: 'c3',
             _type: 'span',
-            text: 'When you bill hourly, your incentives are misaligned with your client. If you are efficient and solve a problem in 2 hours instead of 20, you make 10x less money! Value-based pricing anchors your fee to the economic outcome you create for the client—not the time you spend typing.',
+            text: 'When you bill hourly, your incentives are misaligned with your client. If you are efficient and solve a problem in 2 hours instead of 20, you make 10x less money! Value-based pricing anchors your fee to the economic outcome you create for the client, not the time you spend typing.',
           },
         ],
       },

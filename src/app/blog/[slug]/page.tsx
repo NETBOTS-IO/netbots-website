@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const featuredImg =
     (post.mainImage ? urlForImage(post.mainImage) : null) ||
     post.mainImageUrl ||
-    'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80';
+    'https://netbots.io/og-image.jpg';
   const imageUrl = featuredImg || '';
 
   return {
@@ -61,9 +61,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: 'NetBots',
       type: 'article',
       publishedTime: post.publishedAt,
-      // modifiedTime: signals content freshness to Google — uses _updatedAt from Sanity
+      // modifiedTime: signals content freshness to Google - uses _updatedAt from Sanity
       modifiedTime: (post as any)._updatedAt || post.publishedAt,
-      authors: [post.author?.name || 'Saqlain Shah'],
+      authors: [post.author?.name || 'Syed Saqlain Abbas'],
       images: imageUrl
         ? [
             {
@@ -99,15 +99,15 @@ export default async function BlogPostPage({ params }: PageProps) {
   const featuredImg =
     (post.mainImage ? urlForImage(post.mainImage) : null) ||
     post.mainImageUrl ||
-    'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80';
+    'https://netbots.io/og-image.jpg';
   const imageUrl = featuredImg || '';
 
   const authorAvatar =
     post.author?.avatarUrl ||
     (post.author?.avatar ? urlForImage(post.author.avatar) : null) ||
     (post.author?.image ? urlForImage(post.author.image) : null) ||
-    '/images/profileImage-ceo.avif';
-  const authorAvatarUrl = authorAvatar || '/images/profileImage-ceo.avif';
+    '/images/saqlain-ceo.avif';
+  const authorAvatarUrl = authorAvatar || '/images/saqlain-ceo.avif';
 
   const formattedDate = new Date(post.publishedAt).toLocaleDateString('en-US', {
     month: 'long',
@@ -140,7 +140,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     dateModified: (post as any)._updatedAt || post.lastReviewedAt || post.publishedAt,
     author: {
       '@type': 'Person',
-      name: post.author?.name || 'Saqlain Shah',
+      name: post.author?.name || 'Syed Saqlain Abbas',
       jobTitle: post.author?.role || 'Founder & CEO',
       url: post.author?.linkedIn || 'https://netbots.io',
     },
@@ -150,7 +150,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       url: 'https://netbots.io',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://netbots.io/images/netbots-logo-original.avif',
+        url: 'https://netbots.io/web-app-manifest-512x512.png',
       },
     },
     mainEntityOfPage: {
@@ -158,7 +158,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       '@id': currentUrl,
     },
     keywords: post.seo?.keywords?.join(', ') || post.tags?.join(', '),
-    // E-E-A-T: Expertise — inject reviewedBy into schema.org
+    // E-E-A-T: Expertise - inject reviewedBy into schema.org
     ...(post.reviewedBy?.name && {
       reviewedBy: {
         '@type': 'Person',
@@ -168,7 +168,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         url: post.reviewedBy.linkedIn || '',
       },
     }),
-    // E-E-A-T: Authoritativeness — inject citations into schema.org
+    // E-E-A-T: Authoritativeness - inject citations into schema.org
     ...(post.citations && post.citations.length > 0 && {
       citation: post.citations.map((c) => ({
         '@type': 'CreativeWork',
@@ -205,7 +205,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     ],
   };
 
-  // E-E-A-T: Trustworthiness — FAQPage schema for Google rich snippets
+  // E-E-A-T: Trustworthiness - FAQPage schema for Google rich snippets
   const jsonLdFaq =
     post.faqs && post.faqs.length > 0
       ? {
@@ -276,7 +276,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <span>/</span>
             <Link href="/blog" className={styles.breadcrumbLink}>Blog</Link>
             <span>/</span>
-            <span style={{ color: '#0052ff', fontWeight: 600 }}>{post.category}</span>
+            <span style={{ color: '#0036AB', fontWeight: 600 }}>{post.category}</span>
           </nav>
 
           {/* Category Badge */}
@@ -301,7 +301,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 />
               </div>
               <div className={styles.authorInfo}>
-                <span className={styles.authorName}>{post.author?.name || 'Saqlain Shah'}</span>
+                <span className={styles.authorName}>{post.author?.name || 'Syed Saqlain Abbas'}</span>
                 <span className={styles.publishMeta}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
                     <Calendar size={13} /> {formattedDate}
@@ -311,7 +311,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <Clock size={13} /> {post.estimatedReadTime || '5 min read'}
                   </span>
                 </span>
-                {/* E-E-A-T: Expertise — Reviewer Badge */}
+                {/* E-E-A-T: Expertise - Reviewer Badge */}
                 {post.reviewedBy?.name && (
                   <span className={styles.reviewerBadge}>
                     <ShieldCheck size={13} />
@@ -326,12 +326,12 @@ export default async function BlogPostPage({ params }: PageProps) {
             <ShareBar title={post.title} url={currentUrl} />
           </div>
 
-          {/* E-E-A-T: Experience — Key Takeaways / TL;DR Box */}
+          {/* E-E-A-T: Experience - Key Takeaways / TL;DR Box */}
           {post.keyTakeaways && post.keyTakeaways.length > 0 && (
             <div className={styles.keyTakeawaysBox}>
               <div className={styles.keyTakeawaysTitle}>
                 <CheckCircle2 size={14} />
-                Key Takeaways — TL;DR
+                Key Takeaways - TL;DR
               </div>
               <ul className={styles.keyTakeawaysList}>
                 {post.keyTakeaways.map((item, i) => (
@@ -341,7 +341,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           )}
 
-          {/* E-E-A-T: Experience — Highlight Banner */}
+          {/* E-E-A-T: Experience - Highlight Banner */}
           {post.experienceHighlight && (
             <div className={styles.experienceHighlightBanner}>
               <BarChart3 size={18} />
@@ -373,7 +373,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {/* PortableText Renderer supporting Rich Text, Headings with auto-IDs, YouTube, Images, Quotes */}
             <PortableTextRenderer value={post.body} />
 
-            {/* E-E-A-T: Expertise — Technical Reviewer Box */}
+            {/* E-E-A-T: Expertise - Technical Reviewer Box */}
             {post.reviewedBy?.name && (
               <div className={styles.reviewerBox}>
                 {post.reviewedBy.avatarUrl && (
@@ -414,7 +414,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               </div>
             )}
 
-            {/* E-E-A-T: Trustworthiness — FAQ Section */}
+            {/* E-E-A-T: Trustworthiness - FAQ Section */}
             {post.faqs && post.faqs.length > 0 && (
               <div className={styles.faqSection}>
                 <h2 className={styles.faqTitle}>Frequently Asked Questions</h2>
@@ -431,7 +431,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               </div>
             )}
 
-            {/* E-E-A-T: Authoritativeness — Citations / References */}
+            {/* E-E-A-T: Authoritativeness - Citations / References */}
             {post.citations && post.citations.length > 0 && (
               <div className={styles.citationsSection}>
                 <div className={styles.citationsTitle}>
@@ -451,7 +451,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                       </a>
                       {(citation.publisher || citation.year) && (
                         <span className={styles.citationPublisher}>
-                          — {[citation.publisher, citation.year].filter(Boolean).join(', ')}
+                          - {[citation.publisher, citation.year].filter(Boolean).join(', ')}
                         </span>
                       )}
                     </li>

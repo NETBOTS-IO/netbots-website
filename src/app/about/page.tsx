@@ -1,345 +1,263 @@
-'use client';
-
-import React, { useState } from 'react';
-import { LocalBusinessSchema } from '@/components/structured-data/LocalBusinessSchema';
-import { BreadcrumbListSchema } from '@/components/structured-data/BreadcrumbListSchema';
-import { motion } from 'framer-motion';
-import { Shield, Cpu, Zap, Mail, Phone } from 'lucide-react';
-import styles from './page.module.css';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { LeadCaptureModal } from '@/components/lead-capture/LeadCaptureModal';
-import { companyInfo } from '@/lib/content';
-import Image from 'next/image';
-import Link from 'next/link';
-import { FAQPageSchema } from '@/components/structured-data/FAQPageSchema';
-
-const LinkedinIcon = ({ size = 16 }: { size?: number }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect x="2" y="9" width="4" height="12" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-
-const WhatsappIcon = ({ size = 16 }: { size?: number }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-  </svg>
-);
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { CtaBand, Eyebrow, PageHero, container } from "@/components/site/ui";
+import { BreadcrumbListSchema } from "@/components/structured-data/BreadcrumbListSchema";
+import { FAQPageSchema } from "@/components/structured-data/FAQPageSchema";
+import { LocalBusinessSchema } from "@/components/structured-data/LocalBusinessSchema";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { aboutFaqs, leaders, principles, stats, teamMembers } from "@/content/site";
+import { cn } from "@/lib/utils";
 
 export default function AboutPage() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const philosophyCards = [
-    {
-      title: 'Uncompromising Security & Privacy',
-      desc: 'We prioritize data sovereignty, including secure environments, Linux-based server protocols, and local-first AI implementations, meaning your proprietary data stays yours, never routed through third-party model providers unless you choose to.',
-      icon: <Shield size={32} className="text-[#0052ff]" />,
-    },
-    {
-      title: 'Scalability by Design',
-      desc: 'No monolithic, brittle code. We build with Docker containerization and microservices so your platform performs identically at 10 users or 100,000.',
-      icon: <Cpu size={32} className="text-[#0052ff]" />,
-    },
-    {
-      title: 'Automated Efficiency',
-      desc: 'Your people are your most valuable asset. We deploy autonomous agentic workflows to absorb repetitive logic, freeing your team for judgment calls, not data entry.',
-      icon: <Zap size={32} className="text-[#0052ff]" />,
-    },
-  ];
-
-  const aboutFaqs = [
-    {
-      question: "Where is NetBots headquartered?",
-      answer: "NetBots is headquartered in Skardu, Gilgit-Baltistan, Pakistan, serving both local enterprises and global clients with high-end software solutions."
-    },
-    {
-      question: "What core services does NetBots offer?",
-      answer: "We specialize in enterprise web architecture, autonomous AI agents and integrations, and ROI-driven digital marketing campaigns."
-    },
-    {
-      question: "Why choose an agency in Gilgit-Baltistan?",
-      answer: "Our location enforces a disciplined engineering culture: we build systems that are inherently cost-effective, highly reliable, and optimized for performance under any infrastructure constraints."
-    }
-  ];
+  const faqSchemaItems = aboutFaqs.map((f) => ({
+    question: f.q,
+    answer: f.a,
+  }));
 
   return (
-    <div className={styles.pageWrapper}>
+    <div className="min-h-screen bg-background text-foreground">
+      <LocalBusinessSchema />
+      <BreadcrumbListSchema
+        items={[
+          { name: "Home", item: "https://netbots.io" },
+          { name: "About", item: "https://netbots.io/about" },
+        ]}
+      />
+      <FAQPageSchema faqs={faqSchemaItems} />
       <Header />
-      <main className={styles.main}>
-        <LocalBusinessSchema />
-        <BreadcrumbListSchema
-          items={[
-            { name: 'Home', item: 'https://netbots.io/' },
-            { name: 'About', item: 'https://netbots.io/about' },
-          ]}
-        />
-        <FAQPageSchema faqs={aboutFaqs} />
 
-        {/* Hero */}
-        <section className={styles.heroSection}>
-          <motion.span
-            className={styles.preHeadline}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            ABOUT NETBOTS
-          </motion.span>
-          <motion.h1
-            className={styles.heroTitle}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            Engineering Digital Sovereignty{' '}
-            <span className={styles.highlight}>for Enterprises Worldwide</span>
-          </motion.h1>
+      <main>
+        <PageHero
+          eyebrow="About NetBots · Est. 2023"
+          title="Engineering Resilient Digital Infrastructure for"
+          accent="Ambitious Enterprises"
+        >
+          Net Bots (SMC-Private) Limited is a full-cycle software engineering, applied AI, and
+          growth-architecture firm headquartered in Skardu with operations in Rawalpind, elivering
+          mission-critical platforms for clients across Pakistan, the UK, Europe, and North America.
+        </PageHero>
+
+        {/* Corporate Overview & Key Metrics */}
+        <section className="px-2 pt-3 sm:px-4">
+          <div className="rounded-3xl bg-surface">
+            <div className={cn(container, "py-14 sm:py-20")}>
+              <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+                <div>
+                  <Eyebrow>Corporate Profile</Eyebrow>
+                  <h2 className="mt-4 text-3xl font-medium sm:text-4xl lg:text-5xl">
+                    Built for Reliability. Engineered for ROI.
+                  </h2>
+                </div>
+                <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+                  <p>
+                    <strong className="text-foreground">Net Bots (SMC-Private) Limited</strong> bridges the
+                    gap between deep systems engineering and measurable commercial outcomes. Rather than
+                    shipping fragmented templates or brittle no-code patches, we architect proprietary
+                    web platforms, offline-capable enterprise ERPs, and privacy-preserving AI workflows
+                    tailored to each client&apos;s operational reality.
+                  </p>
+                  <p>
+                    Our multidisciplinary team, panning systems architects, full-stack engineers, AI
+                    specialists, product designers, and performance marketer, perate around one
+                    executive standard:{" "}
+                    <strong className="text-foreground">
+                      technology must compound revenue, eliminate manual overhead, and remain resilient
+                      under real-world constraints.
+                    </strong>
+                  </p>
+                </div>
+              </div>
+
+              <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-10 lg:grid-cols-4">
+                {stats.map((s) => (
+                  <div key={s.label}>
+                    <dt className="eyebrow text-xs text-muted-foreground">{s.label}</dt>
+                    <dd className="mt-2 font-display text-4xl font-medium text-foreground sm:text-5xl">
+                      {s.value}
+                      <span className="text-brand-strong">{s.suffix}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </section>
 
-        {/* Our Story */}
-        <section className={styles.storySection}>
-          <motion.div
-            className={styles.storyContent}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <h2 className={styles.sectionTitle}>Our Story</h2>
-            <div style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '1.5rem', fontWeight: 600 }}>
-              Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+        {/* Executive Leadership */}
+        <section className={cn(container, "py-16 sm:py-24")}>
+          <Eyebrow>Executive Leadership</Eyebrow>
+          <h2 className="mt-4 text-3xl font-medium sm:text-4xl lg:text-5xl">Leadership</h2>
+          <ul className="mt-10 grid gap-6 lg:grid-cols-2">
+            {leaders.map((l) => (
+              <li
+                key={l.name}
+                className="overflow-hidden rounded-3xl bg-ink text-ink-foreground shadow-card sm:grid sm:grid-cols-[14rem_1fr]"
+              >
+                <img
+                  src={l.photo}
+                  alt={`${l.name} - ${l.role} at NetBots`}
+                  loading="lazy"
+                  width={640}
+                  height={640}
+                  className="aspect-square size-full object-cover object-top sm:aspect-auto"
+                />
+                <div className="flex flex-col p-7">
+                  <h3 className="text-2xl">{l.name}</h3>
+                  <p className="eyebrow mt-2 text-xs text-brand">{l.role}</p>
+                  <p className="mt-4 flex-1 leading-relaxed text-ink-muted">{l.bio}</p>
+                  <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-ink-border pt-5 text-sm">
+                    {l.links.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          target={link.external ? "_blank" : undefined}
+                          rel={link.external ? "noopener noreferrer" : undefined}
+                          className="transition-colors hover:text-brand"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Core Team */}
+        <section className={cn(container, "pb-16 sm:pb-24")}>
+          <Eyebrow>Multidisciplinary Team</Eyebrow>
+          <h2 className="mt-4 text-3xl font-medium sm:text-4xl lg:text-5xl">
+            Engineering, Growth &amp; Global Representatives
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+            Department heads, full-stack developers, designers, growth strategists, and regional
+            representatives delivering across Pakistan, the United States, and Europe.
+          </p>
+
+          <ul className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+            {teamMembers.map((member) => {
+              const initials = member.name
+                .split(" ")
+                .map((w) => w[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase();
+
+              return (
+                <li
+                  key={`${member.name}-${member.role}`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-transform duration-200 hover:-translate-y-1"
+                >
+                  <div className="aspect-square w-full overflow-hidden bg-ink">
+                    {member.photo ? (
+                      <img
+                        src={member.photo}
+                        alt={`${member.name} - ${member.role} at NetBots`}
+                        loading="lazy"
+                        width={512}
+                        height={512}
+                        className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="ink-glow flex size-full items-center justify-center text-ink-foreground">
+                        <span className="font-display text-4xl font-medium tracking-wider text-brand">
+                          {initials}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <span className="eyebrow text-[0.68rem] text-brand-strong">{member.department}</span>
+                    <h3 className="mt-1.5 text-lg font-medium text-foreground">{member.name}</h3>
+                    <p className="mt-1 text-sm leading-snug text-muted-foreground">{member.role}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {/* Operating Principles */}
+        <section className="px-2 sm:px-4">
+          <div className="ink-glow rounded-3xl text-ink-foreground">
+            <div className={cn(container, "py-14 sm:py-20")}>
+              <p className="eyebrow text-ink-muted">Operating Philosophy</p>
+              <h2 className="mt-4 text-3xl font-medium sm:text-4xl lg:text-5xl">How We Architect</h2>
+              <ul className="mt-10 grid gap-5 lg:grid-cols-3">
+                {principles.map((p, i) => (
+                  <li key={p.title} className="rounded-2xl border border-ink-border bg-ink-raised/60 p-7">
+                    <p className="font-mono text-brand">0{i + 1}</p>
+                    <h3 className="mt-4 text-xl">{p.title}</h3>
+                    <p className="mt-3 leading-relaxed text-ink-muted">{p.text}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className={styles.storyText}>
-              <strong>Net Bots (SMC-Private) Limited</strong> is a premier B2B software engineering and digital marketing agency based in Skardu, Gilgit-Baltistan. We specialize in closing the gap between complex software engineering and measurable business growth by building custom <Link href="/products" prefetch={false} style={{ textDecoration: 'underline' }}>software products</Link> and deploying intelligent <Link href="/services#ai-integration" prefetch={false} style={{ textDecoration: 'underline' }}>AI automation</Link> tailored for enterprise scale.
+          </div>
+        </section>
+
+        {/* Strategic Footprint */}
+        <section className={cn(container, "grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.4fr]")}>
+          <div>
+            <Eyebrow>Strategic Footprint</Eyebrow>
+            <h2 className="mt-4 text-3xl font-medium sm:text-4xl lg:text-5xl">
+              From Gilgit-Baltistan to Global Markets
+            </h2>
+          </div>
+          <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              Operating our engineering headquarters in Skardu, Gilgit-Baltistan alongside our
+              Rawalpindi branch office and international representatives in the US and Europe gives
+              NetBots a decisive structural advantage: disciplined engineering built for low-latency,
+              offline-resilient, and cost-efficient execution.
             </p>
-            <p className={styles.storyText}>
-              Our team of systems architects, full-stack developers, AI engineers,
-              and digital marketers operates on one shared principle:{' '}
-              <strong>
-                technology should be invisible, robust, and profitable for the
-                client, never a burden they have to manage.
+            <p>
+              <strong className="text-foreground">
+                Systems engineered to stay fast under constrained infrastructure perform effortlessly
+                in any global enterprise environment.
               </strong>
             </p>
-          </motion.div>
-        </section>
-
-        {/* Leadership */}
-        <section className={styles.leadershipSection}>
-          <h2 className={styles.sectionTitle}>Leadership</h2>
-          <div className={styles.leadersGrid}>
-            {/* CEO Card */}
-            <motion.div
-              className={styles.leaderCard}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className={styles.leaderHeader}>
-                <div className={styles.leaderAvatar}>
-                  <Image 
-                    src="/images/saqlain-ceo.avif" 
-                    alt="Syed Saqlain Abbas - Founder & CEO NetBots" 
-                    width={96} 
-                    height={96} 
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                  />
-                </div>
-                <div className={styles.leaderInfo}>
-                  <h3 className={styles.leaderName}>Syed Saqlain Abbas</h3>
-                  <span className={styles.leaderRole}>Founder & CEO</span>
-                </div>
-              </div>
-
-              <p className={styles.leaderBio}>
-                Systems architect and full-stack software engineer with deep expertise in enterprise web architecture, 
-                autonomous agentic workflows, and distributed cloud computing. Syed Saqlain founded NetBots to bring 
-                enterprise-grade technical capability and scalable engineering to ambitious businesses in Pakistan and globally.
-              </p>
-              
-              <div style={{ marginTop: 'auto', display: 'flex', flexWrap: 'wrap', gap: '1.25rem', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9', width: '100%' }}>
-                <a
-                  href="https://www.linkedin.com/in/syedsaqlainabbas110"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Connect with Syed Saqlain Abbas on LinkedIn"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none', color: '#0052ff', fontSize: '0.88rem', fontWeight: 600 }}
-                >
-                  <LinkedinIcon size={15} />
-                  LinkedIn
-                </a>
-                <a
-                  href="mailto:saqlain@netbots.io"
-                  aria-label="Email Syed Saqlain Abbas"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none', color: '#0052ff', fontSize: '0.88rem', fontWeight: 600 }}
-                >
-                  <Mail size={15} />
-                  saqlain@netbots.io
-                </a>
-                <a
-                  href="tel:+923475484803"
-                  aria-label="Call Syed Saqlain Abbas"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none', color: '#0052ff', fontSize: '0.88rem', fontWeight: 600 }}
-                >
-                  <Phone size={15} />
-                  +92-3475484803
-                </a>
-              </div>
-            </motion.div>
-
-            {/* COO Card */}
-            <motion.div
-              className={styles.leaderCard}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.15, duration: 0.6 }}
-            >
-              <div className={styles.leaderHeader}>
-                <div className={styles.leaderAvatar}>
-                  <Image 
-                    src="/images/karamat-coo.avif" 
-                    alt="Karamat Ali Yousufi - Chief Operating Officer NetBots" 
-                    width={96} 
-                    height={96} 
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                  />
-                </div>
-                <div className={styles.leaderInfo}>
-                  <h3 className={styles.leaderName}>Karamat Ali Yousufi</h3>
-                  <span className={styles.leaderRole}>Chief Operating Officer (COO)</span>
-                </div>
-              </div>
-
-              <p className={styles.leaderBio}>
-                Operations strategist, digital marketing expert, and software engineer directing technical operations, 
-                conversion funnels, and enterprise client relationships at NetBots. Karamat bridges high-conversion digital 
-                marketing psychology with full-stack engineering to ensure client platforms scale predictably and drive sustainable growth.
-              </p>
-              
-              <div style={{ marginTop: 'auto', display: 'flex', flexWrap: 'wrap', gap: '1.25rem', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9', width: '100%' }}>
-                <a
-                  href="https://www.linkedin.com/in/dev-karamat-ali"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Connect with Karamat Ali Yousufi on LinkedIn"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none', color: '#0052ff', fontSize: '0.88rem', fontWeight: 600 }}
-                >
-                  <LinkedinIcon size={15} />
-                  LinkedIn
-                </a>
-                <a
-                  href="https://wa.me/923554135815"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Chat with Karamat Ali Yousufi on WhatsApp"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none', color: '#0052ff', fontSize: '0.88rem', fontWeight: 600 }}
-                >
-                  <WhatsappIcon size={15} />
-                  WhatsApp
-                </a>
-                <a
-                  href="tel:+923554135815"
-                  aria-label="Call Karamat Ali Yousufi"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none', color: '#0052ff', fontSize: '0.88rem', fontWeight: 600 }}
-                >
-                  <Phone size={15} />
-                  +92-3554135815
-                </a>
-              </div>
-            </motion.div>
           </div>
         </section>
 
-        {/* Engineering Philosophy */}
-        <section className={styles.philosophySection}>
-          <h2 className={styles.sectionTitle}>How We Think</h2>
-          <div className={styles.philosophyGrid}>
-            {philosophyCards.map((card, i) => (
-              <motion.div
-                key={i}
-                className={styles.philosophyCard}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.6 }}
-              >
-                <div style={{ marginBottom: '1.5rem' }}>{card.icon}</div>
-                <h3 className={styles.philosophyCardTitle}>{card.title}</h3>
-                <p className={styles.philosophyCardDesc}>{card.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* Why Gilgit-Baltistan */}
-        <section className={styles.locationSection}>
-          <motion.div
-            className={styles.locationContent}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <h2 className={styles.sectionTitleLight}>Why Gilgit-Baltistan</h2>
-            <p className={styles.locationText}>
-              Being headquartered in one of Pakistan's most underserved tech
-              regions isn't incidental, it shapes how we build. We design for
-              reliability under constrained infrastructure, cost-efficiency
-              without cutting corners, and resilience by default.{' '}
-              <strong>What works here works anywhere.</strong>
-            </p>
-            <div className={styles.addressBlock}>
-              <p>{companyInfo.address}</p>
-              <p>{companyInfo.email}</p>
-              <p>{companyInfo.phone}</p>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* FAQs */}
-        <section className={styles.faqSection}>
-          <div className={styles.faqContainer}>
-            <h2 className={styles.sectionTitle}>Frequently Asked Questions</h2>
-            <div className={styles.faqGrid}>
-              {aboutFaqs.map((faq, i) => (
-                <div key={i} className={styles.faqItem}>
-                  <h3 className={styles.faqQuestion}>{faq.question}</h3>
-                  <p className={styles.faqAnswer}>{faq.answer}</p>
-                </div>
-              ))}
+        {/* FAQ */}
+        <section className="px-2 sm:px-4">
+          <div className="rounded-3xl bg-surface">
+            <div className={cn(container, "grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.3fr]")}>
+              <div>
+                <Eyebrow>FAQ</Eyebrow>
+                <h2 className="mt-4 text-3xl font-medium sm:text-4xl">Frequently Asked Questions</h2>
+              </div>
+              <Accordion type="single" collapsible className="rounded-2xl bg-card px-6 shadow-card">
+                {aboutFaqs.map((f) => (
+                  <AccordionItem key={f.q} value={f.q}>
+                    <AccordionTrigger className="py-5 text-left font-display text-lg font-normal">
+                      {f.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-base leading-relaxed text-muted-foreground">
+                      {f.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </div>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className={styles.ctaSection}>
-          <motion.div
-            className={styles.ctaContent}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className={styles.ctaTitle}>
-              Meet the People Behind Your Next System
-            </h2>
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className={styles.ctaButton}
-            >
-              Book Your Free Architecture Audit
-            </button>
-          </motion.div>
-        </section>
+        <CtaBand
+          title="Partner With the Architects Behind Your Next Platform"
+          text="Schedule a no-obligation technical audit to review your architecture, AI automation roadmap, and growth objectives."
+        />
       </main>
+
       <Footer />
-      <LeadCaptureModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
     </div>
   );
 }

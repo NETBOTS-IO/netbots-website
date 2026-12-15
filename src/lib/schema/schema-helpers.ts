@@ -7,17 +7,19 @@ export function getLocalBusinessSchema() {
     name: COMPANY_NAME,
     legalName: COMPANY_LEGAL_NAME,
     url: 'https://netbots.io',
-    logo: 'https://netbots.io/images/netbots-logo-original.avif',
+    logo: 'https://netbots.io/web-app-manifest-512x512.png',
+    image: 'https://netbots.io/og-image.jpg',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '2nd Floor, Shah Plaza, Opp. Pakeeza Bakers, Near Karasmathang Chowk, Skardu',
+      streetAddress: OFFICE_ADDRESS,
       addressLocality: 'Skardu',
       addressRegion: 'Gilgit-Baltistan',
+      postalCode: '16100',
       addressCountry: 'PK',
     },
     telephone: '+923433757372',
     email: 'info@netbots.io',
-    areaServed: ['Skardu', 'Gilgit-Baltistan', 'Pakistan', 'Global'],
+    areaServed: ['Skardu', 'Rawalpindi', 'Gilgit-Baltistan', 'Pakistan', 'Global'],
   };
 }
 
@@ -30,11 +32,14 @@ export function getProfessionalServiceSchema(serviceName: string, serviceDescrip
     provider: {
       '@type': 'LocalBusiness',
       name: COMPANY_NAME,
+      telephone: '+923433757372',
+      email: 'info@netbots.io',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Hameed Ghar, District Bar Building',
+        streetAddress: OFFICE_ADDRESS,
         addressLocality: 'Skardu',
         addressRegion: 'Gilgit-Baltistan',
+        postalCode: '16100',
         addressCountry: 'PK',
       }
     },

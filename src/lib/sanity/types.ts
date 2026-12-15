@@ -42,7 +42,7 @@ export interface ImageValue {
 // E-E-A-T Interfaces
 // ─────────────────────────────────────────────────────────────────
 
-/** E-E-A-T: Expertise — Technical reviewer or fact-checker */
+/** E-E-A-T: Expertise - Technical reviewer or fact-checker */
 export interface EEATReviewer {
   name: string;
   role?: string;
@@ -52,7 +52,7 @@ export interface EEATReviewer {
   avatarUrl?: string;
 }
 
-/** E-E-A-T: Authoritativeness — Authoritative external citation */
+/** E-E-A-T: Authoritativeness - Authoritative external citation */
 export interface EEATCitation {
   title: string;
   url: string;
@@ -60,7 +60,7 @@ export interface EEATCitation {
   year?: string;
 }
 
-/** E-E-A-T: Trustworthiness — FAQ item for FAQPage schema */
+/** E-E-A-T: Trustworthiness - FAQ item for FAQPage schema */
 export interface EEATFAQ {
   question: string;
   answer: string;
@@ -71,7 +71,7 @@ export interface BlogPost {
   title: string;
   slug: { current: string } | string;
   publishedAt: string;
-  lastReviewedAt?: string;       // E-E-A-T: Trustworthiness — content freshness
+  lastReviewedAt?: string;       // E-E-A-T: Trustworthiness - content freshness
   excerpt: string;
   mainImage?: any;
   mainImageUrl?: string;
@@ -87,11 +87,11 @@ export interface BlogPost {
     keywords?: string[];
   };
   // E-E-A-T fields
-  keyTakeaways?: string[];        // Experience — TL;DR bullet points
-  experienceHighlight?: string;   // Experience — first-hand case-study highlight
-  reviewedBy?: EEATReviewer;      // Expertise — technical reviewer
-  citations?: EEATCitation[];     // Authoritativeness — authoritative sources
-  faqs?: EEATFAQ[];               // Trustworthiness — FAQ structured data
+  keyTakeaways?: string[];        // Experience - TL;DR bullet points
+  experienceHighlight?: string;   // Experience - first-hand case-study highlight
+  reviewedBy?: EEATReviewer;      // Expertise - technical reviewer
+  citations?: EEATCitation[];     // Authoritativeness - authoritative sources
+  faqs?: EEATFAQ[];               // Trustworthiness - FAQ structured data
 }
 
 export interface TableOfContentsItem {

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     'AI automation tutorials',
     'Software agency engineering Pakistan',
     'Saqlain Shah blog',
+    'Syed Saqlain Abbas blog',
     'Skardu tech blog',
   ],
   alternates: {
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     siteName: 'NetBots',
     images: [
       {
-        url: 'https://netbots.io/images/netbots-logo-original.avif',
+        url: 'https://netbots.io/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'NetBots Engineering Blog',
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     title: 'NetBots Engineering & AI Architecture Blog',
     description:
       'Field-tested playbooks on building high-performance web systems, autonomous AI agents, and scaling tech companies.',
-    images: ['https://netbots.io/images/netbots-logo-original.avif'],
+    images: ['https://netbots.io/twitter-image.jpg'],
   },
 };
 
@@ -55,7 +56,7 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
       '@type': 'Organization',
       name: 'NetBots (SMC-Private) Limited',
       url: 'https://netbots.io',
-      logo: 'https://netbots.io/images/netbots-logo-original.avif',
+      logo: 'https://netbots.io/web-app-manifest-512x512.png',
     },
   };
 

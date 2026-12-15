@@ -1,473 +1,405 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Cloud, Code, LineChart, Palette, Terminal, Users, CheckCircle } from 'lucide-react';
-import styles from './page.module.css';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Bot,
+  CheckCircle2,
+  Cloud,
+  Code,
+  LineChart,
+  Palette,
+  Terminal,
+  Users,
+} from "lucide-react";
+
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { CtaBand, Eyebrow, PageHero, btn, container } from "@/components/site/ui";
+import { getStoredUTM } from "@/components/tracking/UTMTracker";
+import { cn } from "@/lib/utils";
 
 const courses = [
   {
-    title: 'Artificial Intelligence',
-    duration: '8 weeks',
-    level: 'Beginner',
-    icon: <Bot size={32} className="text-[#0052ff]" />,
-    desc: 'Learn the basics of AI development with practical examples and hands-on projects.',
+    title: "Artificial Intelligence",
+    duration: "8 weeks",
+    level: "Beginner",
+    icon: Bot,
+    desc: "Learn practical AI engineering, LLM workflows, and hands-on agentic system implementation.",
     topics: [
-      'Introduction to AI & ML',
-      'Python Programming',
-      'Data Processing',
-      'Neural Networks',
-      'Model Training',
-      'Project Implementation',
+      "Introduction to AI & ML",
+      "Python Programming",
+      "Data Processing",
+      "Neural Networks",
+      "Model Training",
+      "Project Implementation",
     ],
   },
   {
-    title: 'Advanced Cloud Architecture',
-    duration: '10 weeks',
-    level: 'Advanced',
-    icon: <Cloud size={32} className="text-[#0052ff]" />,
-    desc: 'Master cloud architecture design and implementation using modern technologies.',
+    title: "Advanced Cloud Architecture",
+    duration: "10 weeks",
+    level: "Advanced",
+    icon: Cloud,
+    desc: "Master cloud infrastructure design, container orchestration, and enterprise security.",
     topics: [
-      'Cloud Infrastructure',
-      'Microservices',
-      'Containerization',
-      'Serverless Computing',
-      'Security Best Practices',
-      'Performance Optimization',
+      "Cloud Infrastructure",
+      "Microservices",
+      "Containerization",
+      "Serverless Computing",
+      "Security Best Practices",
+      "Performance Optimization",
     ],
   },
   {
-    title: 'Full Stack Web Development',
-    duration: '12 weeks',
-    level: 'Intermediate',
-    icon: <Code size={32} className="text-[#0052ff]" />,
-    desc: 'Comprehensive training in modern web development technologies and practices.',
+    title: "Full Stack Web Development",
+    duration: "12 weeks",
+    level: "Intermediate",
+    icon: Code,
+    desc: "Comprehensive training in Next.js, React, Node.js, database design, and production deployment.",
     topics: [
-      'Frontend Development',
-      'Backend Development',
-      'Database Design',
-      'API Development',
-      'Testing & Deployment',
-      'Project Management',
+      "Frontend Development",
+      "Backend Development",
+      "Database Design",
+      "API Development",
+      "Testing & Deployment",
+      "Project Management",
     ],
   },
   {
-    title: 'Digital Marketing',
-    duration: '8 weeks',
-    level: 'Beginner',
-    icon: <LineChart size={32} className="text-[#0052ff]" />,
-    desc: 'Master the art of digital marketing with hands-on experience in modern marketing tools and strategies.',
+    title: "Digital Marketing",
+    duration: "8 weeks",
+    level: "Beginner",
+    icon: LineChart,
+    desc: "Master technical SEO, paid acquisition, analytics, and conversion-focused growth strategy.",
     topics: [
-      'SEO & SEM',
-      'Social Media Marketing',
-      'Content Marketing',
-      'Email Marketing',
-      'Analytics & Reporting',
-      'Digital Marketing Strategy',
+      "SEO & SEM",
+      "Social Media Marketing",
+      "Content Marketing",
+      "Email Marketing",
+      "Analytics & Reporting",
+      "Digital Marketing Strategy",
     ],
   },
   {
-    title: 'UI/UX Design',
-    duration: '10 weeks',
-    level: 'Intermediate',
-    icon: <Palette size={32} className="text-[#0052ff]" />,
-    desc: 'Learn professional design skills using industry-standard tools and modern design principles.',
+    title: "UI/UX Design",
+    duration: "10 weeks",
+    level: "Intermediate",
+    icon: Palette,
+    desc: "Build modern design systems, user research workflows, and interactive prototypes in Figma.",
     topics: [
-      'Design Principles',
-      'UI Design',
-      'UX Research',
-      'Prototyping',
-      'Design Systems',
-      'Portfolio Development',
+      "Design Principles",
+      "UI Design",
+      "UX Research",
+      "Prototyping",
+      "Design Systems",
+      "Portfolio Development",
     ],
   },
   {
-    title: 'IT Fundamentals',
-    duration: '6 weeks',
-    level: 'Beginner',
-    icon: <Terminal size={32} className="text-[#0052ff]" />,
-    desc: 'Build a strong foundation in Information Technology with practical knowledge and hands-on experience.',
+    title: "IT Fundamentals",
+    duration: "6 weeks",
+    level: "Beginner",
+    icon: Terminal,
+    desc: "Build a rock-solid foundation in networking, Linux systems, cybersecurity, and IT operations.",
     topics: [
-      'Computer Basics',
-      'Networking Fundamentals',
-      'Operating Systems',
-      'Cybersecurity Basics',
-      'Hardware & Software',
-      'IT Support Skills',
+      "Computer Basics",
+      "Networking Fundamentals",
+      "Operating Systems",
+      "Cybersecurity Basics",
+      "Hardware & Software",
+      "IT Support Skills",
     ],
   },
 ];
 
 export default function TrainingPage() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    program: '',
-    background: '',
+    name: "",
+    email: "",
+    program: "",
+    background: "",
+    honeypot: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (formData.honeypot) {
+      setShowSuccess(true);
+      return;
+    }
+    if (!formData.name.trim() || !formData.email.trim() || !formData.program) {
+      setErrorMsg("Please fill in your name, email, and preferred program.");
+      return;
+    }
+    setErrorMsg("");
     setIsSubmitting(true);
 
     try {
-      await fetch('/api/lead', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: 'training',
+          type: "training",
           name: formData.name,
           email: formData.email,
           program: formData.program,
           background: formData.background,
+          utmData: getStoredUTM(),
         }),
       });
-
+      if (!res.ok) throw new Error("Failed");
       setShowSuccess(true);
-      setFormData({ name: '', email: '', program: '', background: '' });
-      setTimeout(() => {
-        setShowSuccess(false);
-      }, 4000);
+      setFormData({ name: "", email: "", program: "", background: "", honeypot: "" });
     } catch {
-      alert('An error occurred. Please try again.');
+      setErrorMsg("Could not submit enrollment. Please try again or reach us on WhatsApp.");
     } finally {
       setIsSubmitting(false);
     }
-  };
+  }
 
   return (
-    <div className={styles.pageWrapper}>
+    <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main className={styles.main}>
 
-        {/* Hero Section */}
-        <section className={styles.heroSection}>
-          <motion.span
-            className={styles.preHeadline}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            TRAINING & ACADEMY
-          </motion.span>
-          <motion.h1
-            className={styles.heroTitle}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            Shaping the Next Generation{' '}
-            <span className={styles.highlight}>of Elite Technologists</span>
-          </motion.h1>
-          <motion.p
-            className={styles.heroSubtitle}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-          >
-            Professional academy courses engineered by NetBots. We also build and integrate custom AI automation, AI agents, and secure enterprise architectures.
-          </motion.p>
-        </section>
+      <main>
+        <PageHero
+          eyebrow="Training & Academy"
+          title="Industry-Grade Engineering &"
+          accent="AI Training Programs"
+        >
+          Hands-on cohorts led by practicing NetBots architects in Skardu and online, designed to turn
+          ambitious talent into production-ready engineers, designers, and growth leaders.
+        </PageHero>
 
-        {/* Courses Section */}
-        <section className={styles.programsSection}>
-          <h2 className={styles.sectionTitle} style={{ textAlign: 'center', marginBottom: '3.5rem' }}>Our Courses</h2>
-          <div className={styles.programsGrid}>
-            {courses.map((course, i) => (
-              <motion.div
-                key={i}
-                className={styles.programCard}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6 }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
-                  {course.icon}
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '0.25rem 0.75rem', background: 'rgba(0, 82, 255, 0.08)', color: '#0052ff', borderRadius: '20px' }}>
-                      {course.duration}
-                    </span>
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '0.25rem 0.75rem', background: '#f1f5f9', color: '#475569', borderRadius: '20px' }}>
-                      {course.level}
-                    </span>
-                  </div>
-                </div>
-                <h3 className={styles.programTitle} style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '0.75rem' }}>{course.title}</h3>
-                <p className={styles.programDesc} style={{ fontSize: '0.92rem', color: '#64748b', marginBottom: '1.5rem', lineHeight: 1.6 }}>{course.desc}</p>
-                
-                <h4 style={{ fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', color: '#0f172a', marginBottom: '0.75rem', letterSpacing: '0.05em' }}>Key Topics:</h4>
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 2rem 0', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  {course.topics.map((topic, topicIdx) => (
-                    <li key={topicIdx} style={{ fontSize: '0.88rem', color: '#475569', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span style={{ color: '#0052ff', fontWeight: 'bold' }}>•</span> {topic}
-                    </li>
-                  ))}
-                </ul>
-
-                <a href="#apply" style={{
-                  display: 'block',
-                  textAlign: 'center',
-                  background: '#0052ff',
-                  color: 'white',
-                  padding: '0.85rem',
-                  borderRadius: '12px',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  textDecoration: 'none',
-                  boxShadow: '0 4px 12px rgba(0, 82, 255, 0.15)',
-                  transition: 'background-color 0.2s',
-                }}
-                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#003cc2'}
-                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0052ff'}
-                >
-                  Enroll Now
-                </a>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* Mentorship Section */}
-        <section className={styles.locationSection} style={{ background: '#f8fafc', color: '#0f172a', borderTop: '1px solid rgba(0,0,0,0.06)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
-          <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '6rem 2rem' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'center' }}>
-              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-                <span className={styles.preHeadline} style={{ marginBottom: '1.5rem' }}>EXCLUSIVES</span>
-                <h2 className={styles.sectionTitle} style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.03em' }}>Mentorship Program</h2>
-                <p style={{ fontSize: '1.1rem', color: '#475569', lineHeight: 1.7, marginBottom: '2rem' }}>
-                  Join our exclusive mentorship program and get personalized guidance from industry experts. Our mentors will help you accelerate your learning journey and achieve your career goals. We also provide strategic AI automation development and intelligent AI agents.
+        {/* Featured Masterclass Banner */}
+        <section className="px-2 pt-3 sm:px-4">
+          <div className="ink-glow rounded-3xl text-ink-foreground">
+            <div
+              className={cn(
+                container,
+                "flex flex-col gap-6 py-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between",
+              )}
+            >
+              <div>
+                <p className="eyebrow text-xs text-brand">Flagship Cohort</p>
+                <h2 className="mt-2 text-2xl font-medium sm:text-3xl">
+                  The Founder Lab: 21-Day Masterclass
+                </h2>
+                <p className="mt-2 max-w-2xl text-ink-muted">
+                  Build the company, not just the resume. Led personally by Syed Saqlain Abbas (Founder &amp; CEO) - Group Cohort &amp; 1-on-1 Mentorship.
                 </p>
-
-                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>Benefits</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '2rem' }}>
-                  {[
-                    'One-on-one sessions with expert mentors',
-                    'Personalized learning path',
-                    'Real-world project experience',
-                    'Career guidance and networking',
-                    'Industry certification preparation'
-                  ].map((benefit, idx) => (
-                    <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.95rem', color: '#475569' }}>
-                      <CheckCircle size={18} className="text-[#0052ff]" />
-                      <span>{benefit}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.2 }} style={{ background: 'white', padding: '3rem', borderRadius: '24px', border: '1px solid rgba(0,0,0,0.06)', boxShadow: '0 20px 40px rgba(0,0,0,0.02)' }}>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '1.5rem' }}>Program Structure</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '2rem' }}>
-                  {[
-                    { title: 'Weekly Mentoring Sessions', desc: 'Direct access to senior engineers.' },
-                    { title: 'Project-Based Learning', desc: 'Build concrete, production-grade applications.' },
-                    { title: 'Technical Skill Assessment', desc: 'Identify code quality gaps.' },
-                    { title: 'Career Development Workshops', desc: 'Resume tuning and mock interviews.' },
-                    { title: 'Industry Networking Events', desc: 'Connect with hiring managers.' }
-                  ].map((item, idx) => (
-                    <div key={idx} style={{ display: 'flex', gap: '1rem' }}>
-                      <Users size={20} className="text-[#0052ff] shrink-0" style={{ marginTop: '0.2rem' }} />
-                      <div>
-                        <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0f172a', margin: '0 0 0.25rem 0' }}>{item.title}</h4>
-                        <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0 }}>{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div style={{ paddingTop: '1.5rem', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.9rem', color: '#475569', fontWeight: 600 }}>Duration: 3 months</span>
-                  <a href="#apply" style={{ background: '#0052ff', color: 'white', padding: '0.75rem 1.5rem', borderRadius: '30px', fontWeight: 700, fontSize: '0.85rem', textDecoration: 'none' }}>
-                    Apply for Mentorship
-                  </a>
-                </div>
-              </motion.div>
+              </div>
+              <Link href="/register/the-founder-lab-masterclass" className={cn(btn.light, "self-start lg:self-auto")}>
+                Explore Founder Lab
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* Application Form Section */}
-        <section id="apply" style={{ maxWidth: '800px', margin: '0 auto', padding: '6rem 2rem' }}>
-          <div style={{
-            background: '#ffffff',
-            padding: '4rem 3.5rem',
-            borderRadius: '24px',
-            border: '1px solid rgba(0, 82, 255, 0.08)',
-            boxShadow: '0 20px 50px rgba(0, 82, 255, 0.04)',
-          }}>
-            <AnimatePresence mode="wait">
-              {showSuccess ? (
-                <motion.div key="success" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} style={{ textAlign: 'center', padding: '2rem' }}>
-                  <div style={{
-                    width: '64px',
-                    height: '64px',
-                    margin: '0 auto 1.5rem',
-                    borderRadius: '50%',
-                    background: 'rgba(0, 82, 255, 0.08)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#0052ff',
-                    fontSize: '2rem',
-                  }}>
-                    ✓
-                  </div>
-                  <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.75rem' }}>
-                    Application Sent Successfully!
-                  </h3>
-                  <p style={{ color: '#64748b', lineHeight: 1.6, margin: 0 }}>
-                    Thank you for applying. Our administration team will review your details and contact you soon.
-                  </p>
-                </motion.div>
-              ) : (
-                <form
-                  onSubmit={handleSubmit}
-                  style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
+        {/* Programs Grid */}
+        <section className={cn(container, "py-14 sm:py-20")}>
+          <Eyebrow>Curriculum</Eyebrow>
+          <h2 className="mt-4 text-3xl font-medium sm:text-4xl lg:text-5xl">
+            Core Technical &amp; Growth Tracks
+          </h2>
+
+          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {courses.map((course) => {
+              const Icon = course.icon;
+              return (
+                <li
+                  key={course.title}
+                  className="flex flex-col rounded-3xl border border-border bg-surface p-7 transition-all hover:border-brand/40 hover:bg-card hover:shadow-card"
                 >
-                  <h2 style={{ fontSize: '2rem', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.025em' }}>Apply for Mentorship / Course</h2>
-                  <p style={{ color: '#64748b', fontSize: '0.95rem', margin: 0, lineHeight: 1.5 }}>
-                    Enter your details below to apply. Our team will review your application and reach out within 24 hours.
-                  </p>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      <label style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>Full Name *</label>
-                      <input
-                        required
-                        type="text"
-                        name="name"
-                        placeholder="Your full name"
-                        style={inputFormStyle}
-                        value={formData.name}
-                        onChange={e => setFormData({ ...formData, name: e.target.value })}
-                      />
-                    </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      <label style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>Email Address *</label>
-                      <input
-                        required
-                        type="email"
-                        name="email"
-                        placeholder="you@example.com"
-                        style={inputFormStyle}
-                        value={formData.email}
-                        onChange={e => setFormData({ ...formData, email: e.target.value })}
-                      />
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex size-12 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <div className="flex items-center gap-2 font-mono text-xs">
+                      <span className="rounded-full bg-card px-3 py-1 text-muted-foreground shadow-xs">
+                        {course.duration}
+                      </span>
+                      <span className="rounded-full bg-brand-soft px-3 py-1 text-brand-strong">
+                        {course.level}
+                      </span>
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    <label style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>Select Program / Course *</label>
-                    <select
-                      required
-                      name="program"
-                      style={selectFormStyle}
-                      value={formData.program}
-                      onChange={e => setFormData({ ...formData, program: e.target.value })}
-                    >
-                      <option value="">Choose a course or mentorship...</option>
-                      <option value="mentorship">Mentorship Program (3 Months)</option>
-                      <option value="ai">Artificial Intelligence (8 Weeks)</option>
-                      <option value="cloud">Advanced Cloud Architecture (10 Weeks)</option>
-                      <option value="fullstack">Full Stack Web Development (12 Weeks)</option>
-                      <option value="marketing">Digital Marketing (8 Weeks)</option>
-                      <option value="uiux">UI/UX Design (10 Weeks)</option>
-                      <option value="it">IT Fundamentals (6 Weeks)</option>
-                    </select>
-                  </div>
+                  <h3 className="mt-6 text-2xl font-medium text-foreground">{course.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{course.desc}</p>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    <label style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>Describe your background & objectives</label>
-                    <textarea
-                      name="background"
-                      rows={4}
-                      placeholder="Briefly introduce yourself and what you expect from this training..."
-                      style={textareaFormStyle}
-                      value={formData.background}
-                      onChange={e => setFormData({ ...formData, background: e.target.value })}
-                    />
-                  </div>
+                  <ul className="mt-6 grid grid-cols-2 gap-2 border-t border-border pt-5 text-xs text-muted-foreground">
+                    {course.topics.map((topic) => (
+                      <li key={topic} className="flex items-center gap-1.5">
+                        <span className="size-1.5 shrink-0 rounded-full bg-brand-strong" />
+                        <span>{topic}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    style={{
-                      background: '#0052ff',
-                      color: 'white',
-                      border: 'none',
-                      padding: '1.1rem',
-                      borderRadius: '30px',
-                      fontWeight: 700,
-                      fontSize: '1rem',
-                      cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                      boxShadow: '0 4px 15px rgba(0, 82, 255, 0.2)',
-                      transition: 'all 0.2s',
-                      marginTop: '0.5rem',
-                    }}
-                    onMouseOver={(e) => {
-                      e.currentTarget.style.backgroundColor = '#003cc2';
-                      e.currentTarget.style.transform = 'translateY(-1px)';
-                    }}
-                    onMouseOut={(e) => {
-                      e.currentTarget.style.backgroundColor = '#0052ff';
-                      e.currentTarget.style.transform = 'none';
-                    }}
+                  <a
+                    href="#enroll"
+                    onClick={() => setFormData((prev) => ({ ...prev, program: course.title }))}
+                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand-strong hover:text-primary"
                   >
-                    {isSubmitting ? 'Sending...' : 'Submit Application'}
-                  </button>
-                </form>
-              )}
-            </AnimatePresence>
+                    Apply for {course.title}
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {/* Corporate Training + Enrollment Form */}
+        <section id="enroll" className="scroll-mt-24 px-2 sm:px-4">
+          <div className="rounded-3xl bg-surface">
+            <div className={cn(container, "grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.3fr]")}>
+              <div className="flex flex-col justify-between rounded-3xl bg-ink p-8 text-ink-foreground sm:p-10">
+                <div>
+                  <span className="flex size-12 items-center justify-center rounded-xl bg-ink-raised text-brand">
+                    <Users className="size-5" aria-hidden="true" />
+                  </span>
+                  <p className="eyebrow mt-6 text-xs text-brand">Corporate &amp; Cohort Training</p>
+                  <h2 className="mt-3 text-3xl font-medium">Upskill Your Engineering Team</h2>
+                  <p className="mt-4 leading-relaxed text-ink-muted">
+                    Need custom AI, Next.js, or DevOps training for your organization? We design tailored
+                    workshops and team bootcamps around your production stack.
+                  </p>
+                </div>
+
+                <ul className="mt-8 space-y-3 border-t border-ink-border pt-6 text-sm text-ink-muted">
+                  <li>• Live mentor code reviews &amp; architecture critiques</li>
+                  <li>• Real production projects, not toy tutorials</li>
+                  <li>• On-site in Skardu / Rawalpindi or live remote globally</li>
+                </ul>
+              </div>
+
+              <div className="rounded-3xl bg-card p-7 shadow-card sm:p-10">
+                {showSuccess ? (
+                  <div role="status" className="py-12 text-center">
+                    <CheckCircle2 className="mx-auto size-12 text-brand-strong" aria-hidden="true" />
+                    <h3 className="mt-5 text-2xl font-medium">Enrollment Request Received</h3>
+                    <p className="mt-3 text-muted-foreground">
+                      Thank you for applying. Our admissions team will reach out with upcoming cohort dates and syllabus details.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowSuccess(false)}
+                      className={cn(btn.dark, "mt-6")}
+                    >
+                      Submit another inquiry
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                    <h2 className="text-2xl font-medium sm:text-3xl">Apply for Next Cohort</h2>
+                    <input
+                      type="text"
+                      name="honeypot"
+                      value={formData.honeypot}
+                      onChange={(e) => setFormData({ ...formData, honeypot: e.target.value })}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div className="space-y-2">
+                        <label htmlFor="t-name" className="block text-sm font-medium">
+                          Full Name *
+                        </label>
+                        <input
+                          id="t-name"
+                          type="text"
+                          required
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          placeholder="Your name"
+                          className="h-12 w-full rounded-xl border border-input bg-background px-3.5 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/25"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label htmlFor="t-email" className="block text-sm font-medium">
+                          Email Address *
+                        </label>
+                        <input
+                          id="t-email"
+                          type="email"
+                          required
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          placeholder="you@example.com"
+                          className="h-12 w-full rounded-xl border border-input bg-background px-3.5 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/25"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label htmlFor="t-program" className="block text-sm font-medium">
+                        Select Program *
+                      </label>
+                      <select
+                        id="t-program"
+                        required
+                        value={formData.program}
+                        onChange={(e) => setFormData({ ...formData, program: e.target.value })}
+                        className="h-12 w-full rounded-xl border border-input bg-background px-3.5 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/25"
+                      >
+                        <option value="" disabled>
+                          Choose a training track
+                        </option>
+                        {courses.map((c) => (
+                          <option key={c.title} value={c.title}>
+                            {c.title} ({c.duration})
+                          </option>
+                        ))}
+                        <option value="Corporate Team Training">Corporate Team Training</option>
+                      </select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label htmlFor="t-bg" className="block text-sm font-medium">
+                        Current Experience / Goals
+                      </label>
+                      <textarea
+                        id="t-bg"
+                        rows={4}
+                        value={formData.background}
+                        onChange={(e) => setFormData({ ...formData, background: e.target.value })}
+                        placeholder="Tell us about your background and what you want to build..."
+                        className="w-full rounded-xl border border-input bg-background p-3.5 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/25"
+                      />
+                    </div>
+
+                    {errorMsg ? (
+                      <p role="alert" className="text-sm font-medium text-destructive">
+                        {errorMsg}
+                      </p>
+                    ) : null}
+
+                    <button type="submit" disabled={isSubmitting} className={cn(btn.dark, "w-full sm:w-auto")}>
+                      {isSubmitting ? "Submitting..." : "Submit Application"}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
           </div>
         </section>
+
+        <CtaBand
+          title="Looking for custom enterprise software instead?"
+          text="Book a free technical audit with our senior engineering leadership."
+        />
       </main>
+
       <Footer />
     </div>
   );
 }
-
-const inputFormStyle: React.CSSProperties = {
-  padding: '0.95rem 1.1rem',
-  border: '1.5px solid rgba(0, 82, 255, 0.1)',
-  borderRadius: '14px',
-  fontSize: '0.95rem',
-  fontFamily: 'inherit',
-  outline: 'none',
-  width: '100%',
-  background: '#f8fafc',
-  color: '#0f172a',
-  transition: 'all 0.2s',
-};
-
-const selectFormStyle: React.CSSProperties = {
-  padding: '0.95rem 1.1rem',
-  border: '1.5px solid rgba(0, 82, 255, 0.1)',
-  borderRadius: '14px',
-  fontSize: '0.95rem',
-  fontFamily: 'inherit',
-  outline: 'none',
-  width: '100%',
-  background: '#f8fafc',
-  color: '#0f172a',
-  transition: 'all 0.2s',
-};
-
-const textareaFormStyle: React.CSSProperties = {
-  padding: '0.95rem 1.1rem',
-  border: '1.5px solid rgba(0, 82, 255, 0.1)',
-  borderRadius: '14px',
-  fontSize: '0.95rem',
-  fontFamily: 'inherit',
-  outline: 'none',
-  width: '100%',
-  background: '#f8fafc',
-  color: '#0f172a',
-  resize: 'vertical',
-  transition: 'all 0.2s',
-};

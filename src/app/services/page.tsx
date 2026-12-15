@@ -1,228 +1,95 @@
-'use client';
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import styles from './page.module.css';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { LeadCaptureModal } from '@/components/lead-capture/LeadCaptureModal';
-import { GeometricIcon } from '@/components/ui/GeometricIcons';
-import { services } from '@/lib/content';
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { CtaBand, PageHero, container } from "@/components/site/ui";
+import { BreadcrumbListSchema } from "@/components/structured-data/BreadcrumbListSchema";
+import { services, techStack } from "@/content/site";
+import { cn } from "@/lib/utils";
 
 export default function ServicesPage() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const serviceDetails = [
-    {
-      ...services[0],
-      id: 'web-architecture',
-      tech: 'React, Next.js, Node.js, Express, MongoDB',
-      approach:
-        'Progressive Web Apps (PWAs) and enterprise portals with Server-Side Rendering (SSR) for near-instant load times.',
-      impact:
-        'Higher search rankings, zero user drop-off from lag, and a UI/UX built to convert.',
-    },
-    {
-      ...services[1],
-      id: 'ai-integration',
-      tech: 'LLM APIs, agentic workflows, local-first models, RAG (Retrieval-Augmented Generation)',
-      approach:
-        'Bespoke AI agents built around your specific business context, from intelligent customer service to automated data pipelines.',
-      impact:
-        'Drastic reduction in operational overhead; your business runs 24/7 on real-time, data-driven decisions.',
-    },
-    {
-      ...services[2],
-      id: 'digital-marketing',
-      tech: 'SEO, Precision PPC, CRO, Full-funnel Analytics',
-      approach:
-        'SEO, precision PPC, and conversion rate optimization (CRO), mapping full customer psychology from first click to final sale.',
-      impact:
-        'A predictable, scalable pipeline of qualified leads and a dominant digital footprint.',
-    },
-    {
-      ...services[3],
-      id: 'secure-devops',
-      tech: 'Docker, Nginx, Advanced Linux Security, CI/CD Pipelines',
-      approach:
-        'Seamless SSL deployment, isolated container environments, robust database management.',
-      impact:
-        'Maximum uptime, hardened data security, seamless scaling during traffic spikes.',
-    },
-  ];
-
   return (
-    <div className={styles.pageWrapper}>
+    <div className="min-h-screen bg-background text-foreground">
+      <BreadcrumbListSchema
+        items={[
+          { name: "Home", item: "https://netbots.io" },
+          { name: "Services", item: "https://netbots.io/services" },
+        ]}
+      />
       <Header />
-      <main className={styles.main}>
-        <section className={styles.heroSection}>
-          <motion.span
-            className={styles.preHeadline}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            SERVICES
-          </motion.span>
-          <motion.h1
-            className={styles.heroTitle}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            Comprehensive Software, AI{' '}
-            <span className={styles.highlight}>& Marketing Services</span>
-          </motion.h1>
-        </section>
 
-        <section className={styles.servicesListSection}>
-          {serviceDetails.map((service, i) => (
-            <motion.div
-              key={service.id}
-              id={service.id}
-              className={styles.serviceBlock}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.7 }}
-            >
-              <div className={styles.serviceBlockHeader}>
-                <div className={styles.serviceBlockIcon}>
-                  <GeometricIcon type={service.iconType} size={60} />
-                </div>
-                <div>
-                  <span className={styles.serviceBlockNum}>0{i + 1}</span>
-                  <h2 className={styles.serviceBlockTitle}>{service.title}</h2>
-                </div>
-              </div>
+      <main>
+        <PageHero eyebrow="Services" title="Comprehensive Software, AI &" accent="Marketing Services" />
 
-              <div className={styles.serviceBlockBody}>
-                <div className={styles.serviceBlockCol}>
-                  <h3 className={styles.serviceBlockLabel}>Technology</h3>
-                  <p className={styles.serviceBlockText}>{service.tech}</p>
+        <section className={cn(container, "py-14 sm:py-20")}>
+          <ul className="space-y-6">
+            {services.map((s) => (
+              <li key={s.id} id={s.id} className="scroll-mt-28 rounded-3xl bg-surface p-7 sm:p-10">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <span className="flex size-12 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
+                      <s.icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-brand-strong">{s.number}</span>
+                    <h2 className="text-2xl font-medium sm:text-3xl">{s.title}</h2>
+                  </div>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-strong hover:text-primary"
+                  >
+                    Service details <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </Link>
                 </div>
-                <div className={styles.serviceBlockCol}>
-                  <h3 className={styles.serviceBlockLabel}>Approach</h3>
-                  <p className={styles.serviceBlockText}>{service.approach}</p>
-                </div>
-                <div className={styles.serviceBlockCol}>
-                  <h3 className={styles.serviceBlockLabel}>Business Impact</h3>
-                  <p className={styles.serviceBlockText}>{service.impact}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </section>
-
-        {/* Technologies Grid */}
-        <section style={{ maxWidth: '1280px', margin: '6rem auto', padding: '0 2rem' }}>
-          <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-            <span className={styles.preHeadline}>EXPERTISE</span>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: 800, marginTop: '1rem', letterSpacing: '-0.03em' }}>Technologies We Excel In</h2>
-            <p style={{ color: '#64748b', fontSize: '1.1rem', maxWidth: '600px', margin: '1rem auto 0 auto', lineHeight: 1.6 }}>
-              We stay at the forefront of technology, mastering the latest tools and frameworks to deliver exceptional solutions.
-            </p>
-          </div>
-
-          <div className={styles.techGrid}>
-            {[
-              {
-                category: 'Frontend Development',
-                skills: [
-                  { name: 'Next.js 14', desc: 'The React Framework for Production' },
-                  { name: 'React 18', desc: 'A JavaScript library for building user interfaces' },
-                  { name: 'WordPress', desc: "World's most popular CMS platform" },
-                  { name: 'Shopify', desc: 'Leading e-commerce platform' }
-                ]
-              },
-              {
-                category: 'Backend Development',
-                skills: [
-                  { name: 'Node.js', desc: "JavaScript runtime built on Chrome's V8 engine" },
-                  { name: 'Python', desc: 'Programming language for AI and web development' },
-                  { name: 'Go', desc: 'Open source programming language by Google' },
-                  { name: 'Rust', desc: 'Systems programming language for performance' }
-                ]
-              },
-              {
-                category: 'Cloud & DevOps',
-                skills: [
-                  { name: 'Docker', desc: 'Container platform for modern applications' },
-                  { name: 'Kubernetes', desc: 'Container orchestration platform' },
-                  { name: 'AWS', desc: 'Leading cloud computing platform' },
-                  { name: 'Azure', desc: "Microsoft's cloud computing service" }
-                ]
-              },
-              {
-                category: 'AI & Machine Learning',
-                skills: [
-                  { name: 'TensorFlow', desc: 'Open source machine learning framework' },
-                  { name: 'PyTorch', desc: 'Machine learning library for Python' },
-                  { name: 'Jupyter', desc: 'Interactive computing and data science' },
-                  { name: 'Pandas', desc: 'Data manipulation and analysis' }
-                ]
-              },
-              {
-                category: 'Database & Storage',
-                skills: [
-                  { name: 'MongoDB', desc: 'NoSQL database for modern applications' },
-                  { name: 'PostgreSQL', desc: 'Advanced open source database' },
-                  { name: 'Redis', desc: 'In-memory data structure store' },
-                  { name: 'MySQL', desc: 'Popular open-source database' }
-                ]
-              },
-              {
-                category: 'Tools & Testing',
-                skills: [
-                  { name: 'Jest', desc: 'JavaScript testing framework' },
-                  { name: 'Git', desc: 'Version control system' },
-                  { name: 'GitHub', desc: 'Development platform and hosting' },
-                  { name: 'VS Code', desc: 'Popular code editor' }
-                ]
-              }
-            ].map((techGroup, i) => (
-              <div key={i} style={{ background: '#f8fafc', padding: '2.5rem', borderRadius: '20px', border: '1px solid rgba(0,0,0,0.06)' }}>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '1.5rem', borderBottom: '1px solid rgba(0,82,255,0.1)', paddingBottom: '0.75rem' }}>
-                  {techGroup.category}
-                </h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  {techGroup.skills.map((skill, idx) => (
-                    <div key={idx}>
-                      <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0052ff', margin: '0 0 0.25rem 0' }}>{skill.name}</h4>
-                      <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0, lineHeight: 1.5 }}>{skill.desc}</p>
+                <dl className="mt-8 grid gap-5 md:grid-cols-3">
+                  {[
+                    { label: "Technology", text: s.technology },
+                    { label: "Approach", text: s.approach },
+                    { label: "Business Impact", text: s.impact },
+                  ].map((col) => (
+                    <div key={col.label} className="rounded-2xl bg-card p-6 shadow-card">
+                      <dt className="eyebrow text-xs text-muted-foreground">{col.label}</dt>
+                      <dd className="mt-3 leading-relaxed">{col.text}</dd>
                     </div>
                   ))}
-                </div>
-              </div>
+                </dl>
+              </li>
             ))}
+          </ul>
+        </section>
+
+        <section className="px-2 sm:px-4">
+          <div className="ink-glow rounded-3xl text-ink-foreground">
+            <div className={cn(container, "py-14 sm:py-20")}>
+              <p className="eyebrow text-ink-muted">Expertise</p>
+              <h2 className="mt-4 text-3xl font-medium sm:text-4xl lg:text-5xl">Technologies We Excel In</h2>
+              <p className="mt-4 max-w-2xl text-lg text-ink-muted">
+                We stay at the forefront of technology, mastering the latest tools and frameworks to
+                deliver exceptional solutions.
+              </p>
+              <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {techStack.map((group) => (
+                  <li key={group.category} className="rounded-2xl border border-ink-border bg-ink-raised/60 p-7">
+                    <h3 className="text-xl text-brand">{group.category}</h3>
+                    <ul className="mt-5 space-y-4">
+                      {group.items.map((item) => (
+                        <li key={item.name}>
+                          <p className="font-medium">{item.name}</p>
+                          <p className="text-sm text-ink-muted">{item.note}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        <section className={styles.ctaSection}>
-          <motion.div
-            className={styles.ctaContainer}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className={styles.ctaTitle}>
-              Not sure which service fits your challenge?
-            </h2>
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className={styles.ctaButton}
-            >
-              Book Your Free Architecture Audit
-            </button>
-          </motion.div>
-        </section>
+        <CtaBand title="Not sure which service fits your challenge?" />
       </main>
+
       <Footer />
-      <LeadCaptureModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
     </div>
   );
 }

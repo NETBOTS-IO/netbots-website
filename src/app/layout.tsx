@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Mono } from "next/font/google";
+import { DM_Mono, DM_Sans, Lexend } from "next/font/google";
 import "./globals.css";
 import { OrganizationSchema } from '@/components/structured-data/OrganizationSchema';
 import { WebSiteSchema } from '@/components/structured-data/WebSiteSchema';
@@ -10,27 +10,30 @@ import { Suspense } from 'react';
 import Script from 'next/script';
 import { headers } from 'next/headers';
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
+const lexend = Lexend({
+  variable: "--font-lexend",
   subsets: ["latin"],
   display: "swap",
 });
 
-// IMPORTANT: Do NOT add a root-level canonical here.
-// Each page/layout sets its own canonical via alternates.canonical.
-// A root canonical would be inherited by all pages and override their own.
+const dmMono = DM_Mono({
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Root layout does NOT set alternates.canonical so child routes never inherit "/" as canonical.
 export const metadata: Metadata = {
   metadataBase: new URL('https://netbots.io'),
   // hreflang: single-language English site, explicitly declare for Google
   alternates: {
-    canonical: 'https://netbots.io',
     languages: {
       'en': 'https://netbots.io',
       'x-default': 'https://netbots.io',
@@ -57,18 +60,24 @@ export const metadata: Metadata = {
   description: 'NetBots architects scalable web platforms, secure AI agents, and high-ROI marketing systems for enterprises. Based in Gilgit-Baltistan, serving clients globally. Book your free audit.',
   manifest: '/site.webmanifest',
   icons: {
+    shortcut: '/favicon.ico',
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' }
+      { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
+      { url: '/web-app-manifest-192x192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/web-app-manifest-512x512.png', type: 'image/png', sizes: '512x512' },
     ],
     apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }
-    ]
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
+  other: {
+    'og:logo': 'https://netbots.io/web-app-manifest-512x512.png',
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
   },
-  // Focused primary keywords only — Google ignores keyword meta since 2009,
+  // Focused primary keywords only - Google ignores keyword meta since 2009,
   // keeping only a small set of brand + location terms to avoid Bing spam signal.
   keywords: [
     'web development company skardu',
@@ -86,9 +95,11 @@ export const metadata: Metadata = {
     images: [
       {
         url: 'https://netbots.io/og-image.jpg',
+        secureUrl: 'https://netbots.io/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'NetBots — Custom Software, AI Automation & Growth Marketing',
+        type: 'image/jpeg',
+        alt: 'NetBots - Custom Software, AI Automation & Growth Marketing',
       },
     ],
     locale: 'en_US',
@@ -111,13 +122,13 @@ export default async function RootLayout({
   const nonce = (await headers()).get('x-nonce') || '';
 
   return (
-    <html lang="en" className={`${inter.variable} ${spaceMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${dmSans.variable} ${lexend.variable} ${dmMono.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://scripts.clarity.ms" />
         <link rel="preconnect" href="https://www.clarity.ms" />
         <link rel="alternate" href="https://netbots.io" hrefLang="en-US" />
       </head>
-      <body style={{ minHeight: '100vh', fontFamily: 'var(--font-inter), system-ui, sans-serif', WebkitFontSmoothing: 'antialiased' }}>
+      <body style={{ minHeight: '100vh', WebkitFontSmoothing: 'antialiased' }}>
         <Script id="clarity-script" strategy="afterInteractive" nonce={nonce}>
           {`
             (function(c,l,a,r,i,t,y){
@@ -130,7 +141,7 @@ export default async function RootLayout({
         <OrganizationSchema />
         <WebSiteSchema />
         <Suspense fallback={null}>
-          <Analytics />
+          <Analytics nonce={nonce} />
         </Suspense>
         <Suspense fallback={null}>
           <UTMTracker />

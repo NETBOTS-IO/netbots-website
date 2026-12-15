@@ -94,15 +94,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // ── API routes: permissive CORS so local PC scripts can hit them without CORS errors ──
-        // Applies to all /api/* routes including /api/blog/publish
-        source: '/api/:path*',
+        // Restrict blog publishing CORS; keep public lead endpoint scoped to netbots.io
+        source: '/api/blog/:path*',
         headers: [
-          { key: 'Access-Control-Allow-Origin', value: '*' },
-          { key: 'Access-Control-Allow-Methods', value: 'GET, POST, PUT, DELETE, OPTIONS' },
+          { key: 'Access-Control-Allow-Origin', value: 'https://netbots.io' },
+          { key: 'Access-Control-Allow-Methods', value: 'GET, POST, OPTIONS' },
           { key: 'Access-Control-Allow-Headers', value: 'Content-Type, Authorization, X-API-KEY, x-api-key, Accept' },
           { key: 'Access-Control-Max-Age', value: '86400' },
-          // Override COOP to allow cross-origin API calls from non-browser scripts
           { key: 'Cross-Origin-Opener-Policy', value: 'unsafe-none' },
         ],
       },

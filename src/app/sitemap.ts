@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Products
     { path: '/products', priority: 0.8, freq: 'monthly' as const },
     { path: '/products/hotel-sync', priority: 0.75, freq: 'monthly' as const },
+    { path: '/products/synapse-os', priority: 0.75, freq: 'monthly' as const },
     { path: '/products/hotel-sync/privacy', priority: 0.3, freq: 'yearly' as const },
     { path: '/products/hotel-sync/terms', priority: 0.3, freq: 'yearly' as const },
     // Content + Lead gen
@@ -43,8 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/terms', priority: 0.3, freq: 'yearly' as const },
     { path: '/refund', priority: 0.3, freq: 'yearly' as const },
     { path: '/cookies', priority: 0.3, freq: 'yearly' as const },
-    // NOTE: /case-studies is intentionally omitted — 301 redirects to /portfolio
-    // NOTE: /pricing/* omitted — pages don't exist yet, will be added when created
+    // NOTE: /case-studies is intentionally omitted - 301 redirects to /portfolio
+    // NOTE: /pricing/* omitted - pages don't exist yet, will be added when created
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map(({ path, priority, freq }) => ({
@@ -55,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
 
-  // Dynamic Blog Posts — fetched live from Sanity, auto-revalidates every hour.
+  // Dynamic Blog Posts - fetched live from Sanity, auto-revalidates every hour.
   // Each post uses its own _updatedAt date so Google sees accurate freshness per post.
   let blogEntries: MetadataRoute.Sitemap = [];
   try {

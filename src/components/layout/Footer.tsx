@@ -1,188 +1,292 @@
-'use client';
+import Link from "next/link";
+import { Star } from "lucide-react";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { navigation, companyInfo } from '@/lib/content';
-import { LeadCaptureModal } from '@/components/lead-capture/LeadCaptureModal';
-import styles from './Footer.module.css';
+import { media } from "@/content/media";
+import { company, products, services } from "@/content/site";
+import { cn } from "@/lib/utils";
+import { container } from "@/components/site/ui";
+import { CookiePreferencesButton } from "@/components/consent/CookieBanner";
 
-export function Footer() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+const linkClass = "text-ink-muted transition-colors hover:text-brand";
 
+function ClutchBadge() {
   return (
-    <>
-      <footer className={styles.footer}>
-        <div className={styles.container}>
-          {/* Top Banner section */}
-          <div className={styles.topBanner}>
-            <div className={styles.bannerLeft}>
-              <h2 className={styles.bannerTitle}>
-                Ready to Architect Your Next Phase of Growth?
-              </h2>
-              <p className={styles.bannerSubtitle}>
-                Book a free, no-obligation technical audit with our architects.
-              </p>
-            </div>
-            <div className={styles.bannerRight}>
-              <button
-                onClick={() => setIsModalOpen(true)}
-                className={styles.bannerCta}
-              >
-                Book Your Free Audit
-              </button>
-            </div>
-          </div>
+    <a
+      href="https://clutch.co/profile/netbots-smc-private"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="NetBots on Clutch - Verified Agency Profile"
+      className="group flex items-center gap-3.5 rounded-2xl border border-ink-border bg-ink-raised/70 px-4 py-3 transition-colors hover:border-brand/50"
+    >
+      <svg viewBox="0 0 36 36" className="size-9 shrink-0" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#17313B" />
+        <path
+          d="M24.2 22.8a7.4 7.4 0 0 1-5.5 2.4c-4.3 0-7.5-3.1-7.5-7.2s3.2-7.2 7.5-7.2c2.2 0 4.2.9 5.5 2.4l-2.3 2.1a4.3 4.3 0 0 0-3.2-1.4c-2.5 0-4.2 1.8-4.2 4.1s1.7 4.1 4.2 4.1c1.3 0 2.4-.5 3.2-1.4l2.3 2.1z"
+          fill="#FFFFFF"
+        />
+        <circle cx="19" cy="18" r="2.1" fill="#FF3D2E" />
+      </svg>
+      <div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-sm font-semibold text-ink-foreground">Clutch</span>
+          <span className="rounded bg-[#FF3D2E]/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#FF6B5E]">
+            B2B
+          </span>
+        </div>
+        <p className="mt-0.5 font-mono text-xs text-ink-muted">Verified Agency Profile</p>
+      </div>
+    </a>
+  );
+}
 
-          <div className={styles.divider} />
-
-          {/* Links Grid */}
-          <div className={styles.linksGrid}>
-            <div className={styles.brandCol}>
-              <Link href="/" className={styles.logo} style={{ display: 'flex', alignItems: 'center' }}>
-                <Image src="/images/netbots_logo_white.avif" alt="NetBots — Software Engineering, AI Automation & Growth Marketing Agency" width={120} height={36} style={{ objectFit: 'contain' }} />
-              </Link>
-              <p className={styles.brandDesc}>
-                Custom software, AI automation, and growth marketing, engineered
-                to scale. Based in Gilgit-Baltistan, serving clients globally.
-              </p>
-              {/* NAP Block */}
-              <div className={styles.napBlock}>
-                <p>
-                  <a
-                    href="https://share.google/r6YFZyg2zUWz9tVaX"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: 'inherit', textDecoration: 'none' }}
-                    onMouseOver={(e) => e.currentTarget.style.textDecoration = 'underline'}
-                    onMouseOut={(e) => e.currentTarget.style.textDecoration = 'none'}
-                  >
-                    {companyInfo.address}
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href={`mailto:${companyInfo.email}`}
-                    style={{ color: 'inherit', textDecoration: 'none' }}
-                    onMouseOver={(e) => e.currentTarget.style.textDecoration = 'underline'}
-                    onMouseOut={(e) => e.currentTarget.style.textDecoration = 'none'}
-                  >
-                    {companyInfo.email}
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href="https://wa.me/923433757372"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: 'inherit', textDecoration: 'none' }}
-                    onMouseOver={(e) => e.currentTarget.style.textDecoration = 'underline'}
-                    onMouseOut={(e) => e.currentTarget.style.textDecoration = 'none'}
-                  >
-                    {companyInfo.phone} (WhatsApp)
-                  </a>
-                </p>
-              </div>
-
-              {/* Social Links */}
-              <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
-                <a
-                  href="https://facebook.com/thenetbots"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="NetBots on Facebook"
-                  style={{ color: '#94a3b8', transition: 'color 0.2s' }}
-                  onMouseOver={(e) => e.currentTarget.style.color = '#0052ff'}
-                  onMouseOut={(e) => e.currentTarget.style.color = '#94a3b8'}
-                >
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://instagram.com/thenetbots"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="NetBots on Instagram"
-                  style={{ color: '#94a3b8', transition: 'color 0.2s' }}
-                  onMouseOver={(e) => e.currentTarget.style.color = '#0052ff'}
-                  onMouseOut={(e) => e.currentTarget.style.color = '#94a3b8'}
-                >
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                  </svg>
-                </a>
-                <a
-                  href="https://linkedin.com/company/thenetbots"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="NetBots on LinkedIn"
-                  style={{ color: '#94a3b8', transition: 'color 0.2s' }}
-                  onMouseOver={(e) => e.currentTarget.style.color = '#0052ff'}
-                  onMouseOut={(e) => e.currentTarget.style.color = '#94a3b8'}
-                >
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect x="2" y="9" width="4" height="12" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-            {navigation.footer.map((group, groupIdx) => (
-              <div key={groupIdx} className={styles.linkGroup}>
-                <h3 className={styles.groupTitle}>{group.title}</h3>
-                <ul className={styles.linkList}>
-                  {group.links.map((link, linkIdx) => (
-                    <li key={linkIdx}>
-                      <Link href={link.href} className={styles.footerLink}>
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+function TrustpilotBadge() {
+  return (
+    <a
+      href="https://www.trustpilot.com/review/netbots.io"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="NetBots on Trustpilot - 4.0 out of 5 rating"
+      className="group flex items-center gap-3.5 rounded-2xl border border-ink-border bg-ink-raised/70 px-4 py-3 transition-colors hover:border-brand/50"
+    >
+      <svg viewBox="0 0 36 36" className="size-9 shrink-0" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#00B67A" />
+        <path
+          d="M18 7.5l2.8 8.6h9l-7.3 5.3 2.8 8.6-7.3-5.3-7.3 5.3 2.8-8.6-7.3-5.3h9L18 7.5z"
+          fill="#FFFFFF"
+        />
+      </svg>
+      <div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-sm font-semibold text-ink-foreground">Trustpilot</span>
+          <div className="flex items-center gap-0.5" aria-hidden="true">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <Star key={i} className="size-3 fill-[#00B67A] text-[#00B67A]" />
             ))}
-          </div>
-
-          <div className={styles.divider} />
-
-
-
-          {/* Copyright Bar */}
-          <div className={styles.bottomBar}>
-            <div className={styles.copy}>
-              &copy; {new Date().getFullYear()} {companyInfo.name}. All rights
-              reserved.
-            </div>
-            <div className={styles.legalLinks}>
-              <Link href="/sitemap" className={styles.legalLink}>
-                Sitemap
-              </Link>
-              <Link href="/privacy" className={styles.legalLink}>
-                Privacy Policy
-              </Link>
-              <Link href="/terms" className={styles.legalLink}>
-                Terms & Conditions
-              </Link>
-              <Link href="/refund" className={styles.legalLink}>
-                Refund Policy
-              </Link>
-              <Link href="/cookies" className={styles.legalLink}>
-                Cookie Policy
-              </Link>
-            </div>
+            <Star className="size-3 text-ink-muted/50" />
           </div>
         </div>
-      </footer>
+        <p className="mt-0.5 font-mono text-xs text-ink-muted">4.0 / 5.0 · View Reviews</p>
+      </div>
+    </a>
+  );
+}
 
-      <LeadCaptureModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
-    </>
+function GoogleReviewsBadge() {
+  return (
+    <a
+      href="https://share.google/gaaUuXSdFdCxJhEj1"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="NetBots on Google - 5.0 out of 5 rating"
+      className="group flex items-center gap-3.5 rounded-2xl border border-ink-border bg-ink-raised/70 px-4 py-3 transition-colors hover:border-brand/50"
+    >
+      <svg viewBox="0 0 36 36" className="size-9 shrink-0" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#0036AB" />
+        <path
+          d="M18 9c-5 0-9 4-9 9s4 9 9 9c4.5 0 8.2-3.3 8.9-7.6h-8.9v-3.1h12.2c.2.9.3 1.8.3 2.8 0 6.8-4.7 11.4-12.5 11.4-6.9 0-12.5-5.6-12.5-12.5S11.1 5.5 18 5.5c3.4 0 6.2 1.2 8.4 3.3l-2.5 2.4C22.4 9.8 20.4 9 18 9z"
+          fill="#FFFFFF"
+        />
+      </svg>
+      <div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-sm font-semibold text-ink-foreground">Google Reviews</span>
+          <div className="flex items-center gap-0.5 text-amber-400" aria-hidden="true">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="size-3 fill-current" />
+            ))}
+          </div>
+        </div>
+        <p className="mt-0.5 font-mono text-xs text-ink-muted">5.0 ★ · Google Reviews</p>
+      </div>
+    </a>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="mt-3 bg-ink-deep text-ink-foreground">
+      <div className={cn(container, "py-16")}>
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <img
+              src={media.logo}
+              alt="NetBots"
+              width={160}
+              height={42}
+              loading="lazy"
+              className="h-9 w-auto brightness-0 invert"
+            />
+            <p className="mt-5 max-w-sm leading-relaxed text-ink-muted">{company.tagline}</p>
+
+            {/* Verified Review Platforms */}
+            <div className="mt-7 flex flex-wrap gap-3">
+              <ClutchBadge />
+              <TrustpilotBadge />
+              <GoogleReviewsBadge />
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-xl">Company</h2>
+            <ul className="mt-5 space-y-3">
+              <li>
+                <Link href="/about" className={linkClass}>
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className={linkClass}>
+                  Engineering Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/portfolio" className={linkClass}>
+                  Portfolio &amp; Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link href="/training" className={linkClass}>
+                  Training &amp; Masterclass
+                </Link>
+              </li>
+              <li>
+                <Link href="/careers" className={linkClass}>
+                  Careers
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className={linkClass}>
+                  FAQ
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className={linkClass}>
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-xl">Services</h2>
+            <ul className="mt-5 space-y-3">
+              {services.map((s) => (
+                <li key={s.id}>
+                  <Link href={`/services/${s.slug}`} className={linkClass}>
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/services/ui-ux" className={linkClass}>
+                  UI/UX &amp; Product Design
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className={linkClass}>
+                  All Services
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-xl">Products &amp; Legal</h2>
+            <ul className="mt-5 space-y-3">
+              {products.map((p) => (
+                <li key={p.id}>
+                  <Link
+                    href={p.link ? p.link.href : `/products#${p.id}`}
+                    className={linkClass}
+                  >
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-2">
+                <Link href="/privacy" className={linkClass}>
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className={linkClass}>
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund" className={linkClass}>
+                  Refund Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/cookies" className={linkClass}>
+                  Cookie Policy
+                </Link>
+              </li>
+              <li>
+                <CookiePreferencesButton className={cn(linkClass, "cursor-pointer text-left")} />
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-14 grid gap-8 border-t border-ink-border pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p className="eyebrow text-ink-muted">Skardu HQ</p>
+            <a
+              href={company.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(linkClass, "mt-3 block leading-relaxed")}
+            >
+              {company.legalName}
+              <br />
+              {company.address}
+            </a>
+          </div>
+          <div>
+            <p className="eyebrow text-ink-muted">Rawalpindi Branch</p>
+            <p className="mt-3 leading-relaxed text-ink-muted">
+              {company.branchAddress}
+            </p>
+          </div>
+          <div>
+            <p className="eyebrow text-ink-muted">Email</p>
+            <a href={`mailto:${company.email}`} className={cn(linkClass, "mt-3 block")}>
+              {company.email}
+            </a>
+          </div>
+          <div>
+            <p className="eyebrow text-ink-muted">WhatsApp</p>
+            <a
+              href={company.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(linkClass, "mt-3 block")}
+            >
+              {company.whatsapp}
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-ink-border pt-8 text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 {company.legalName}. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li>
+              <Link href="/sitemap" className={linkClass}>
+                HTML Sitemap
+              </Link>
+            </li>
+            {company.socials.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
   );
 }
