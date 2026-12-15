@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     'Next.js performance guides',
     'AI automation tutorials',
     'Software agency engineering Pakistan',
-    'Saqlain Shah blog',
+    'Syed Saqlain Abbas blog',
     'Syed Saqlain Abbas blog',
     'Skardu tech blog',
   ],

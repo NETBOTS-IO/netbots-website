@@ -472,7 +472,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               </div>
               <div className={styles.authorBoxContent}>
                 <span className={styles.authorBoxLabel}>Written by</span>
-                <h3 className={styles.authorBoxName}>{post.author?.name || 'Saqlain Shah'}</h3>
+                <h3 className={styles.authorBoxName}>{post.author?.name || 'Syed Saqlain Abbas'}</h3>
                 <span className={styles.authorBoxRole}>{post.author?.role || 'Founder & CEO, NetBots'}</span>
                 <p className={styles.authorBoxBio}>
                   {post.author?.bio ||
@@ -509,7 +509,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               </div>
               <h4 className={styles.sidebarCardTitle}>The Founder Lab: 21-Day Masterclass</h4>
               <p className={styles.sidebarCardText}>
-                Accelerate from Developer to Agency Founder. Master fullstack systems, client acquisition, and high-ticket delivery with Saqlain Shah.
+                Accelerate from Developer to Agency Founder. Master fullstack systems, client acquisition, and high-ticket delivery with Syed Saqlain Abbas.
               </p>
               <Link href="/register/the-founder-lab-masterclass" className={styles.sidebarCtaBtn}>
                 Explore Cohort &amp; Apply <ArrowRight size={14} />

@@ -70,7 +70,7 @@ export function CtaBand({
   title,
   text,
   ctaLabel = "Book Your Free Architecture Audit",
-  ctaHref = "/contact",
+  ctaHref = "/audit",
 }: {
   title: string;
   text?: string;

@@ -32,15 +32,15 @@ function buildCsp(nonce: string, isLocal: boolean): string {
   const directives = [
     `default-src 'self'`,
     isProd
-      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.clarity.ms https://www.googletagmanager.com https://www.google-analytics.com`
-      : `script-src 'self' 'nonce-${nonce}' 'unsafe-eval' 'unsafe-inline' https://www.clarity.ms https://www.googletagmanager.com https://www.google-analytics.com`,
+      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.clarity.ms https://www.googletagmanager.com https://www.google-analytics.com https://app.cal.com https://cal.com`
+      : `script-src 'self' 'nonce-${nonce}' 'unsafe-eval' 'unsafe-inline' https://www.clarity.ms https://www.googletagmanager.com https://www.google-analytics.com https://app.cal.com https://cal.com`,
     `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
     `font-src 'self' https://fonts.gstatic.com`,
     `img-src 'self' blob: data: https: http://localhost:* http://127.0.0.1:*`,
-    `connect-src 'self' http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* https://*.api.sanity.io https://*.sanity.io https://region1.google-analytics.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com`,
+    `connect-src 'self' http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* https://*.api.sanity.io https://*.sanity.io https://region1.google-analytics.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com https://app.cal.com https://cal.com`,
     `media-src 'self' blob: data: https:`,
     `object-src 'none'`,
-    `frame-src 'self' https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com`,
+    `frame-src 'self' https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://codepen.io https://www.figma.com https://www.google.com https://app.cal.com https://cal.com`,
     `frame-ancestors 'self'`,
     `base-uri 'self'`,
     `form-action 'self'`,

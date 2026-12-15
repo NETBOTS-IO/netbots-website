@@ -77,7 +77,7 @@ export default async function HomePage() {
                 predictable growth pipelines, delivered in 4–12 weeks.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Link href="/contact" className={btn.light}>
+                <Link href="/audit" className={btn.light}>
                   <BtnArrow />
                   Book Your Free Architecture Audit
                 </Link>

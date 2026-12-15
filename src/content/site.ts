@@ -32,6 +32,7 @@ export type Service = {
   title: string;
   summary: string;
   technology: string;
+  tools: string[];
   approach: string;
   impact: string;
   icon: LucideIcon;
@@ -45,7 +46,20 @@ export const services: Service[] = [
     title: "Enterprise Web Architecture",
     summary:
       "Built on the MERN stack and Next.js for sub-second load times and SEO-first architecture.",
-    technology: "React, Next.js, Node.js, Express, MongoDB",
+    technology: "React 19, Next.js 16, TypeScript, Node.js, Express, MongoDB, PostgreSQL",
+    tools: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "MongoDB",
+      "Prisma ORM",
+      "Tailwind CSS",
+      "GraphQL",
+      "Redis",
+    ],
     approach:
       "Progressive Web Apps (PWAs) and enterprise portals with Server-Side Rendering (SSR) for near-instant load times.",
     impact: "Higher search rankings, zero user drop-off from lag, and a UI/UX built to convert.",
@@ -59,7 +73,18 @@ export const services: Service[] = [
     summary:
       "Local-first AI models and autonomous agents that process sensitive data securely, without compromising your privacy.",
     technology:
-      "LLM APIs, agentic workflows, local-first models, RAG (Retrieval-Augmented Generation)",
+      "LLM APIs, LangGraph, Local-First Models (Ollama), RAG, Vector Databases",
+    tools: [
+      "OpenAI / Claude / Gemini",
+      "LangGraph",
+      "LangChain",
+      "Ollama (Local-First)",
+      "PyTorch",
+      "Python / FastAPI",
+      "RAG & Vector DBs",
+      "n8n / MCP Agents",
+      "Hugging Face",
+    ],
     approach:
       "Bespoke AI agents built around your specific business context, from intelligent customer service to automated data pipelines.",
     impact:
@@ -73,7 +98,17 @@ export const services: Service[] = [
     title: "Strategic Digital Marketing",
     summary:
       "Data-backed SEO and paid campaigns engineered for aggressive, sustainable market capture.",
-    technology: "SEO, Precision PPC, CRO, Full-funnel Analytics",
+    technology: "Technical SEO, AEO/GEO, Precision PPC, CRO, Full-Funnel Analytics",
+    tools: [
+      "Technical SEO & Schema",
+      "AEO / GEO Optimization",
+      "Google Analytics 4",
+      "Google Search Console",
+      "Google & Meta Ads",
+      "Microsoft Clarity",
+      "Semrush / Ahrefs",
+      "CRO & Funnel Testing",
+    ],
     approach:
       "SEO, precision PPC, and conversion rate optimization (CRO), mapping full customer psychology from first click to final sale.",
     impact: "A predictable, scalable pipeline of qualified leads and a dominant digital footprint.",
@@ -86,7 +121,17 @@ export const services: Service[] = [
     title: "Secure Infrastructure & DevOps",
     summary:
       "Seamless SSL deployment, isolated container environments, robust database management for maximum uptime.",
-    technology: "Docker, Nginx, Advanced Linux Security, CI/CD Pipelines",
+    technology: "Docker, Kubernetes, Nginx, Linux Security, CI/CD, Cloudflare",
+    tools: [
+      "Docker",
+      "Kubernetes",
+      "Nginx",
+      "Linux Hardening",
+      "GitHub Actions CI/CD",
+      "Cloudflare WAF & CDN",
+      "AWS / DigitalOcean",
+      "Terraform",
+    ],
     approach:
       "Seamless SSL deployment, isolated container environments, robust database management.",
     impact: "Maximum uptime, hardened data security, seamless scaling during traffic spikes.",
@@ -99,7 +144,17 @@ export const services: Service[] = [
     title: "UI/UX Design & Product Strategy",
     summary:
       "Human-crafted design systems, UX research, and WCAG-accessible interfaces engineered for conversion.",
-    technology: "Figma Design Systems, Prototyping, WCAG 2.2 AA, Tailwind Architecture",
+    technology: "Figma Design Systems, Prototyping, Framer Motion, WCAG 2.2 AA, Tailwind",
+    tools: [
+      "Figma",
+      "Design Systems",
+      "Framer Motion",
+      "WCAG 2.2 AA",
+      "Tailwind Architecture",
+      "Interactive Prototyping",
+      "Storybook",
+      "UX Heatmaps & A/B Testing",
+    ],
     approach:
       "Research-led information architecture, interactive prototypes, and component tokens before writing production code.",
     impact: "Faster onboarding, lower support volume, and higher trial-to-paid product conversion.",
@@ -261,7 +316,7 @@ export const leaders = [
     bio: "Operations strategist, digital marketing expert, and software engineer directing technical operations, conversion funnels, and enterprise client relationships at NetBots. Karamat bridges high-conversion digital marketing psychology with full-stack engineering to ensure client platforms scale predictably and drive sustainable growth.",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-karamat-ali", external: true },
-      { label: "WhatsApp", href: "https://wa.me/923554135815", external: true },
+      { label: "karamat@netbots.io", href: "mailto:karamat@netbots.io", external: false },
       { label: "+92-3554135815", href: "tel:+923554135815", external: false },
     ],
   },

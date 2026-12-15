@@ -239,8 +239,6 @@ export function Footer() {
               rel="noopener noreferrer"
               className={cn(linkClass, "mt-3 block leading-relaxed")}
             >
-              {company.legalName}
-              <br />
               {company.address}
             </a>
           </div>

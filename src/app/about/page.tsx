@@ -96,21 +96,23 @@ export default function AboutPage() {
             {leaders.map((l) => (
               <li
                 key={l.name}
-                className="overflow-hidden rounded-3xl bg-ink text-ink-foreground shadow-card sm:grid sm:grid-cols-[14rem_1fr]"
+                className="flex flex-col overflow-hidden rounded-3xl bg-ink text-ink-foreground shadow-card sm:grid sm:grid-cols-[14rem_1fr]"
               >
-                <img
-                  src={l.photo}
-                  alt={`${l.name} - ${l.role} at NetBots`}
-                  loading="lazy"
-                  width={640}
-                  height={640}
-                  className="aspect-square size-full object-cover object-top sm:aspect-auto"
-                />
-                <div className="flex flex-col p-7">
-                  <h3 className="text-2xl">{l.name}</h3>
-                  <p className="eyebrow mt-2 text-xs text-brand">{l.role}</p>
-                  <p className="mt-4 flex-1 leading-relaxed text-ink-muted">{l.bio}</p>
-                  <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-ink-border pt-5 text-sm">
+                <div className="aspect-4/3 w-full shrink-0 overflow-hidden bg-ink-deep sm:aspect-auto sm:h-full">
+                  <img
+                    src={l.photo}
+                    alt={`${l.name} - ${l.role} at NetBots`}
+                    loading="lazy"
+                    width={640}
+                    height={640}
+                    className="size-full object-cover object-top"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
+                  <h3 className="text-xl sm:text-2xl">{l.name}</h3>
+                  <p className="eyebrow mt-1.5 text-xs text-brand sm:mt-2">{l.role}</p>
+                  <p className="mt-4 hidden flex-1 text-base leading-relaxed text-ink-muted sm:block">{l.bio}</p>
+                  <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-ink-border pt-4 text-sm sm:mt-6 sm:pt-5">
                     {l.links.map((link) => (
                       <li key={link.href}>
                         <a

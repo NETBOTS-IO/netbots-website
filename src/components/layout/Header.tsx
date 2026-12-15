@@ -37,6 +37,7 @@ export function Header() {
     "/blog",
     "/careers",
     "/faq",
+    "/audit",
     "/contact",
     "/training",
     "/register/the-founder-lab-masterclass",

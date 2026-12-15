@@ -2,14 +2,14 @@ import { Metadata } from 'next';
 import { JsonLd } from '@/components/structured-data/JsonLd';
 
 export const metadata: Metadata = {
-  title: 'The Founder Lab - 21-Day Masterclass by Saqlain Shah | NetBots',
+  title: 'The Founder Lab - 21-Day Masterclass by Syed Saqlain Abbas | NetBots',
   description:
-    'Build the company. Not just the resume. A 21-day masterclass (90 min/day) led by Saqlain Shah (Founder & CEO, NetBots). Learn development, AI automation, high-ticket sales & startup leadership. On-site in Skardu & Live Online.',
+    'Build the company. Not just the resume. A 21-day masterclass (90 min/day) led by Syed Saqlain Abbas (Founder & CEO, NetBots). Learn development, AI automation, high-ticket sales & startup leadership. On-site in Skardu & Live Online.',
   keywords: [
     'The Founder Lab',
     'The Founder Lab masterclass',
-    'Saqlain Shah Masterclass',
-    'Saqlain Shah NetBots',
+    'Syed Saqlain Abbas Masterclass',
+    'Syed Saqlain Abbas NetBots',
     'NetBots Masterclass registration',
     '21 Day Masterclass Pakistan',
     'Startup masterclass for university students',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'The Founder Lab: 21-Day Masterclass | NetBots',
     description:
-      'Build the company. Not just the resume. A 21-day hands-on masterclass led personally by Saqlain Shah, Founder & CEO of NetBots. Group Cohort (PKR 5,000) & 1-on-1 Mentorship (PKR 25,000). On-site & Online.',
+      'Build the company. Not just the resume. A 21-day hands-on masterclass led personally by Syed Saqlain Abbas, Founder & CEO of NetBots. Group Cohort (PKR 5,000) & 1-on-1 Mentorship (PKR 25,000). On-site & Online.',
     url: 'https://netbots.io/register/the-founder-lab-masterclass',
     siteName: 'NetBots',
     images: [
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'The Founder Lab: 21-Day Masterclass by Saqlain Shah | NetBots',
+    title: 'The Founder Lab: 21-Day Masterclass by Syed Saqlain Abbas | NetBots',
     description:
       'Build the company. Not just the resume. 21-day masterclass on Development, Automation, Sales & Leadership. On-site & Online.',
     images: ['https://netbots.io/images/founder-lab/the-founder-lab-poster.jpg'],
@@ -77,7 +77,7 @@ export default function FounderLabLayout({
     name: 'The Founder Lab: 21-Day Masterclass',
     courseCode: 'NETBOTS-TFL-21',
     description:
-      'A 21-day masterclass where Saqlain Shah, Founder & CEO of NetBots, shares the full playbook behind building a real company: development, automation, sales, and leadership. Available on-site in Skardu and live online across Pakistan.',
+      'A 21-day masterclass where Syed Saqlain Abbas, Founder & CEO of NetBots, shares the full playbook behind building a real company: development, automation, sales, and leadership. Available on-site in Skardu and live online across Pakistan.',
     provider: {
       '@type': 'Organization',
       name: 'NetBots (SMC-Private) Limited',
@@ -94,7 +94,7 @@ export default function FounderLabLayout({
     },
     instructor: {
       '@type': 'Person',
-      name: 'Saqlain Shah',
+      name: 'Syed Saqlain Abbas',
       jobTitle: 'Founder & CEO',
       worksFor: {
         '@type': 'Organization',
@@ -167,7 +167,7 @@ export default function FounderLabLayout({
         name: 'What is The Founder Lab 21-Day Masterclass?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The Founder Lab is a 21-day intensive masterclass (90 minutes daily) led by Saqlain Shah, Founder & CEO of NetBots. It covers real-world software development, AI automation workflows, high-ticket sales pitching, and founder leadership.',
+          text: 'The Founder Lab is a 21-day intensive masterclass (90 minutes daily) led by Syed Saqlain Abbas, Founder & CEO of NetBots. It covers real-world software development, AI automation workflows, high-ticket sales pitching, and founder leadership.',
         },
       },
       {
@@ -175,7 +175,7 @@ export default function FounderLabLayout({
         name: 'What is the fee / pricing for The Founder Lab?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The Group Cohort track is PKR 5,000 per student. The dedicated 1-on-1 Founder Mentorship track directly with CEO Saqlain Shah is PKR 25,000.',
+          text: 'The Group Cohort track is PKR 5,000 per student. The dedicated 1-on-1 Founder Mentorship track directly with CEO Syed Saqlain Abbas is PKR 25,000.',
         },
       },
       {

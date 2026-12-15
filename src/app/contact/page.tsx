@@ -242,8 +242,6 @@ export default function ContactPage() {
                           rel="noopener noreferrer"
                           className="mt-1 block leading-relaxed text-ink-muted hover:text-brand"
                         >
-                          {company.legalName}
-                          <br />
                           {company.address}
                         </a>
                       </div>

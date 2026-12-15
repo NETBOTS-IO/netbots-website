@@ -14,7 +14,7 @@ export const fallbackPosts: BlogPost[] = [
     estimatedReadTime: '6 min read',
     featured: true,
     author: {
-      name: 'Saqlain Shah',
+      name: 'Syed Saqlain Abbas',
       role: 'Founder & CEO, NetBots',
       avatarUrl: '/images/profileImage-ceo.avif',
       bio: 'Systems architect and CEO at NetBots, engineering enterprise platforms and AI automation systems.',
@@ -171,7 +171,7 @@ export const fallbackPosts: BlogPost[] = [
     estimatedReadTime: '5 min read',
     featured: false,
     author: {
-      name: 'Saqlain Shah',
+      name: 'Syed Saqlain Abbas',
       role: 'Founder & CEO, NetBots',
       avatarUrl: '/images/profileImage-ceo.avif',
       bio: 'Systems architect and CEO at NetBots, engineering enterprise platforms and AI automation systems.',
@@ -302,7 +302,7 @@ export const fallbackPosts: BlogPost[] = [
     estimatedReadTime: '7 min read',
     featured: false,
     author: {
-      name: 'Saqlain Shah',
+      name: 'Syed Saqlain Abbas',
       role: 'Founder & CEO, NetBots',
       avatarUrl: '/images/profileImage-ceo.avif',
       bio: 'Systems architect and CEO at NetBots, engineering enterprise platforms and AI automation systems.',

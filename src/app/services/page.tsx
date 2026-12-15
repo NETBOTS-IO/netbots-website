@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { CtaBand, PageHero, container } from "@/components/site/ui";
+import { TechBadge } from "@/components/site/TechBadge";
 import { BreadcrumbListSchema } from "@/components/structured-data/BreadcrumbListSchema";
 import { services, techStack } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -47,12 +48,24 @@ export default function ServicesPage() {
                     { label: "Approach", text: s.approach },
                     { label: "Business Impact", text: s.impact },
                   ].map((col) => (
-                    <div key={col.label} className="rounded-2xl bg-card p-6 shadow-card">
+                    <div key={col.label} className="card-hover rounded-2xl bg-card p-6 shadow-card">
                       <dt className="eyebrow text-xs text-muted-foreground">{col.label}</dt>
                       <dd className="mt-3 leading-relaxed">{col.text}</dd>
                     </div>
                   ))}
                 </dl>
+                {s.tools?.length ? (
+                  <div className="mt-6 border-t border-border/70 pt-6">
+                    <p className="eyebrow text-xs text-muted-foreground">
+                      Tools, Stack &amp; Advanced Frameworks
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2.5">
+                      {s.tools.map((tool) => (
+                        <TechBadge key={tool} name={tool} />
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -69,12 +82,12 @@ export default function ServicesPage() {
               </p>
               <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {techStack.map((group) => (
-                  <li key={group.category} className="rounded-2xl border border-ink-border bg-ink-raised/60 p-7">
+                  <li key={group.category} className="card-hover rounded-2xl border border-ink-border bg-ink-raised/60 p-7">
                     <h3 className="text-xl text-brand">{group.category}</h3>
                     <ul className="mt-5 space-y-4">
                       {group.items.map((item) => (
-                        <li key={item.name}>
-                          <p className="font-medium">{item.name}</p>
+                        <li key={item.name} className="space-y-1.5">
+                          <TechBadge name={item.name} variant="dark" />
                           <p className="text-sm text-ink-muted">{item.note}</p>
                         </li>
                       ))}

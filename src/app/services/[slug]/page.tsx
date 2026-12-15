@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { CtaBand, PageHero, container } from "@/components/site/ui";
+import { TechBadge } from "@/components/site/TechBadge";
 import { BreadcrumbListSchema } from "@/components/structured-data/BreadcrumbListSchema";
 import { ProfessionalServiceSchema } from "@/components/structured-data/ProfessionalServiceSchema";
 import { cn } from "@/lib/utils";
@@ -28,7 +29,19 @@ const serviceData: Record<
     metaDescription:
       "NetBots engineers scalable MERN-stack web platforms, PWAs, and enterprise portals with SSR for near-instant load times. Based in Skardu, Gilgit-Baltistan - serving clients globally. Book a free audit.",
     desc: "Progressive Web Apps (PWAs) and enterprise portals with Server-Side Rendering (SSR) for near-instant load times.",
-    stack: ["React", "Next.js", "Node.js", "Express", "MongoDB"],
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "MongoDB",
+      "Prisma ORM",
+      "Tailwind CSS",
+      "GraphQL",
+      "Redis",
+    ],
     approach:
       "We architect from the ground up, using no templates and no shortcuts. Every system is built for your specific scale, security, and performance requirements using the MERN stack and modern SSR frameworks.",
     impact:
@@ -40,7 +53,17 @@ const serviceData: Record<
     metaDescription:
       "Bespoke AI agents, LLM integrations, and local-first models built for your business. NetBots deploys intelligent automation that runs 24/7 without manual bottlenecks. Book a free AI audit.",
     desc: "Bespoke AI agents built around your specific business context, from intelligent customer service to automated data pipelines.",
-    stack: ["LLM APIs", "Agentic Workflows", "Local-First Models", "RAG"],
+    stack: [
+      "OpenAI / Claude / Gemini",
+      "LangGraph",
+      "LangChain",
+      "Ollama (Local-First)",
+      "PyTorch",
+      "Python / FastAPI",
+      "RAG & Vector DBs",
+      "n8n / MCP Agents",
+      "Hugging Face",
+    ],
     approach:
       "We deploy AI that respects your data. Local-first models process sensitive information without ever routing through third-party providers, which is critical for finance and healthcare clients.",
     impact:
@@ -52,7 +75,16 @@ const serviceData: Record<
     metaDescription:
       "Enterprise SEO, precision PPC, and conversion rate optimization engineered to drive measurable revenue. NetBots builds dominant digital footprints in Gilgit-Baltistan and globally.",
     desc: "Full-funnel SEO, precision PPC, and conversion rate optimization (CRO), mapping complete customer psychology from first click to final conversion.",
-    stack: ["Technical SEO", "Precision PPC", "Conversion Optimization", "Full-Funnel Analytics"],
+    stack: [
+      "Technical SEO & Schema",
+      "AEO / GEO Optimization",
+      "Google Analytics 4",
+      "Google Search Console",
+      "Google & Meta Ads",
+      "Microsoft Clarity",
+      "Semrush / Ahrefs",
+      "CRO & Funnel Testing",
+    ],
     approach:
       "We don't guess; we map. Every campaign is built on customer intent data, deep SERP analysis, and conversion funnel architecture that turns clicks into revenue.",
     impact:
@@ -64,7 +96,16 @@ const serviceData: Record<
     metaDescription:
       "Docker containerization, Nginx reverse proxies, Linux security hardening, and zero-downtime CI/CD pipelines. NetBots engineers resilient cloud infrastructure.",
     desc: "Automated SSL deployment, isolated container environments, and robust database management for maximum enterprise uptime.",
-    stack: ["Docker", "Nginx", "Linux Hardening", "CI/CD Pipelines", "Cloudflare"],
+    stack: [
+      "Docker",
+      "Kubernetes",
+      "Nginx",
+      "Linux Hardening",
+      "GitHub Actions CI/CD",
+      "Cloudflare WAF & CDN",
+      "AWS / DigitalOcean",
+      "Terraform",
+    ],
     approach:
       "Infrastructure as code, containerized microservices, and hardened security protocols. We build resilient systems engineered to scale seamlessly under heavy traffic.",
     impact:
@@ -76,7 +117,16 @@ const serviceData: Record<
     metaDescription:
       "Human-centric UI/UX design, interactive prototypes, and design systems built to maximize conversion and user retention. Book a design consultation with NetBots.",
     desc: "User-centered interface design, interactive design systems, and friction-free user journeys engineered to maximize conversion.",
-    stack: ["Figma", "Design Systems", "Interactive Prototyping", "User Research", "A/B Testing"],
+    stack: [
+      "Figma",
+      "Design Systems",
+      "Framer Motion",
+      "WCAG 2.2 AA",
+      "Tailwind Architecture",
+      "Interactive Prototyping",
+      "Storybook",
+      "UX Heatmaps & A/B Testing",
+    ],
     approach:
       "We combine behavioral psychology with modern aesthetic principles to craft digital interfaces that feel fluid, responsive, and intuitive.",
     impact:
@@ -156,11 +206,8 @@ export default async function ServicePage({
           <p>{data.desc}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {data.stack.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-full border border-ink-border bg-ink-raised/60 px-3.5 py-1 font-mono text-xs text-brand"
-              >
-                {tech}
+              <li key={tech}>
+                <TechBadge name={tech} variant="dark" />
               </li>
             ))}
           </ul>
@@ -176,13 +223,25 @@ export default async function ServicePage({
           </Link>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-3xl bg-surface p-8 sm:p-10">
+            <div className="card-hover rounded-3xl bg-surface p-8 sm:p-10">
               <p className="eyebrow text-xs text-brand-strong">Our Approach</p>
               <p className="mt-4 text-lg leading-relaxed text-foreground">{data.approach}</p>
             </div>
-            <div className="rounded-3xl bg-ink p-8 text-ink-foreground sm:p-10">
+            <div className="card-hover rounded-3xl bg-ink p-8 text-ink-foreground sm:p-10">
               <p className="eyebrow text-xs text-brand">Business Impact</p>
               <p className="mt-4 text-lg leading-relaxed text-ink-muted">{data.impact}</p>
+            </div>
+          </div>
+
+          <div className="mt-8 rounded-3xl border border-border bg-surface p-8 sm:p-10">
+            <p className="eyebrow text-xs text-brand-strong">Tools, Stack &amp; Advanced Frameworks</p>
+            <h2 className="mt-2 text-2xl font-medium text-foreground">
+              Top-Rated Technologies We Use for {data.title}
+            </h2>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {data.stack.map((tech) => (
+                <TechBadge key={tech} name={tech} />
+              ))}
             </div>
           </div>
         </section>

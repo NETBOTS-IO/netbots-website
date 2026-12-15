@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck, SlidersHorizontal, X } from 'lucide-react';
 import styles from './CookieBanner.module.css';
 
-const CONSENT_STORAGE_KEY = 'netbots_cookie_consent_v2';
+const CONSENT_KEY = 'netbots_cookie_consent_v2';
 
 type ConsentPreferences = {
   necessary: true;
@@ -14,6 +14,18 @@ type ConsentPreferences = {
   marketing: boolean;
   updatedAt: string;
 };
+
+function readCookie(name: string): string | null {
+  if (typeof document === 'undefined') return null;
+  const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+function writeSessionCookie(name: string, value: string) {
+  if (typeof document === 'undefined') return;
+  // Session cookie (no Expires/Max-Age): persists while browser session is open, expires on close
+  document.cookie = `${name}=${encodeURIComponent(value)}; path=/; SameSite=Lax`;
+}
 
 function applyGtagConsent(prefs: { analytics: boolean; marketing: boolean }) {
   if (typeof window === 'undefined' || !(window as any).gtag) return;
@@ -79,9 +91,11 @@ export function CookieBanner() {
       marketing,
       updatedAt: new Date().toISOString(),
     };
+    const serialized = JSON.stringify(payload);
     try {
-      localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(payload));
+      sessionStorage.setItem(CONSENT_KEY, serialized);
     } catch {}
+    writeSessionCookie(CONSENT_KEY, serialized);
     applyGtagConsent({ analytics, marketing });
     setAnalyticsEnabled(analytics);
     setMarketingEnabled(marketing);
@@ -91,7 +105,12 @@ export function CookieBanner() {
 
   useEffect(() => {
     setMounted(true);
-    const saved = parseSavedConsent(localStorage.getItem(CONSENT_STORAGE_KEY));
+    // Check tab-scoped sessionStorage first so closing & reopening the tab re-prompts cleanly
+    let raw: string | null = null;
+    try {
+      raw = sessionStorage.getItem(CONSENT_KEY);
+    } catch {}
+    const saved = parseSavedConsent(raw);
     if (!saved) {
       setShowBanner(true);
     } else {
@@ -102,7 +121,11 @@ export function CookieBanner() {
 
     if (typeof window !== 'undefined') {
       (window as any).openCookiePreferences = () => {
-        const current = parseSavedConsent(localStorage.getItem(CONSENT_STORAGE_KEY));
+        let currentRaw: string | null = null;
+        try {
+          currentRaw = sessionStorage.getItem(CONSENT_KEY);
+        } catch {}
+        const current = parseSavedConsent(currentRaw || readCookie(CONSENT_KEY));
         if (current) {
           setAnalyticsEnabled(current.analytics);
           setMarketingEnabled(current.marketing);
