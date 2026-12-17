@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Globe2 } from "lucide-react";
 
 import { TechBadge } from "@/components/site/TechBadge";
 import type { PortfolioCategory, PortfolioProject } from "@/content/case-studies";
@@ -9,15 +9,27 @@ import { cn } from "@/lib/utils";
 
 const CATEGORIES: Array<"All" | PortfolioCategory> = [
   "All",
-  "Healthcare & Pharmacy",
-  "Tourism & Portals",
+  "Hospitality & Tourism",
+  "Healthcare & Blockchain",
+  "Automotive Marketplaces",
+  "FinTech & Accounting",
+  "Custom E-Commerce",
   "AI Bots & Automation",
-  "Marketing & Sales Growth",
-  "Software & Startups",
+  "SEO, Marketing & Branding",
 ];
 
-export function PortfolioClient({ projects }: { projects: PortfolioProject[] }) {
-  const [activeCategory, setActiveCategory] = useState<"All" | PortfolioCategory>("All");
+export function PortfolioClient({
+  projects,
+  selectedCategory,
+  onSelectCategory,
+}: {
+  projects: PortfolioProject[];
+  selectedCategory?: "All" | PortfolioCategory;
+  onSelectCategory?: (cat: "All" | PortfolioCategory) => void;
+}) {
+  const [internalCat, setInternalCat] = useState<"All" | PortfolioCategory>("All");
+  const activeCategory = selectedCategory ?? internalCat;
+  const setCategory = onSelectCategory ?? setInternalCat;
 
   const filtered =
     activeCategory === "All"
@@ -26,7 +38,7 @@ export function PortfolioClient({ projects }: { projects: PortfolioProject[] }) 
 
   return (
     <div>
-      {/* Filter Pills */}
+      {/* Niche Filter Pills */}
       <div className="flex flex-wrap gap-2">
         {CATEGORIES.map((cat) => {
           const count =
@@ -38,7 +50,7 @@ export function PortfolioClient({ projects }: { projects: PortfolioProject[] }) 
             <button
               key={cat}
               type="button"
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => setCategory(cat)}
               className={cn(
                 "inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
                 isActive
@@ -50,9 +62,7 @@ export function PortfolioClient({ projects }: { projects: PortfolioProject[] }) 
               <span
                 className={cn(
                   "rounded-full px-1.5 py-0.5 font-mono text-[11px]",
-                  isActive
-                    ? "bg-white/20 text-white"
-                    : "bg-surface text-muted-foreground",
+                  isActive ? "bg-white/20 text-white" : "bg-surface text-muted-foreground",
                 )}
               >
                 {count}
@@ -62,7 +72,7 @@ export function PortfolioClient({ projects }: { projects: PortfolioProject[] }) 
         })}
       </div>
 
-      {/* Detailed Project Grid */}
+      {/* Niche-Grouped Project Cards (No Logo Clutter) */}
       <ul className="mt-10 grid gap-6 lg:grid-cols-2">
         {filtered.map((project) => (
           <li
@@ -70,38 +80,21 @@ export function PortfolioClient({ projects }: { projects: PortfolioProject[] }) 
             id={project.id}
             className="flex flex-col rounded-3xl border border-border bg-surface p-7 shadow-card sm:p-8"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <span className="eyebrow rounded-full border border-border bg-card px-3 py-1 text-[0.68rem] text-brand-strong">
                 {project.category}
               </span>
-              <span className="font-mono text-xs text-muted-foreground">
-                {project.projectType}
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                <Globe2 className="size-3.5 text-brand-strong" aria-hidden="true" />
+                <span>{project.region}</span>
               </span>
             </div>
 
-            {project.logos.length > 0 ? (
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                {project.logos.map((logo) => (
-                  <div
-                    key={logo.name}
-                    className="flex items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-1.5"
-                    title={logo.name}
-                  >
-                    <img
-                      src={logo.src}
-                      alt={logo.name}
-                      width={80}
-                      height={28}
-                      loading="lazy"
-                      className="h-6 w-auto max-w-[4.5rem] object-contain"
-                    />
-                    <span className="text-xs font-medium text-foreground">{logo.name}</span>
-                  </div>
-                ))}
-              </div>
-            ) : null}
+            <p className="mt-4 font-mono text-xs font-medium text-brand-strong">
+              {project.projectType}
+            </p>
 
-            <h3 className="mt-5 text-2xl leading-snug font-medium text-foreground">
+            <h3 className="mt-2 text-2xl leading-snug font-medium text-foreground">
               {project.title}
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">

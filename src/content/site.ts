@@ -341,7 +341,8 @@ export type TeamMember = {
   name: string;
   role: string;
   department:
-    | "Engineering Leadership"
+    | "Enterprise Systems"
+    | "AI & Autonomous Systems"
     | "Sales & Growth Leadership"
     | "Global Leadership"
     | "Engineering & Product Design"
@@ -354,10 +355,17 @@ export type TeamMember = {
 export const departmentHeads: TeamMember[] = [
   {
     name: "Ahsan",
-    role: "Head of Engineering",
-    department: "Engineering Leadership",
+    role: "Head of Enterprise Engineering & ERP Systems",
+    department: "Enterprise Systems",
     photo: "/team/ahsan.avif",
-    bio: "Leads software delivery, Scrum sprint management, CI/CD pipelines, and automated QA/testing standards across all enterprise projects.",
+    bio: "Leads large-scale ERP architectures, legacy system modernization, Scrum sprint delivery, CI/CD pipelines, and enterprise QA standards.",
+  },
+  {
+    name: "Zuhair",
+    role: "Head of AI & Autonomous Systems",
+    department: "AI & Autonomous Systems",
+    photo: "/team/zuhair.avif",
+    bio: "Leads applied AI engineering, autonomous multi-agent workflows, local-first LLM pipelines, and intelligent automation platforms.",
   },
   {
     name: "Afaq",

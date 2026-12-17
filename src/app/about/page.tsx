@@ -1,6 +1,7 @@
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { DarkPanelWatermark } from "@/components/site/NetworkLogoMark";
+import { TeamCarouselSlider } from "@/components/site/TeamCarouselSlider";
 import { CtaBand, Eyebrow, PageHero, container } from "@/components/site/ui";
 import { BreadcrumbListSchema } from "@/components/structured-data/BreadcrumbListSchema";
 import { FAQPageSchema } from "@/components/structured-data/FAQPageSchema";
@@ -18,7 +19,6 @@ import {
   principles,
   stats,
   teamMembers,
-  type TeamMember,
 } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -152,11 +152,7 @@ export default function AboutPage() {
             expansion, and growth across Pakistan, the United States, and Europe.
           </p>
 
-          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {departmentHeads.map((member) => (
-              <TeamMemberCard key={`${member.name}-${member.role}`} member={member} />
-            ))}
-          </ul>
+          <TeamCarouselSlider members={departmentHeads} direction="left" durationSeconds={38} />
         </section>
 
         {/* Core Team */}
@@ -170,11 +166,7 @@ export default function AboutPage() {
             the United States, and Europe.
           </p>
 
-          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {teamMembers.map((member) => (
-              <TeamMemberCard key={`${member.name}-${member.role}`} member={member} />
-            ))}
-          </ul>
+          <TeamCarouselSlider members={teamMembers} direction="right" durationSeconds={52} />
         </section>
 
         {/* Operating Principles */}
@@ -253,45 +245,5 @@ export default function AboutPage() {
 
       <Footer />
     </div>
-  );
-}
-
-function TeamMemberCard({ member }: { member: TeamMember }) {
-  const initials = member.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
-  return (
-    <li className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-transform duration-200 hover:-translate-y-1">
-      <div className="aspect-square w-full overflow-hidden bg-ink">
-        {member.photo ? (
-          <img
-            src={member.photo}
-            alt={`${member.name} - ${member.role} at NetBots`}
-            loading="lazy"
-            width={512}
-            height={512}
-            className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="ink-glow flex size-full items-center justify-center text-ink-foreground">
-            <span className="font-display text-4xl font-medium tracking-wider text-brand">
-              {initials}
-            </span>
-          </div>
-        )}
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <span className="eyebrow text-[0.68rem] text-brand-strong">{member.department}</span>
-        <h3 className="mt-1.5 text-lg font-medium text-foreground">{member.name}</h3>
-        <p className="mt-1 text-sm leading-snug text-muted-foreground">{member.role}</p>
-        {member.bio ? (
-          <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">{member.bio}</p>
-        ) : null}
-      </div>
-    </li>
   );
 }

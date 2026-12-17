@@ -24,7 +24,7 @@ export const fallbackPosts: BlogPost[] = [
       'Deployed across 50+ enterprise web platforms at NetBots, consistently achieving 98-100 Google Lighthouse Performance & SEO scores.',
     reviewedBy: {
       name: 'Ahsan',
-      role: 'Head of Engineering, NetBots',
+      role: 'Head of Enterprise Engineering & ERP Systems, NetBots',
       credentials: 'Enterprise Full-Stack & Cloud Architect',
       bio: 'Leads software delivery, CI/CD pipelines, and performance engineering standards across NetBots client platforms.',
       avatarUrl: '/team/ahsan.avif',

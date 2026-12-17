@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Bot, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Bot, CheckCircle2, Layers } from "lucide-react";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -8,8 +8,12 @@ import { DarkPanelWatermark } from "@/components/site/NetworkLogoMark";
 import { TechBadge } from "@/components/site/TechBadge";
 import { BtnArrow, CtaBand, Eyebrow, PageHero, btn, container } from "@/components/site/ui";
 import { BreadcrumbListSchema } from "@/components/structured-data/BreadcrumbListSchema";
-import { aiBotVariants, caseStudies, portfolioProjects } from "@/content/case-studies";
-import { clients } from "@/content/media";
+import {
+  aiBotVariants,
+  caseStudies,
+  nicheOverviews,
+  portfolioProjects,
+} from "@/content/case-studies";
 import { cn } from "@/lib/utils";
 
 export default function PortfolioPage() {
@@ -24,18 +28,19 @@ export default function PortfolioPage() {
       <Header />
 
       <main>
-        <PageHero eyebrow="Portfolio & Case Studies" title="Real Systems." accent="Proven Growth.">
+        <PageHero eyebrow="Portfolio · 50+ Projects Delivered" title="50+ Systems," accent="Across 7 Niches.">
           <p>
-            Explore how NetBots partners with healthcare clinics, pharmacies, tour operators, luxury
-            hotels, restaurants, startups, and B2B enterprises across custom software, booking
-            portals, AI bot variants, and revenue marketing.
+            From our largest vertical in Hospitality &amp; Tourism (HotelSync HMS, tour booking
+            portals, and direct-booking ads) to international Blockchain Healthcare, UK Clinic
+            Software, Sweden &amp; Norway Automotive Marketplaces, Norway Accounting Systems, Custom
+            E-Commerce, AI Bots, and Growth Marketing.
           </p>
           <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
-              { label: "Partner Brands", value: `${clients.length}+` },
-              { label: "Core Verticals", value: "5 Sectors" },
+              { label: "Delivered", value: "50+ Projects" },
+              { label: "Specialized Niches", value: "7 Industries" },
+              { label: "Global Footprint", value: "PK, UK, SE, NO, US" },
               { label: "AI Bot Variants", value: "4 Architectures" },
-              { label: "Delivery Scope", value: "Software + Growth" },
             ].map((stat) => (
               <div
                 key={stat.label}
@@ -50,19 +55,67 @@ export default function PortfolioPage() {
           </dl>
         </PageHero>
 
-        {/* Flagship Case Studies */}
+        {/* 50+ Projects Breakdown by Niche */}
         <section className={cn(container, "py-14 sm:py-20")}>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <Eyebrow>Flagship Work</Eyebrow>
+            <div className="max-w-3xl">
+              <Eyebrow>Delivery Footprint</Eyebrow>
               <h2 className="mt-3 text-3xl font-medium sm:text-4xl">
-                Featured Enterprise Case Studies
+                50+ Projects Organized by Industry &amp; Niche
               </h2>
+              <p className="mt-3 text-muted-foreground">
+                Every engagement is engineered around the exact compliance, workflow, and revenue
+                needs of its vertical.
+              </p>
             </div>
             <Link href="/audit" className={cn(btn.dark, "self-start sm:self-auto")}>
               <BtnArrow />
-              Discuss Your Project
+              Start Your Project
             </Link>
+          </div>
+
+          <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {nicheOverviews.map((niche) => (
+              <li
+                key={niche.category}
+                className="card-hover flex flex-col rounded-3xl border border-border bg-surface p-6 shadow-card"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 font-mono text-xs font-semibold text-brand-strong">
+                    <Layers className="size-3.5" aria-hidden="true" />
+                    {niche.projectCount}
+                  </span>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    {niche.regions}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 text-xl font-medium text-foreground">{niche.category}</h3>
+                <p className="mt-1.5 text-sm font-medium text-brand-strong">{niche.headline}</p>
+
+                <ul className="mt-4 space-y-2 border-t border-border/80 pt-4 text-xs leading-relaxed text-muted-foreground">
+                  {niche.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2">
+                      <CheckCircle2
+                        className="mt-0.5 size-3.5 shrink-0 text-brand-strong"
+                        aria-hidden="true"
+                      />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Flagship Case Studies */}
+        <section className={cn(container, "pb-14 sm:pb-20")}>
+          <div className="max-w-3xl">
+            <Eyebrow>Flagship Case Studies</Eyebrow>
+            <h2 className="mt-3 text-3xl font-medium sm:text-4xl">
+              Featured Enterprise &amp; International Builds
+            </h2>
           </div>
 
           <div className="mt-10 space-y-8">
@@ -109,16 +162,17 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* Interactive Client Portfolio Across Industries */}
+        {/* Interactive Niche Portfolio Catalog */}
         <section className={cn(container, "pb-14 sm:pb-20")}>
           <div className="mb-8 max-w-3xl">
-            <Eyebrow>Client Portfolio Directory</Eyebrow>
+            <Eyebrow>Detailed Portfolio Breakdown</Eyebrow>
             <h2 className="mt-3 text-3xl font-medium sm:text-4xl">
-              Detailed Projects Across Industries &amp; Channels
+              Explore Projects by Industry &amp; Capability
             </h2>
             <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
-              Filter by industry or capability to explore the systems, booking portals, AI bots, and
-              revenue marketing campaigns we have delivered.
+              Filter by niche to inspect how NetBots delivers websites, booking portals, blockchain
+              healthcare, European automotive marketplaces, accounting platforms, e-commerce, AI
+              bots, and growth campaigns.
             </p>
           </div>
 
@@ -126,7 +180,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* 4 AI Bot Variants Showcase */}
-        <section className="px-2 sm:px-4">
+        <section className="px-2 pb-14 sm:px-4 sm:pb-20">
           <div className="ink-glow relative overflow-hidden rounded-3xl text-ink-foreground">
             <DarkPanelWatermark />
             <div className={cn(container, "relative z-10 py-14 sm:py-20")}>
@@ -183,46 +237,9 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* Full Client Roster */}
-        <section className={cn(container, "py-14 sm:py-20")}>
-          <div className="max-w-2xl">
-            <Eyebrow>Trusted Partners</Eyebrow>
-            <h2 className="mt-3 text-3xl font-medium sm:text-4xl">
-              Companies &amp; Brands We Have Worked With
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              {clients.length} verified hospitality, healthcare, tour operator, logistics, and
-              technology partners served across software engineering, portals, and growth marketing.
-            </p>
-          </div>
-
-          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {clients.map((client) => (
-              <li
-                key={client.key}
-                className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-border bg-surface p-4 text-center shadow-xs transition-colors hover:border-brand-strong/40 hover:bg-card"
-              >
-                <div className="flex h-12 w-full items-center justify-center">
-                  <img
-                    src={client.logo}
-                    alt={client.name}
-                    width={120}
-                    height={48}
-                    loading="lazy"
-                    className="max-h-10 w-auto object-contain"
-                  />
-                </div>
-                <span className="line-clamp-2 text-xs font-medium text-foreground">
-                  {client.name}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <CtaBand
           title="Ready to build your platform or scale your leads?"
-          text="Book a free architecture and growth audit with NetBots. We will review your workflow, recommend the right software or AI bot setup, and map a clear timeline."
+          text="Book a free architecture and growth audit with NetBots. We will review your workflow, recommend the right software, marketplace, e-commerce, or AI bot setup, and map a clear timeline."
         />
       </main>
 
