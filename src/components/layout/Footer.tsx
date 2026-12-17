@@ -114,14 +114,19 @@ export function Footer() {
       <div className={cn(container, "py-16")}>
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <img
-              src={media.logo}
-              alt="NetBots"
-              width={160}
-              height={42}
-              loading="lazy"
-              className="h-9 w-auto brightness-0 invert"
-            />
+            <Link
+              href="/"
+              className="inline-flex items-center transition-opacity duration-200 hover:opacity-90"
+            >
+              <img
+                src={media.logo}
+                alt="NetBots"
+                width={146}
+                height={40}
+                loading="lazy"
+                className="h-9 w-auto"
+              />
+            </Link>
             <p className="mt-5 max-w-sm leading-relaxed text-ink-muted">{company.tagline}</p>
 
             {/* Verified Review Platforms */}

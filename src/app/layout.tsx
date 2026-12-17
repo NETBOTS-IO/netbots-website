@@ -125,12 +125,10 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${dmSans.variable} ${lexend.variable} ${dmMono.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://scripts.clarity.ms" />
-        <link rel="preconnect" href="https://www.clarity.ms" />
         <link rel="alternate" href="https://netbots.io" hrefLang="en-US" />
       </head>
       <body style={{ minHeight: '100vh', WebkitFontSmoothing: 'antialiased' }}>
-        <Script id="clarity-script" strategy="afterInteractive" nonce={nonce}>
+        <Script id="clarity-script" strategy="lazyOnload" nonce={nonce}>
           {`
             (function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};

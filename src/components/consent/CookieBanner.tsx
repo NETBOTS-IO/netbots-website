@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck, SlidersHorizontal, X } from 'lucide-react';
 import styles from './CookieBanner.module.css';
 
@@ -136,41 +135,44 @@ export function CookieBanner() {
     }
   }, []);
 
-  if (!mounted) {
+  if (!mounted || !showBanner) {
     return null;
   }
 
   return (
-    <AnimatePresence>
-      {showBanner && (
-        <div className={styles.bannerOverlay}>
-          <motion.aside
-            role="dialog"
-            aria-modal="false"
-            aria-label="Cookie and Privacy Preferences"
-            initial={{ y: 60, opacity: 0, scale: 0.98 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 60, opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className={styles.bannerCard}
-          >
+    <div className={styles.bannerOverlay}>
+      <aside
+        role="dialog"
+        aria-modal="false"
+        aria-label="Cookie and Privacy Preferences"
+        className={`${styles.bannerCard} animate-in fade-in slide-in-from-bottom-4 duration-300`}
+      >
             <div className={styles.topRow}>
               <div className={styles.contentGroup}>
                 <div className={styles.iconBadge} aria-hidden="true">
-                  <ShieldCheck size={22} strokeWidth={2.2} />
+                  <ShieldCheck size={16} strokeWidth={2.2} />
                 </div>
                 <div className={styles.textContent}>
-                  <p className={styles.title}>We value your privacy</p>
+                  <div className={styles.titleRow}>
+                    <p className={styles.title}>Cookie Preferences</p>
+                    <button
+                      onClick={() => setShowBanner(false)}
+                      className={styles.closeBtn}
+                      type="button"
+                      aria-label="Dismiss cookie notice"
+                    >
+                      <X size={14} aria-hidden="true" />
+                    </button>
+                  </div>
                   <p className={styles.description}>
-                    We use essential cookies for site security and optional cookies for analytics and campaign attribution.
-                    Read our{' '}
+                    We use essential &amp; optional analytics cookies.{' '}
                     <Link href="/cookies" className={styles.link}>
-                      Cookie Policy
+                      Cookies
                     </Link>{' '}
-                    and{' '}
+                    ·{' '}
                     <Link href="/privacy" className={styles.link}>
-                      Privacy Policy
-                    </Link>.
+                      Privacy
+                    </Link>
                   </p>
                 </div>
               </div>
@@ -183,8 +185,8 @@ export function CookieBanner() {
                   aria-expanded={showCustomize}
                   aria-label="Customize cookie preferences"
                 >
-                  <SlidersHorizontal size={14} aria-hidden="true" />
-                  <span>{showCustomize ? 'Hide' : 'Customize'}</span>
+                  <SlidersHorizontal size={12} aria-hidden="true" />
+                  <span>{showCustomize ? 'Hide' : 'Settings'}</span>
                 </button>
                 <button
                   onClick={() => savePreferences(false, false)}
@@ -192,7 +194,7 @@ export function CookieBanner() {
                   type="button"
                   aria-label="Reject optional cookies"
                 >
-                  Reject Optional
+                  Reject
                 </button>
                 <button
                   onClick={() => savePreferences(true, true)}
@@ -201,14 +203,6 @@ export function CookieBanner() {
                   aria-label="Accept all cookies"
                 >
                   Accept All
-                </button>
-                <button
-                  onClick={() => setShowBanner(false)}
-                  className={styles.closeBtn}
-                  type="button"
-                  aria-label="Dismiss cookie notice"
-                >
-                  <X size={16} aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -262,9 +256,7 @@ export function CookieBanner() {
                 </div>
               </div>
             )}
-          </motion.aside>
-        </div>
-      )}
-    </AnimatePresence>
+      </aside>
+    </div>
   );
 }

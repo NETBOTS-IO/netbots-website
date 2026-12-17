@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3650 1000" width="3650" height="1000" role="img" aria-label="NetBots Logo">
+  <title>NetBots Horizontal Brand Logo</title>
+  <defs>
+    <style>
+      
+      .netbots-wordmark {
+        font-family: 'Gotham Black', 'Gotham', 'Montserrat', 'Arial Black', sans-serif;
+        font-weight: 900;
+        font-size: 560px;
+        letter-spacing: -10px;
+        fill: #FFFFFF;
+      }
+    </style>
+  </defs>
+
+  
+  <g id="netbots-icon">
+    
+    <g id="icon-lines" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round" fill="none">
+      
+      <line x1="500" y1="70" x2="375" y2="200" />
+      <line x1="500" y1="70" x2="625" y2="200" />
+      <line x1="375" y1="200" x2="70" y2="518" />
+      <line x1="625" y1="200" x2="930" y2="518" />
+
+      
+      <line x1="180" y1="200" x2="500" y2="418" />
+      <line x1="820" y1="200" x2="500" y2="418" />
+      <line x1="180" y1="200" x2="346" y2="543" />
+      <line x1="820" y1="200" x2="654" y2="543" />
+
+      
+      <line x1="79" y1="326" x2="346" y2="543" />
+      <line x1="921" y1="326" x2="654" y2="543" />
+
+      
+      <line x1="500" y1="418" x2="346" y2="543" />
+      <line x1="500" y1="418" x2="654" y2="543" />
+      <line x1="346" y1="543" x2="500" y2="668" />
+      <line x1="654" y1="543" x2="500" y2="668" />
+
+      
+      <line x1="70" y1="518" x2="126.5" y2="684" />
+      <line x1="930" y1="518" x2="873.5" y2="684" />
+
+      
+      <line x1="346" y1="543" x2="182.5" y2="842" />
+      <line x1="654" y1="543" x2="817.5" y2="842" />
+      <line x1="500" y1="668" x2="182.5" y2="842" />
+      <line x1="500" y1="668" x2="817.5" y2="842" />
+      <line x1="500" y1="668" x2="500" y2="930" />
+    </g>
+
+    
+    <g id="icon-nodes" fill="#FFFFFF">
+      
+      <circle cx="500" cy="70" r="69" />
+      <circle cx="180" cy="200" r="69" />
+      <circle cx="820" cy="200" r="69" />
+      <circle cx="70" cy="518" r="69" />
+      <circle cx="930" cy="518" r="69" />
+      <circle cx="182.5" cy="842" r="69" />
+      <circle cx="817.5" cy="842" r="69" />
+      <circle cx="500" cy="930" r="69" />
+
+      
+      <circle cx="500" cy="418" r="49" />
+      <circle cx="346" cy="543" r="49" />
+      <circle cx="654" cy="543" r="49" />
+      <circle cx="500" cy="668" r="49" />
+
+      
+      <circle cx="375" cy="200" r="46" />
+      <circle cx="625" cy="200" r="46" />
+      <circle cx="79" cy="326" r="46" />
+      <circle cx="921" cy="326" r="46" />
+      <circle cx="126.5" cy="684" r="46" />
+      <circle cx="873.5" cy="684" r="46" />
+    </g>
+  </g>
+
+  
+  <g id="netbots-wordmark">
+    <text x="1168" y="690" fill="#FFFFFF" class="netbots-wordmark">NetBots</text>
+  </g>
+</svg>

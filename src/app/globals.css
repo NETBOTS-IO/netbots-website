@@ -212,6 +212,23 @@
   animation-play-state: paused;
 }
 
+@keyframes watermarkBreathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-12deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(-9deg) scale(1.03);
+    opacity: 0.65;
+  }
+}
+
+.watermark-breathe {
+  animation: watermarkBreathe 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -230,7 +247,8 @@ html {
     scroll-behavior: auto;
   }
   .marquee-track-left,
-  .marquee-track-right {
+  .marquee-track-right,
+  .watermark-breathe {
     animation: none;
   }
   .card-hover,

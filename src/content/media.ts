@@ -1,6 +1,6 @@
 export const media = {
-  logo: "/images/netbots-logo-original.avif",
-  logoWhite: "/images/netbots_logo_white.avif",
+  logo: "/logo.svg?v=3",
+  logoWhite: "/logo.svg?v=3",
   hero: "/images/hero-bg.avif",
   caseFinance: "/images/case-finance.avif",
   caseHotel: "/images/case-hotel.avif",

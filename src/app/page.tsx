@@ -62,6 +62,7 @@ export default async function HomePage() {
             alt="NetBots software engineering and AI architecture studio"
             fill
             priority
+            quality={55}
             sizes="100vw"
             className="-z-20 object-cover"
           />
@@ -69,7 +70,7 @@ export default async function HomePage() {
 
           <div className={cn(container, "flex flex-1 items-center pt-28 pb-12 lg:pt-32 lg:pb-16")}>
             <div className="grid w-full items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-              <Reveal y={18} className="text-center lg:text-left">
+              <div className="text-center lg:text-left">
                 <p className="eyebrow">Enterprise Software · AI Systems · Global Delivery</p>
                 <h1 className="mt-5 max-w-3xl text-4xl leading-[1.1] font-medium sm:text-5xl lg:text-[3.35rem]">
                   We Engineer Software &amp; AI Systems That{" "}
@@ -90,11 +91,11 @@ export default async function HomePage() {
                     <ArrowDown className="size-4" aria-hidden="true" />
                   </a>
                 </div>
-              </Reveal>
+              </div>
 
-              <Reveal y={20} className="mx-auto w-full max-w-md lg:max-w-none">
+              <div className="mx-auto w-full max-w-md lg:max-w-none">
                 <HeroLogoAnimation />
-              </Reveal>
+              </div>
             </div>
           </div>
 

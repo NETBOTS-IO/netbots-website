@@ -42,9 +42,9 @@ export function Analytics({ nonce = '' }: { nonce?: string }) {
         }}
       />
 
-      {/* GA4 Script (Deferred) */}
+      {/* GA4 Script (Deferred until window load to protect LCP & TBT) */}
       <Script
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         nonce={nonce}
         src="https://www.googletagmanager.com/gtag/js?id=G-WXHT8E38WH"
       />

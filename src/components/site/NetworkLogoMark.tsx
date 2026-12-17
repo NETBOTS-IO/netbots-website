@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import { HeroLogoAnimation } from "./HeroLogoAnimation";
 import { NETBOTS_EDGES, NETBOTS_NODES } from "./networkLogoGeometry";
 
 export function NetworkLogoMark({ className }: { className?: string }) {
@@ -25,21 +24,18 @@ export function NetworkLogoMark({ className }: { className?: string }) {
 }
 
 /**
- * Animated, subtle right-anchored architectural watermark for dark `ink-glow` panels
- * (PageHero, CtaBand, dark feature sections).
+ * Lightweight, GPU-composited animated right-anchored watermark for dark `ink-glow` panels.
  */
 export function DarkPanelWatermark({ className }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 select-none opacity-[0.11] [mask-image:radial-gradient(circle_at_center,black_22%,transparent_72%)] sm:-right-8",
+        "pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 select-none text-brand opacity-[0.075] [mask-image:radial-gradient(circle_at_center,black_22%,transparent_72%)] sm:-right-8",
         className,
       )}
     >
-      <div className="size-[22rem] -rotate-12 sm:size-[28rem] lg:size-[32rem]">
-        <HeroLogoAnimation variant="watermark" theme="dark" />
-      </div>
+      <NetworkLogoMark className="watermark-breathe size-[22rem] sm:size-[28rem] lg:size-[32rem]" />
     </div>
   );
 }

@@ -66,13 +66,17 @@ export function Header() {
       )}
     >
       <div className={cn(container, "flex h-20 items-center justify-between gap-6")}>
-        <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
+        <Link
+          href="/"
+          className="inline-flex shrink-0 items-center transition-opacity duration-200 hover:opacity-90"
+          onClick={() => setOpen(false)}
+        >
           <img
             src={media.logo}
             alt="NetBots - Custom Software, AI Automation & Growth Marketing"
-            width={160}
-            height={42}
-            className="h-9 w-auto brightness-0 invert"
+            width={146}
+            height={40}
+            className="h-8 w-auto sm:h-9"
           />
         </Link>
 

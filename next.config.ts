@@ -115,6 +115,19 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        // Long-lived browser caching for static brand assets & Devicon SVGs
+        source: '/:path(logo\\.svg|site\\.webmanifest|favicon\\.ico|apple-touch-icon\\.png|favicon-96x96\\.png|web-app-manifest-.*\\.png)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
+        source: '/:dir(images|icons|team|client-logos)/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
         // Studio needs relaxed headers for Sanity auth (OAuth popups + cross-origin API)
         source: '/studio/:path*',
         headers: [
