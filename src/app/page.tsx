@@ -12,6 +12,9 @@ export const metadata: Metadata = {
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ClientLogosSlider } from "@/components/site/ClientLogosSlider";
+import { HeroLogoAnimation } from "@/components/site/HeroLogoAnimation";
+import { DarkPanelWatermark } from "@/components/site/NetworkLogoMark";
+import { TechBadge } from "@/components/site/TechBadge";
 import { TestimonialsSlider } from "@/components/site/TestimonialsSlider";
 import { BtnArrow, CtaBand, Eyebrow, btn, container } from "@/components/site/ui";
 import { Reveal } from "@/components/ui/Reveal";
@@ -64,29 +67,35 @@ export default async function HomePage() {
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/60 to-ink/90" />
 
-          <div className={cn(container, "flex flex-1 flex-col items-center justify-center pt-28 pb-14 text-center")}>
-            <Reveal y={18}>
-              <p className="eyebrow">Enterprise Software · AI Systems · Global Delivery</p>
-              <h1 className="mt-5 max-w-4xl text-4xl leading-[1.1] font-medium sm:text-5xl lg:text-6xl">
-                We Engineer Software &amp; AI Systems That{" "}
-                <span className="text-brand">Multiply Enterprise Revenue.</span>
-              </h1>
-              <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-foreground/85">
-                Trusted by 50+ leadership teams across Pakistan, the UK, Europe, and North America.
-                We replace manual bottlenecks with sub-second web platforms, private AI agents, and
-                predictable growth pipelines, delivered in 4–12 weeks.
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Link href="/audit" className={btn.light}>
-                  <BtnArrow />
-                  Book Your Free Architecture Audit
-                </Link>
-                <a href="#approach" className={btn.outline}>
-                  Explore Our Architecture
-                  <ArrowDown className="size-4" aria-hidden="true" />
-                </a>
-              </div>
-            </Reveal>
+          <div className={cn(container, "flex flex-1 items-center pt-28 pb-12 lg:pt-32 lg:pb-16")}>
+            <div className="grid w-full items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+              <Reveal y={18} className="text-center lg:text-left">
+                <p className="eyebrow">Enterprise Software · AI Systems · Global Delivery</p>
+                <h1 className="mt-5 max-w-3xl text-4xl leading-[1.1] font-medium sm:text-5xl lg:text-[3.35rem]">
+                  We Engineer Software &amp; AI Systems That{" "}
+                  <span className="text-brand">Multiply Enterprise Revenue.</span>
+                </h1>
+                <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-foreground/85 lg:mx-0">
+                  Trusted by 50+ leadership teams across Pakistan, the UK, Europe, and North America.
+                  We replace manual bottlenecks with sub-second web platforms, private AI agents, and
+                  predictable growth pipelines, delivered in 4–12 weeks.
+                </p>
+                <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+                  <Link href="/audit" className={btn.light}>
+                    <BtnArrow />
+                    Book Your Free Architecture Audit
+                  </Link>
+                  <a href="#approach" className={btn.outline}>
+                    Explore Our Architecture
+                    <ArrowDown className="size-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </Reveal>
+
+              <Reveal y={20} className="mx-auto w-full max-w-md lg:max-w-none">
+                <HeroLogoAnimation />
+              </Reveal>
+            </div>
           </div>
 
           <div className={cn(container, "pb-9")}>
@@ -163,18 +172,9 @@ export default async function HomePage() {
                 </Link>
               </div>
 
-              <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-                {services.map((s, idx) => (
-                  <li
-                    key={s.id}
-                    className={cn(
-                      idx < 3
-                        ? "lg:col-span-2"
-                        : idx === 3
-                          ? "lg:col-span-3"
-                          : "sm:col-span-2 lg:col-span-3",
-                    )}
-                  >
+              <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {services.map((s) => (
+                  <li key={s.id}>
                     <Link
                       href={`/services/${s.slug}`}
                       className="card-hover group flex h-full flex-col rounded-2xl bg-card p-7 shadow-card"
@@ -199,8 +199,9 @@ export default async function HomePage() {
         </section>
 
         {/* Stats */}
-        <section className="ink-glow mt-3 text-ink-foreground">
-          <Reveal className={cn(container, "py-16 sm:py-24")}>
+        <section className="ink-glow relative mt-3 overflow-hidden text-ink-foreground">
+          <DarkPanelWatermark />
+          <Reveal className={cn(container, "relative z-10 py-16 sm:py-24")}>
             <h2 className="max-w-3xl text-4xl leading-[1.15] font-medium sm:text-5xl">
               We&apos;re committed to lead your{" "}
               <span className="text-brand">digital journey to success</span>
@@ -343,11 +344,16 @@ export default async function HomePage() {
               </ul>
 
               <div className="mt-12 border-t border-ink-border pt-8">
-                <p className="eyebrow text-ink-muted">Industries &amp; technologies we specialize in</p>
-                <ul className="mt-5 flex flex-wrap gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <p className="eyebrow text-ink-muted">Industries &amp; technologies we specialize in</p>
+                  <Link href="/services" className="text-sm font-medium text-brand hover:underline">
+                    Explore full tech stack →
+                  </Link>
+                </div>
+                <ul className="mt-5 flex flex-wrap gap-2.5">
                   {specialties.map((s) => (
-                    <li key={s} className="rounded-xl border border-ink-border px-4 py-2.5">
-                      {s}
+                    <li key={s}>
+                      <TechBadge name={s} variant="dark" />
                     </li>
                   ))}
                 </ul>

@@ -6,6 +6,7 @@ import { WebSiteSchema } from '@/components/structured-data/WebSiteSchema';
 import { Analytics } from '@/components/tracking/Analytics';
 import { UTMTracker } from '@/components/tracking/UTMTracker';
 import { CookieBanner } from '@/components/consent/CookieBanner';
+import { SiteWatermark } from '@/components/site/SiteWatermark';
 import { Suspense } from 'react';
 import Script from 'next/script';
 import { headers } from 'next/headers';
@@ -147,6 +148,7 @@ export default async function RootLayout({
           <UTMTracker />
         </Suspense>
         {children}
+        <SiteWatermark />
         <CookieBanner />
       </body>
     </html>

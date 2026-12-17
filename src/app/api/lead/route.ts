@@ -288,8 +288,9 @@ export async function POST(req: Request) {
     }
 
     // 1. Push copy of lead to CRM only when explicitly configured via env vars
-    const crmApiUrl = process.env.CRM_API_URL;
+    const crmApiUrl = process.env.CRM_API_URL?.replace(/\/+$/, '');
     const crmWebhookKey = process.env.CRM_WEBHOOK_API_KEY;
+    let crmDelivered = false;
     if (crmApiUrl && crmWebhookKey) {
       try {
         let notes = `Website Form: ${type.toUpperCase()}\n`;
@@ -316,7 +317,7 @@ export async function POST(req: Request) {
         if (type === 'founder-lab') targetService = ['training_masterclass'];
         if (type === 'demo' && String(body.product || '').toLowerCase().includes('sync')) targetService = ['saas_product'];
 
-        await fetch(`${crmApiUrl}/leads/public-webhook`, {
+        const crmRes = await fetch(`${crmApiUrl}/leads/public-webhook`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -333,21 +334,35 @@ export async function POST(req: Request) {
             website: body.website || '',
             targetService,
           }),
+          signal: AbortSignal.timeout(5000),
         });
+
+        if (crmRes.ok) {
+          crmDelivered = true;
+        } else {
+          console.warn(`[CRM Lead push failed] HTTP ${crmRes.status} from ${crmApiUrl}`);
+        }
       } catch (crmErr) {
-        console.error('[CRM Lead push failed]', crmErr);
+        const errCode = (crmErr as { cause?: { code?: string }; name?: string })?.cause?.code;
+        const errName = (crmErr as { name?: string })?.name;
+        if (errCode === 'ECONNREFUSED' || errName === 'TimeoutError') {
+          console.warn(`[CRM Lead push skipped] CRM service unreachable at ${crmApiUrl} (${errCode ?? errName}). Continuing with email delivery.`);
+        } else {
+          console.error('[CRM Lead push failed]', crmErr);
+        }
       }
     }
 
     // 2. Deliver email via configured SMTP transport
     const transporter = getTransporter();
     if (!transporter) {
-      if (!crmApiUrl) {
+      if (!crmDelivered) {
         return NextResponse.json({ error: 'Lead delivery is not configured on the server.' }, { status: 503 });
       }
       return NextResponse.json({ success: true, message: 'Message recorded.' }, { status: 200 });
     }
 
+    let emailDelivered = false;
     try {
       await transporter.sendMail({
         from: process.env.EMAIL_FROM || `"NetBots Leads" <${process.env.SMTP_USER}>`,
@@ -355,8 +370,13 @@ export async function POST(req: Request) {
         subject: emailSubject,
         html: emailHtml,
       });
+      emailDelivered = true;
     } catch (mailErr) {
       console.error('[Nodemailer API] Email delivery failed:', mailErr);
+    }
+
+    if (!crmDelivered && !emailDelivered) {
+      return NextResponse.json({ error: 'Unable to deliver your message right now. Please try again shortly.' }, { status: 502 });
     }
 
     // 3. Send escaped confirmation email for The Founder Lab

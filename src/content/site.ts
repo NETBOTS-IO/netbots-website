@@ -1,4 +1,4 @@
-import { BrainCircuit, LayoutPanelTop, Palette, ShieldCheck, TrendingUp, type LucideIcon } from "lucide-react";
+export { servicesData as services, type ServiceItem as Service } from "./servicesData";
 
 export const company = {
   name: "NetBots",
@@ -25,196 +25,123 @@ export const stats = [
   { value: "4-12", suffix: "", label: "Week Delivery" },
 ];
 
-export type Service = {
-  id: string;
-  slug: string;
-  number: string;
-  title: string;
-  summary: string;
-  technology: string;
-  tools: string[];
-  approach: string;
-  impact: string;
-  icon: LucideIcon;
-};
-
-export const services: Service[] = [
-  {
-    id: "web-architecture",
-    slug: "software-dev",
-    number: "01",
-    title: "Enterprise Web Architecture",
-    summary:
-      "Built on the MERN stack and Next.js for sub-second load times and SEO-first architecture.",
-    technology: "React 19, Next.js 16, TypeScript, Node.js, Express, MongoDB, PostgreSQL",
-    tools: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Node.js",
-      "Express.js",
-      "PostgreSQL",
-      "MongoDB",
-      "Prisma ORM",
-      "Tailwind CSS",
-      "GraphQL",
-      "Redis",
-    ],
-    approach:
-      "Progressive Web Apps (PWAs) and enterprise portals with Server-Side Rendering (SSR) for near-instant load times.",
-    impact: "Higher search rankings, zero user drop-off from lag, and a UI/UX built to convert.",
-    icon: LayoutPanelTop,
-  },
-  {
-    id: "ai-integration",
-    slug: "ai-automation",
-    number: "02",
-    title: "Applied Artificial Intelligence",
-    summary:
-      "Local-first AI models and autonomous agents that process sensitive data securely, without compromising your privacy.",
-    technology:
-      "LLM APIs, LangGraph, Local-First Models (Ollama), RAG, Vector Databases",
-    tools: [
-      "OpenAI / Claude / Gemini",
-      "LangGraph",
-      "LangChain",
-      "Ollama (Local-First)",
-      "PyTorch",
-      "Python / FastAPI",
-      "RAG & Vector DBs",
-      "n8n / MCP Agents",
-      "Hugging Face",
-    ],
-    approach:
-      "Bespoke AI agents built around your specific business context, from intelligent customer service to automated data pipelines.",
-    impact:
-      "Drastic reduction in operational overhead; your business runs 24/7 on real-time, data-driven decisions.",
-    icon: BrainCircuit,
-  },
-  {
-    id: "digital-marketing",
-    slug: "marketing",
-    number: "03",
-    title: "Strategic Digital Marketing",
-    summary:
-      "Data-backed SEO and paid campaigns engineered for aggressive, sustainable market capture.",
-    technology: "Technical SEO, AEO/GEO, Precision PPC, CRO, Full-Funnel Analytics",
-    tools: [
-      "Technical SEO & Schema",
-      "AEO / GEO Optimization",
-      "Google Analytics 4",
-      "Google Search Console",
-      "Google & Meta Ads",
-      "Microsoft Clarity",
-      "Semrush / Ahrefs",
-      "CRO & Funnel Testing",
-    ],
-    approach:
-      "SEO, precision PPC, and conversion rate optimization (CRO), mapping full customer psychology from first click to final sale.",
-    impact: "A predictable, scalable pipeline of qualified leads and a dominant digital footprint.",
-    icon: TrendingUp,
-  },
-  {
-    id: "secure-devops",
-    slug: "devops",
-    number: "04",
-    title: "Secure Infrastructure & DevOps",
-    summary:
-      "Seamless SSL deployment, isolated container environments, robust database management for maximum uptime.",
-    technology: "Docker, Kubernetes, Nginx, Linux Security, CI/CD, Cloudflare",
-    tools: [
-      "Docker",
-      "Kubernetes",
-      "Nginx",
-      "Linux Hardening",
-      "GitHub Actions CI/CD",
-      "Cloudflare WAF & CDN",
-      "AWS / DigitalOcean",
-      "Terraform",
-    ],
-    approach:
-      "Seamless SSL deployment, isolated container environments, robust database management.",
-    impact: "Maximum uptime, hardened data security, seamless scaling during traffic spikes.",
-    icon: ShieldCheck,
-  },
-  {
-    id: "ui-ux",
-    slug: "ui-ux",
-    number: "05",
-    title: "UI/UX Design & Product Strategy",
-    summary:
-      "Human-crafted design systems, UX research, and WCAG-accessible interfaces engineered for conversion.",
-    technology: "Figma Design Systems, Prototyping, Framer Motion, WCAG 2.2 AA, Tailwind",
-    tools: [
-      "Figma",
-      "Design Systems",
-      "Framer Motion",
-      "WCAG 2.2 AA",
-      "Tailwind Architecture",
-      "Interactive Prototyping",
-      "Storybook",
-      "UX Heatmaps & A/B Testing",
-    ],
-    approach:
-      "Research-led information architecture, interactive prototypes, and component tokens before writing production code.",
-    impact: "Faster onboarding, lower support volume, and higher trial-to-paid product conversion.",
-    icon: Palette,
-  },
-];
-
 export const techStack = [
   {
-    category: "Frontend Development",
+    category: "Frontend, Mobile & CMS",
+    summary: "Sub-second web applications, native mobile experiences, and headless publishing.",
     items: [
-      { name: "Next.js 16", note: "The React Framework for Production" },
-      { name: "React 19", note: "A JavaScript library for building user interfaces" },
-      { name: "WordPress", note: "World's most popular CMS platform" },
-      { name: "Shopify", note: "Leading e-commerce platform" },
+      { name: "Next.js 16", note: "Full-stack React framework with App Router & SSR" },
+      { name: "React 19", note: "Server & client UI component architecture" },
+      { name: "TypeScript", note: "End-to-end strict type safety" },
+      { name: "Tailwind CSS", note: "Design-token utility styling system" },
+      { name: "Shadcn UI", note: "Accessible headless UI primitives" },
+      { name: "Framer Motion", note: "Production-grade layout & gesture motion" },
+      { name: "React Native", note: "Cross-platform iOS & Android apps" },
+      { name: "Flutter", note: "High-FPS native compiled mobile UI" },
+      { name: "Three.js", note: "Interactive 3D & WebGL product scenes" },
+      { name: "Astro", note: "Zero-JS static & content-first sites" },
+      { name: "Vue.js", note: "Progressive reactive frontend apps" },
+      { name: "Sanity CMS", note: "Real-time structured content studio" },
+      { name: "Payload CMS", note: "TypeScript-native headless CMS" },
+      { name: "WordPress", note: "Custom enterprise themes & plugins" },
+      { name: "WooCommerce", note: "Scalable custom e-commerce stores" },
     ],
   },
   {
-    category: "Backend Development",
+    category: "Backend, APIs & ORMs",
+    summary: "Resilient microservices, typed APIs, real-time sockets, and high-throughput runtimes.",
     items: [
-      { name: "Node.js", note: "JavaScript runtime built on Chrome's V8 engine" },
-      { name: "Python", note: "Programming language for AI and web development" },
-      { name: "Go", note: "Open source programming language by Google" },
-      { name: "Rust", note: "Systems programming language for performance" },
+      { name: "Node.js", note: "Event-driven JavaScript server runtime" },
+      { name: "Express.js", note: "Lightweight REST API & middleware layer" },
+      { name: "NestJS", note: "Enterprise modular TypeScript backend" },
+      { name: "Python", note: "Core language for AI, APIs & automation" },
+      { name: "FastAPI", note: "High-performance async Python APIs" },
+      { name: "Go", note: "Concurrent cloud services & CLI tooling" },
+      { name: "Rust", note: "Memory-safe ultra-low-latency systems" },
+      { name: "Bun", note: "High-speed JS runtime & package manager" },
+      { name: "GraphQL", note: "Typed federated API query layer" },
+      { name: "tRPC", note: "End-to-end typesafe client-server RPC" },
+      { name: "Prisma ORM", note: "Type-safe database schema & migrations" },
+      { name: "Socket.IO", note: "Bi-directional real-time event streams" },
+      { name: "Laravel", note: "Rapid enterprise PHP web platforms" },
+      { name: "OpenAPI / Swagger", note: "Contract-first API documentation" },
     ],
   },
   {
-    category: "Cloud & DevOps",
+    category: "AI, Autonomous Agents & ML",
+    summary: "Local-first LLMs, agentic orchestration, RAG pipelines, and custom ML workflows.",
     items: [
-      { name: "Docker", note: "Container platform for modern applications" },
-      { name: "Kubernetes", note: "Container orchestration platform" },
-      { name: "AWS", note: "Leading cloud computing platform" },
-      { name: "Azure", note: "Microsoft's cloud computing service" },
+      { name: "Claude / OpenAI", note: "Frontier reasoning & tool-use models" },
+      { name: "Ollama", note: "Private local-first LLM inference" },
+      { name: "n8n Workflows", note: "Visual agentic & webhook automation" },
+      { name: "PyTorch", note: "Deep learning research & production" },
+      { name: "TensorFlow", note: "Scalable neural model deployment" },
+      { name: "Hugging Face", note: "Open-weights transformers & embeddings" },
+      { name: "Scikit-Learn", note: "Predictive analytics & classical ML" },
+      { name: "Pandas", note: "High-speed tabular data pipelines" },
+      { name: "Jupyter", note: "Interactive ML prototyping & notebooks" },
+      { name: "OpenCV", note: "Computer vision & document OCR" },
+      { name: "Streamlit", note: "Internal AI evaluation & data apps" },
     ],
   },
   {
-    category: "AI & Machine Learning",
+    category: "Databases & Real-Time Storage",
+    summary: "Transactional RDBMS, document stores, edge caches, and vector search engines.",
     items: [
-      { name: "TensorFlow", note: "Open source machine learning framework" },
-      { name: "PyTorch", note: "Machine learning library for Python" },
-      { name: "Jupyter", note: "Interactive computing and data science" },
-      { name: "Pandas", note: "Data manipulation and analysis" },
+      { name: "PostgreSQL", note: "Primary relational & pgvector store" },
+      { name: "MongoDB", note: "Flexible distributed document database" },
+      { name: "Redis", note: "Sub-millisecond caching & job queues" },
+      { name: "Supabase", note: "Postgres auth, storage & edge APIs" },
+      { name: "Firebase", note: "Real-time sync & push notifications" },
+      { name: "MySQL", note: "Proven relational OLTP workloads" },
+      { name: "SQLite", note: "Zero-latency offline desktop storage" },
+      { name: "Elasticsearch", note: "Full-text & semantic search indexing" },
+      { name: "DuckDB", note: "In-process analytical SQL engine" },
+      { name: "DynamoDB", note: "Serverless single-digit-ms NoSQL" },
     ],
   },
   {
-    category: "Database & Storage",
+    category: "Cloud, DevOps & Observability",
+    summary: "Container orchestration, edge WAF security, IaC, and 24/7 telemetry.",
     items: [
-      { name: "MongoDB", note: "NoSQL database for modern applications" },
-      { name: "PostgreSQL", note: "Advanced open source database" },
-      { name: "Redis", note: "In-memory data structure store" },
-      { name: "MySQL", note: "Popular open-source database" },
+      { name: "Docker", note: "Isolated reproducible containers" },
+      { name: "Kubernetes", note: "Auto-scaling container orchestration" },
+      { name: "AWS", note: "EC2, ECS, S3, RDS & Lambda cloud" },
+      { name: "Google Cloud", note: "Cloud Run, Vertex AI & BigQuery" },
+      { name: "Microsoft Azure", note: "Enterprise identity & cloud workloads" },
+      { name: "Cloudflare", note: "Zero-trust WAF, DNS & edge Workers" },
+      { name: "Vercel", note: "Global edge deployment & previews" },
+      { name: "DigitalOcean", note: "Predictable VPS & managed clusters" },
+      { name: "Nginx", note: "Hardened reverse proxy & TLS routing" },
+      { name: "Linux", note: "Hardened production server OS" },
+      { name: "Terraform", note: "Repeatable Infrastructure as Code" },
+      { name: "GitHub Actions", note: "Automated CI/CD build & test gates" },
+      { name: "Grafana", note: "Real-time infrastructure dashboards" },
+      { name: "Prometheus", note: "Time-series metrics & alerting" },
+      { name: "Sentry", note: "Production error & trace monitoring" },
+      { name: "Apache Kafka", note: "High-throughput event streaming" },
     ],
   },
   {
-    category: "Tools & Testing",
+    category: "Design, Testing & Engineering Ops",
+    summary: "Design systems, end-to-end test automation, and disciplined sprint delivery.",
     items: [
-      { name: "Jest", note: "JavaScript testing framework" },
-      { name: "Git", note: "Version control system" },
-      { name: "GitHub", note: "Development platform and hosting" },
-      { name: "VS Code", note: "Popular code editor" },
+      { name: "Figma", note: "Collaborative UI systems & tokens" },
+      { name: "Storybook", note: "Isolated component workbench" },
+      { name: "Webflow", note: "Rapid interactive marketing builds" },
+      { name: "Playwright", note: "Cross-browser E2E test suites" },
+      { name: "Vitest", note: "Lightning-fast unit & integration tests" },
+      { name: "Jest", note: "Reliable JS/TS test runner" },
+      { name: "Cypress", note: "Interactive browser regression QA" },
+      { name: "Postman", note: "API contract & collection testing" },
+      { name: "Git", note: "Distributed version control" },
+      { name: "GitHub", note: "Code review, security & releases" },
+      { name: "GitLab", note: "Self-hosted repos & DevSecOps" },
+      { name: "pnpm", note: "Fast monorepo dependency management" },
+      { name: "ESLint", note: "Automated static code quality" },
+      { name: "Linear", note: "High-velocity engineering sprints" },
+      { name: "Jira", note: "Enterprise agile project tracking" },
+      { name: "Notion", note: "Living technical architecture docs" },
     ],
   },
 ];
@@ -300,9 +227,9 @@ export const testimonials = [
 export const leaders = [
   {
     name: "Syed Saqlain Abbas",
-    role: "Founder & CEO",
+    role: "Founder & Chief Executive Officer (CEO)",
     photo: "/images/saqlain-ceo.avif",
-    bio: "Systems architect and full-stack software engineer with deep expertise in enterprise web architecture, autonomous agentic workflows, and distributed cloud computing. Syed Saqlain founded NetBots to bring enterprise-grade technical capability and scalable engineering to ambitious businesses in Pakistan and globally.",
+    bio: "Systems architect and full-stack software engineer specializing in enterprise web architecture, autonomous agentic workflows, and distributed cloud computing. Founded NetBots to deliver scalable engineering and cloud DevOps solutions globally.",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/syedsaqlainabbas110", external: true },
       { label: "saqlain@netbots.io", href: "mailto:saqlain@netbots.io", external: false },
@@ -313,7 +240,7 @@ export const leaders = [
     name: "Karamat Ali Yousufi",
     role: "Chief Operating Officer (COO)",
     photo: "/images/karamat-coo.avif",
-    bio: "Operations strategist, digital marketing expert, and software engineer directing technical operations, conversion funnels, and enterprise client relationships at NetBots. Karamat bridges high-conversion digital marketing psychology with full-stack engineering to ensure client platforms scale predictably and drive sustainable growth.",
+    bio: "Operations strategist and software engineer directing technical operations, Agile project delivery, and client success. Bridges full-stack engineering with growth strategy to ensure predictable, scalable project delivery.",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-karamat-ali", external: true },
       { label: "karamat@netbots.io", href: "mailto:karamat@netbots.io", external: false },
@@ -324,16 +251,16 @@ export const leaders = [
 
 export const principles = [
   {
-    title: "Data Sovereignty & Security by Architecture",
-    text: "Enterprise systems must protect proprietary intelligence at the infrastructure layer. We engineer isolated Docker environments, hardened Linux servers, and local-first AI pipelines so sensitive operational and clinical data never leaves your controlled perimeter.",
+    title: "Technical Rigor",
+    text: "Enterprise scalability, cloud security, and resilient architecture.",
   },
   {
-    title: "Elastic Scalability Without Technical Debt",
-    text: "We reject brittle monoliths and off-the-shelf workarounds. Every platform is architected with modular services, strict type safety, and automated CI/CD so performance remains predictable from 10 concurrent users to 100,000+.",
+    title: "Agile Execution",
+    text: "Transparent sprint delivery, continuous integration, and rapid deployment.",
   },
   {
-    title: "Operational Leverage Through Applied AI",
-    text: "Your leadership and operations teams should focus on strategic decisions, not manual reconciliation. We deploy autonomous agentic workflows and real-time integrations that eliminate repetitive bottlenecks around the clock.",
+    title: "Client-First Growth",
+    text: "Bridging technical architecture with business revenue goals.",
   },
 ];
 
@@ -341,11 +268,15 @@ export const specialties = [
   "Finance & SMEs",
   "Hospitality",
   "Healthcare",
-  "MERN Stack",
   "Next.js",
+  "TypeScript",
+  "Node.js",
+  "Python",
+  "PostgreSQL",
   "Docker",
-  "AI Agents",
-  "Local-First AI",
+  "Kubernetes",
+  "Ollama",
+  "Cloudflare",
 ];
 
 export const faqs = [
@@ -412,117 +343,120 @@ export type TeamMember = {
   department:
     | "Engineering Leadership"
     | "Sales & Growth Leadership"
-    | "Full-Stack Engineering"
-    | "Creative & Design"
-    | "Digital Marketing"
-    | "Business Development"
-    | "Global Representatives";
+    | "Global Leadership"
+    | "Engineering & Product Design"
+    | "Growth & Digital Marketing"
+    | "Business Development Team";
   photo: string | null;
+  bio?: string;
 };
 
-export const teamMembers: TeamMember[] = [
-  // 1. Head of Engineering
+export const departmentHeads: TeamMember[] = [
   {
     name: "Ahsan",
     role: "Head of Engineering",
     department: "Engineering Leadership",
     photo: "/team/ahsan.avif",
+    bio: "Leads software delivery, Scrum sprint management, CI/CD pipelines, and automated QA/testing standards across all enterprise projects.",
   },
-  // 2. Head of Sales / Business Development
   {
     name: "Afaq",
     role: "Head of Business Development",
     department: "Sales & Growth Leadership",
     photo: "/team/afaq.avif",
+    bio: "Drives global client acquisition, strategic partnerships, sales operations, and outbound B2B pipeline development.",
   },
-  // 3. Head of Marketing
   {
     name: "Asfan Malik",
     role: "Head of Growth & Marketing",
     department: "Sales & Growth Leadership",
     photo: "/images/asfan-cmo.avif",
+    bio: "Directs performance marketing, growth campaigns, conversion rate optimization (CRO), and digital analytics.",
   },
-  // 4. Developers
+  {
+    name: "Muntazir Mehdi",
+    role: "Regional Director, United States",
+    department: "Global Leadership",
+    photo: "/team/muntazir.avif",
+    bio: "Manages US market expansion, North American client partnerships, and local account success.",
+  },
+  {
+    name: "Waseem",
+    role: "Regional Director, Europe",
+    department: "Global Leadership",
+    photo: "/team/waseem.avif",
+    bio: "Directs European business development, regional partnerships, and international client relations.",
+  },
+];
+
+export const teamMembers: TeamMember[] = [
+  // 1. Engineering & Product Design
   {
     name: "Farooq",
-    role: "Full-Stack Developer",
-    department: "Full-Stack Engineering",
+    role: "Senior Full-Stack Engineer",
+    department: "Engineering & Product Design",
     photo: "/team/farooq.avif",
   },
   {
     name: "Shebaz",
     role: "Full-Stack Developer",
-    department: "Full-Stack Engineering",
+    department: "Engineering & Product Design",
     photo: "/team/shahbaz.avif",
   },
-  // 5. Designers
   {
     name: "Sibtain",
-    role: "Graphic Designer",
-    department: "Creative & Design",
+    role: "Lead UI/UX & Product Designer",
+    department: "Engineering & Product Design",
     photo: "/team/sibtain.avif",
   },
   {
     name: "Ibrahim",
-    role: "Graphic Designer",
-    department: "Creative & Design",
+    role: "Brand & Visual Designer",
+    department: "Engineering & Product Design",
     photo: "/team/ibrahim.avif",
   },
-  // 6. Marketers
+  // 2. Growth & Digital Marketing
   {
     name: "Danish",
     role: "Social Media Manager",
-    department: "Digital Marketing",
+    department: "Growth & Digital Marketing",
     photo: "/team/danish.avif",
   },
   {
     name: "Samad",
-    role: "Social Media & Brand Executive",
-    department: "Digital Marketing",
+    role: "Brand & Social Media Executive",
+    department: "Growth & Digital Marketing",
     photo: "/team/samad.avif",
   },
   {
     name: "Hasnain",
-    role: "Digital Marketer",
-    department: "Digital Marketing",
+    role: "Performance & Digital Marketer",
+    department: "Growth & Digital Marketing",
     photo: "/team/hasnain.avif",
   },
-  // 7. Business Development Team
+  // 3. Business Development Team
   {
     name: "Dawood",
-    role: "Business Development Executive",
-    department: "Business Development",
+    role: "Business Development Executive (BDE)",
+    department: "Business Development Team",
     photo: "/team/dawood.avif",
   },
   {
     name: "Ismail",
-    role: "Business Development Representative",
-    department: "Business Development",
+    role: "Business Development Representative (BDR)",
+    department: "Business Development Team",
     photo: "/team/ismail.avif",
   },
   {
     name: "Rizwan",
-    role: "Business Development Representative",
-    department: "Business Development",
+    role: "Business Development Representative (BDR)",
+    department: "Business Development Team",
     photo: "/team/rizwan.avif",
   },
   {
     name: "Ashar",
-    role: "Business Development Representative",
-    department: "Business Development",
+    role: "Business Development Representative (BDR)",
+    department: "Business Development Team",
     photo: "/team/ashar.avif",
-  },
-  // 8. Global Representatives
-  {
-    name: "Muntazir Mehdi",
-    role: "Regional Representative - USA",
-    department: "Global Representatives",
-    photo: "/team/muntazir.avif",
-  },
-  {
-    name: "Waseem",
-    role: "Regional Representative - EUROPE",
-    department: "Global Representatives",
-    photo: "/team/waseem.avif",
   },
 ];

@@ -1,0 +1,444 @@
+.stage {
+  --logo-settled: #f8fafc;
+  --cyber-cyan: #00d2ff;
+  --cyber-blue: #3b82f6;
+  --anim-duration: 8s;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 210, 255, 0.08) 0%,
+    rgba(15, 23, 42, 0.55) 55%,
+    rgba(9, 13, 26, 0.85) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.watermarkStage {
+  --logo-settled: #4d88ff;
+  --cyber-cyan: #00d2ff;
+  --cyber-blue: #3b82f6;
+  --anim-duration: 8s;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.themeLight {
+  --logo-settled: #1b2678;
+  --cyber-cyan: #00d2ff;
+  --cyber-blue: #0036ab;
+}
+
+/* ============================================================
+   PHASE 1: FUTURISTIC HOLOGRAPHIC BACKGROUND OVERLAYS
+   ============================================================ */
+.holoGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 210, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 210, 255, 0.11) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0) 78%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0) 78%);
+}
+
+.active .holoGrid {
+  animation: holoGridLifecycle var(--anim-duration) ease-in-out forwards;
+}
+
+@keyframes holoGridLifecycle {
+  0% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  72% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  88% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.hudSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.active .hudSvg {
+  animation: hudLifecycle var(--anim-duration) ease-in-out forwards;
+}
+
+@keyframes hudLifecycle {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.radarRingOuter {
+  transform-origin: 600px 450px;
+}
+
+.active .radarRingOuter {
+  animation: spinSlow 8s linear forwards;
+}
+
+.radarRingInner {
+  transform-origin: 600px 450px;
+}
+
+.active .radarRingInner {
+  animation: spinReverse 8s linear forwards;
+}
+
+.radarSweep {
+  transform-origin: 600px 450px;
+}
+
+.active .radarSweep {
+  animation: radarSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg) scale(0.92);
+  }
+  20% {
+    transform: rotate(35deg) scale(1);
+  }
+  to {
+    transform: rotate(160deg) scale(1);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(0deg) scale(1.08);
+  }
+  20% {
+    transform: rotate(-40deg) scale(1);
+  }
+  to {
+    transform: rotate(-180deg) scale(1);
+  }
+}
+
+@keyframes radarSweep {
+  0% {
+    transform: rotate(-90deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.4;
+  }
+  80% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: rotate(320deg);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   CENTERED LOGO SVG
+   ============================================================ */
+.logoContainer {
+  position: relative;
+  height: 70%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.logoSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ============================================================
+   PHASE 2: SCATTERED NODES FLYING IN & LOCKING
+   ============================================================ */
+.nodeGroup {
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) scale(0.35);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.active .nodeGroup {
+  animation: nodeFlyIn 1.45s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards;
+}
+
+@keyframes nodeFlyIn {
+  0% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+  }
+  20% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.nodeCore {
+  fill: var(--logo-settled);
+}
+
+.active .nodeCore {
+  animation: nodeColorLock 1.8s ease-out var(--delay) forwards;
+}
+
+@keyframes nodeColorLock {
+  0% {
+    fill: var(--cyber-cyan);
+  }
+  55% {
+    fill: var(--cyber-blue);
+  }
+  85% {
+    fill: var(--logo-settled);
+  }
+  100% {
+    fill: var(--logo-settled);
+  }
+}
+
+.nodeRing {
+  fill: none;
+  stroke: var(--cyber-cyan);
+  stroke-width: 8;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.active .nodeRing {
+  animation: nodeShockwave 1.1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--delay) + 0.95s) forwards;
+}
+
+@keyframes nodeShockwave {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+    stroke-width: 12;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+    stroke-width: 1;
+  }
+}
+
+/* ============================================================
+   PHASE 3: ENERGY BEAMS & CONNECTING LINES
+   ============================================================ */
+.edgeNavy {
+  stroke: var(--logo-settled);
+  stroke-width: 32;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+.active .edgeNavy {
+  animation: drawNavyEdge 1.15s cubic-bezier(0.65, 0, 0.35, 1) var(--line-delay) forwards;
+}
+
+@keyframes drawNavyEdge {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.edgeLaser {
+  stroke: var(--cyber-cyan);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dasharray: 26 120;
+  stroke-dashoffset: 26;
+  opacity: 0;
+}
+
+.active .edgeLaser {
+  animation: laserPulse 1.2s cubic-bezier(0.65, 0, 0.35, 1) var(--line-delay) forwards;
+}
+
+@keyframes laserPulse {
+  0% {
+    stroke-dashoffset: 26;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: -105;
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   PHASE 4: FINAL LIGHT-SWEEP & CLEAN SETTLE
+   ============================================================ */
+.lightSweepOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(0, 210, 255, 0.18) 46%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(59, 130, 246, 0.16) 54%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+}
+
+.active .lightSweepOverlay {
+  animation: finalSweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) 5.75s forwards;
+}
+
+@keyframes finalSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.completionRing {
+  fill: none;
+  stroke: var(--cyber-cyan);
+  stroke-width: 4;
+  opacity: 0;
+  transform-origin: 500px 500px;
+}
+
+.active .completionRing {
+  animation: completionBurst 1.4s cubic-bezier(0.16, 1, 0.3, 1) 5.85s forwards;
+}
+
+@keyframes completionBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+    stroke-width: 10;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+    stroke-width: 1;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .nodeGroup {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .nodeCore {
+    fill: var(--logo-settled) !important;
+    animation: none !important;
+  }
+  .edgeNavy {
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+  .edgeLaser,
+  .nodeRing,
+  .lightSweepOverlay,
+  .completionRing,
+  .radarSweep {
+    display: none !important;
+  }
+}

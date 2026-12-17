@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
+import { DarkPanelWatermark } from "./NetworkLogoMark";
 
 export const container = "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12";
 
@@ -50,8 +51,9 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="ink-glow text-ink-foreground">
-      <div className={cn(container, "pt-28 pb-12 sm:pt-34 sm:pb-16")}>
+    <section className="ink-glow relative overflow-hidden text-ink-foreground">
+      <DarkPanelWatermark />
+      <div className={cn(container, "relative z-10 pt-28 pb-12 sm:pt-34 sm:pb-16")}>
         <Reveal y={16}>
           <p className="eyebrow text-brand">{eyebrow}</p>
           <h1 className="mt-4 max-w-4xl text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
@@ -80,11 +82,12 @@ export function CtaBand({
   return (
     <section className="px-2 py-3 sm:px-4">
       <Reveal>
-        <div className="ink-glow rounded-3xl text-ink-foreground">
+        <div className="ink-glow relative overflow-hidden rounded-3xl text-ink-foreground">
+          <DarkPanelWatermark />
           <div
             className={cn(
               container,
-              "flex flex-col gap-8 py-14 sm:py-20 lg:flex-row lg:items-end lg:justify-between",
+              "relative z-10 flex flex-col gap-8 py-14 sm:py-20 lg:flex-row lg:items-end lg:justify-between",
             )}
           >
             <div className="max-w-2xl">

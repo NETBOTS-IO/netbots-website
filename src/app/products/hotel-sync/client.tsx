@@ -63,63 +63,63 @@ const hotelSyncFaqs = [
 const showcaseItems = [
   {
     badge: "Front Office PMS",
-    title: "Front Desk Operations & Room Status",
-    desc: "Process guest check-ins and check-outs effortlessly in under 30 seconds. Run a quick booking search, monitor clean/dirty/maintenance statuses, and store complete guest profiles locally.",
+    title: "Fast Guest Check-In & Group Bookings",
+    desc: "Process guest check-ins and multi-room reservations in under 30 seconds. Search existing guests or register new ones, assign rooms across floors, add extra mattresses, and apply stay discounts seamlessly.",
     bullets: [
-      "Direct guest check-in & contact details database",
-      "Multi-room bookings and group check-ins",
-      "Quick visual room status board (Available, Clean, Maintenance, Occupied)",
+      "4-step guided check-in: Guest, Rooms, Booking Details & Payment",
+      "Multi-room selection with live floor and availability filtering",
+      "Corporate guest billing, referral tracking & flexible discounts",
     ],
-    image: "/images/hotel-sync/2.avif",
-    alt: "HotelSync Front Desk Operations and Fast Guest Check-in Interface",
+    image: "/images/hotel-sync/check-in.jpg",
+    alt: "HotelSync v1.3.0 Check-In Interface with Guest Selection and Multi-Room Booking",
   },
   {
-    badge: "Restaurant POS",
-    title: "Restaurant POS & Menu Management",
-    desc: "Empower your F&B staff with a lightning-fast Point of Sale system. Manage dining tables, take walk-in orders, process room service, and split bills easily.",
+    badge: "Corporate & Group",
+    title: "Company Block Room Booking",
+    desc: "Book entire room blocks under a company or individual name without requiring guest details upfront. Negotiate custom corporate or VIP nightly rates and add guest names upon arrival.",
     bullets: [
-      "Touch-friendly interface & fast menu items search",
-      "Direct 'Charge to Room' folio integration",
-      "Party & event banquet booking with advance payments",
+      "Company & person block booking with custom negotiated rates",
+      "Billing package selection (Room Only, Breakfast, Full Board)",
+      "Dedicated Guest Arrival workflow to assign rooms on check-in",
     ],
-    image: "/images/hotel-sync/13.avif",
-    alt: "HotelSync Touch POS and Restaurant Kitchen Order Ticketing System",
+    image: "/images/hotel-sync/company-booking.jpg",
+    alt: "HotelSync v1.3.0 Company Room Booking and Corporate Block Management",
   },
   {
-    badge: "Financial Intelligence",
-    title: "Comprehensive Accounting Dashboard",
-    desc: "Keep your finger on the pulse of your hotel's finances with today's income vs expenses, bank balances, vendor ledgers, Profit & Loss, and Trial Balance.",
+    badge: "Transportation & Fleet",
+    title: "Vehicle Registry & Fleet Management",
+    desc: "Manage hotel-owned and external rental vehicles directly inside HotelSync. Track daily and hourly rates, fuel inclusion, driver details, and live fleet availability for guest trips.",
     bullets: [
-      "Profit & Loss & Trial Balance generation",
-      "Asset, Ledger, and Vendor management",
-      "Export to CSV for Excel",
+      "Track hotel-owned vs. external rental vehicles in one registry",
+      "Configure daily and hourly rates with optional fuel billing",
+      "Filter by ownership and live availability for trip bookings",
     ],
-    image: "/images/hotel-sync/10.avif",
-    alt: "HotelSync Financial Accounting Dashboard and Cashbook Ledger",
+    image: "/images/hotel-sync/fleet-management.png",
+    alt: "HotelSync v1.3.0 Vehicle Registry and Fleet Management Dashboard",
   },
   {
-    badge: "Staff Management",
-    title: "Advanced HR & Shift Tracking",
-    desc: "Track daily attendance, assign rosters (Morning, Evening, Night), and calculate net salaries including bonuses and overtime seamlessly.",
+    badge: "Configurable Policies",
+    title: "Granular Hotel Settings & Automation",
+    desc: "Tailor every operational rule to your property, from shared reservation queues and auto no-show timers to advance payment percentages, cancellation charges, and WhatsApp owner reports.",
     bullets: [
-      "One-click attendance marking",
-      "Staff performance evaluations",
-      "Automated payroll processing",
+      "Workflow toggles for reservation queues & same-day booking",
+      "Automated no-show alerts, grace periods & advance rules",
+      "Discount caps, invoice customization, and license controls",
     ],
-    image: "/images/hotel-sync/19.avif",
-    alt: "HotelSync Staff Management and Automated Shift Payroll Interface",
+    image: "/images/hotel-sync/hotel-settings.jpg",
+    alt: "HotelSync v1.3.0 Hotel Settings, Booking Policies, and No-Show Automation",
   },
   {
-    badge: "Automated Reporting",
-    title: "Daily Owner Reports via WhatsApp",
-    desc: "HotelSync compiles check-out summaries, total POS billing receipts, net cashbox balances, and check-ins, sending them automatically to the owner's WhatsApp.",
+    badge: "Secure Desktop Access",
+    title: "HotelSync v1.3.0 Unified Login",
+    desc: "A clean, role-based desktop entry point for front-desk staff, managers, and administrators, keeping bookings, room availability, receipts, and WhatsApp reporting under one roof.",
     bullets: [
-      "Automated daily shift closing reports",
-      "WhatsApp notifications sent directly from the local machine",
-      "Role-based screen access permissions for data safety",
+      "Role-based staff authentication and access control",
+      "Offline-first desktop architecture with local data sovereignty",
+      "Direct support contact & versioned enterprise releases",
     ],
-    image: "/images/hotel-sync/26.avif",
-    alt: "HotelSync Role-based User Permissions and Screen Access Security",
+    image: "/images/hotel-sync/login.jpg",
+    alt: "HotelSync v1.3.0 Desktop Application Login Screen",
   },
 ];
 
@@ -209,8 +209,8 @@ export default function HotelSyncPage() {
         <section className={cn(container, "py-12 sm:py-16")}>
           <div className="overflow-hidden rounded-3xl border border-border bg-surface p-3 shadow-card sm:p-5">
             <Image
-              src="/images/hotel-sync/1.avif"
-              alt="HotelSync Desktop Dashboard - Offline Property Management System"
+              src="/images/hotel-sync/dashboard.jpg"
+              alt="HotelSync v1.3.0 Desktop Dashboard - Room Availability Snapshot and Offline PMS"
               width={1200}
               height={720}
               className="w-full rounded-2xl object-cover"
@@ -356,8 +356,8 @@ export default function HotelSyncPage() {
               <tbody className="divide-y divide-border">
                 {[
                   {
-                    cap: "Cost & Licensing",
-                    hs: "Plans start at Rs 4,500/mo or Rs 200,000 Lifetime buyout.",
+                    cap: "Licensing Model",
+                    hs: "Flexible custom licensing and lifetime ownership options.",
                     cl: "Perpetual monthly subscriptions that scale up per room.",
                   },
                   {
@@ -394,77 +394,6 @@ export default function HotelSyncPage() {
                 ))}
               </tbody>
             </table>
-          </div>
-        </section>
-
-        {/* Pricing */}
-        <section id="pricing" className="px-2 sm:px-4">
-          <div className="rounded-3xl bg-surface">
-            <div className={cn(container, "py-14 sm:py-20")}>
-              <Eyebrow>Pricing</Eyebrow>
-              <h2 className="mt-4 text-3xl font-medium sm:text-4xl">Simple, Transparent Pricing</h2>
-              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  {
-                    name: "Monthly",
-                    price: "Rs 4,500",
-                    period: "/mo",
-                    features: ["All System Modules", "Regular Updates", "Standard Support", "Front Desk & POS"],
-                  },
-                  {
-                    name: "Yearly Advance",
-                    price: "Rs 35k",
-                    period: "/yr",
-                    popular: true,
-                    features: ["All System Modules", "Priority Support", "Free Installation", "Save Rs 19,000/year"],
-                  },
-                  {
-                    name: "Lifetime",
-                    price: "Rs 200k",
-                    period: "one-time",
-                    features: ["Lifetime Ownership", "No Recurring Fees", "1 Year Free Updates", "Complete Setup"],
-                  },
-                  {
-                    name: "Commission",
-                    price: "1%",
-                    period: "/profit",
-                    features: ["1% of Season Profit", "Zero Upfront Cost", "Full Features Access", "Partnership Model"],
-                  },
-                ].map((plan) => (
-                  <div
-                    key={plan.name}
-                    className={cn(
-                      "flex flex-col rounded-3xl p-7 shadow-card",
-                      plan.popular ? "bg-ink text-ink-foreground" : "bg-card text-foreground",
-                    )}
-                  >
-                    <p className={cn("eyebrow text-xs", plan.popular ? "text-brand" : "text-brand-strong")}>
-                      {plan.name}
-                    </p>
-                    <p className="mt-4 font-display text-4xl font-medium">
-                      {plan.price}{" "}
-                      <span className={cn("font-mono text-xs", plan.popular ? "text-ink-muted" : "text-muted-foreground")}>
-                        {plan.period}
-                      </span>
-                    </p>
-                    <ul className={cn("mt-6 flex-1 space-y-3 text-sm", plan.popular ? "text-ink-muted" : "text-muted-foreground")}>
-                      {plan.features.map((f) => (
-                        <li key={f} className="flex items-center gap-2">
-                          <Check className={cn("size-4 shrink-0", plan.popular ? "text-brand" : "text-brand-strong")} aria-hidden="true" />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      href="#contact"
-                      className={cn(plan.popular ? btn.light : btn.dark, "mt-7 w-full")}
-                    >
-                      Get Started
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 

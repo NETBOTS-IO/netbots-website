@@ -45,7 +45,7 @@ function TrustpilotBadge() {
       href="https://www.trustpilot.com/review/netbots.io"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="NetBots on Trustpilot - 4.0 out of 5 rating"
+      aria-label="NetBots on Trustpilot - 3.8 out of 5 rating"
       className="group flex items-center gap-3.5 rounded-2xl border border-ink-border bg-ink-raised/70 px-4 py-3 transition-colors hover:border-brand/50"
     >
       <svg viewBox="0 0 36 36" className="size-9 shrink-0" aria-hidden="true">
@@ -59,13 +59,19 @@ function TrustpilotBadge() {
         <div className="flex items-center gap-1.5">
           <span className="text-sm font-semibold text-ink-foreground">Trustpilot</span>
           <div className="flex items-center gap-0.5" aria-hidden="true">
-            {Array.from({ length: 4 }).map((_, i) => (
+            {Array.from({ length: 3 }).map((_, i) => (
               <Star key={i} className="size-3 fill-[#00B67A] text-[#00B67A]" />
             ))}
+            <span className="relative inline-flex size-3">
+              <Star className="size-3 text-ink-muted/50" />
+              <span className="absolute inset-y-0 left-0 w-[80%] overflow-hidden">
+                <Star className="size-3 fill-[#00B67A] text-[#00B67A]" />
+              </span>
+            </span>
             <Star className="size-3 text-ink-muted/50" />
           </div>
         </div>
-        <p className="mt-0.5 font-mono text-xs text-ink-muted">4.0 / 5.0 · View Reviews</p>
+        <p className="mt-0.5 font-mono text-xs text-ink-muted">3.8 / 5.0 · View Reviews</p>
       </div>
     </a>
   );
@@ -77,7 +83,7 @@ function GoogleReviewsBadge() {
       href="https://share.google/gaaUuXSdFdCxJhEj1"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="NetBots on Google - 5.0 out of 5 rating"
+      aria-label="NetBots on Google - 5.0 rating from 5 reviews"
       className="group flex items-center gap-3.5 rounded-2xl border border-ink-border bg-ink-raised/70 px-4 py-3 transition-colors hover:border-brand/50"
     >
       <svg viewBox="0 0 36 36" className="size-9 shrink-0" aria-hidden="true">
@@ -96,7 +102,7 @@ function GoogleReviewsBadge() {
             ))}
           </div>
         </div>
-        <p className="mt-0.5 font-mono text-xs text-ink-muted">5.0 ★ · Google Reviews</p>
+        <p className="mt-0.5 font-mono text-xs text-ink-muted">5.0 ★ · 5 Reviews</p>
       </div>
     </a>
   );
@@ -135,18 +141,28 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className={linkClass}>
-                  Engineering Blog
-                </Link>
-              </li>
-              <li>
                 <Link href="/portfolio" className={linkClass}>
                   Portfolio &amp; Case Studies
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className={linkClass}>
+                  Engineering Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/audit" className={linkClass}>
+                  Free Architecture Audit
+                </Link>
+              </li>
+              <li>
                 <Link href="/training" className={linkClass}>
                   Training &amp; Masterclass
+                </Link>
+              </li>
+              <li>
+                <Link href="/register/the-founder-lab-masterclass" className={linkClass}>
+                  The Founder Lab
                 </Link>
               </li>
               <li>
@@ -178,11 +194,6 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/services/ui-ux" className={linkClass}>
-                  UI/UX &amp; Product Design
-                </Link>
-              </li>
-              <li>
                 <Link href="/services" className={linkClass}>
                   All Services
                 </Link>
@@ -193,6 +204,11 @@ export function Footer() {
           <div>
             <h2 className="text-xl">Products &amp; Legal</h2>
             <ul className="mt-5 space-y-3">
+              <li>
+                <Link href="/products" className={linkClass}>
+                  All Products
+                </Link>
+              </li>
               {products.map((p) => (
                 <li key={p.id}>
                   <Link
@@ -203,7 +219,7 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li className="pt-2">
+              <li className="border-t border-ink-border/60 pt-3">
                 <Link href="/privacy" className={linkClass}>
                   Privacy Policy
                 </Link>
@@ -221,6 +237,16 @@ export function Footer() {
               <li>
                 <Link href="/cookies" className={linkClass}>
                   Cookie Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/products/hotel-sync/privacy" className={linkClass}>
+                  HotelSync Privacy
+                </Link>
+              </li>
+              <li>
+                <Link href="/products/hotel-sync/terms" className={linkClass}>
+                  HotelSync Terms
                 </Link>
               </li>
               <li>
@@ -271,9 +297,9 @@ export function Footer() {
           <p>© 2026 {company.legalName}. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <Link href="/sitemap" className={linkClass}>
-                HTML Sitemap
-              </Link>
+              <a href="/sitemap.xml" className={linkClass}>
+                Sitemap
+              </a>
             </li>
             {company.socials.map((s) => (
               <li key={s.label}>

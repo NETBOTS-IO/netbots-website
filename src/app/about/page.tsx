@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { DarkPanelWatermark } from "@/components/site/NetworkLogoMark";
 import { CtaBand, Eyebrow, PageHero, container } from "@/components/site/ui";
 import { BreadcrumbListSchema } from "@/components/structured-data/BreadcrumbListSchema";
 import { FAQPageSchema } from "@/components/structured-data/FAQPageSchema";
@@ -10,7 +11,15 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { aboutFaqs, leaders, principles, stats, teamMembers } from "@/content/site";
+import {
+  aboutFaqs,
+  departmentHeads,
+  leaders,
+  principles,
+  stats,
+  teamMembers,
+  type TeamMember,
+} from "@/content/site";
 import { cn } from "@/lib/utils";
 
 export default function AboutPage() {
@@ -132,6 +141,24 @@ export default function AboutPage() {
           </ul>
         </section>
 
+        {/* Department & Global Leadership */}
+        <section className={cn(container, "pb-16 sm:pb-24")}>
+          <Eyebrow>Leadership</Eyebrow>
+          <h2 className="mt-4 text-3xl font-medium sm:text-4xl lg:text-5xl">
+            Department &amp; Global Leadership
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+            Department heads and regional directors driving engineering delivery, global market
+            expansion, and growth across Pakistan, the United States, and Europe.
+          </p>
+
+          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {departmentHeads.map((member) => (
+              <TeamMemberCard key={`${member.name}-${member.role}`} member={member} />
+            ))}
+          </ul>
+        </section>
+
         {/* Core Team */}
         <section className={cn(container, "pb-16 sm:pb-24")}>
           <Eyebrow>Multidisciplinary Team</Eyebrow>
@@ -139,57 +166,22 @@ export default function AboutPage() {
             Engineering, Growth &amp; Global Representatives
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-            Department heads, full-stack developers, designers, growth strategists, and regional
-            representatives delivering across Pakistan, the United States, and Europe.
+            A multidisciplinary team delivering enterprise-grade digital solutions across Pakistan,
+            the United States, and Europe.
           </p>
 
-          <ul className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
-            {teamMembers.map((member) => {
-              const initials = member.name
-                .split(" ")
-                .map((w) => w[0])
-                .join("")
-                .slice(0, 2)
-                .toUpperCase();
-
-              return (
-                <li
-                  key={`${member.name}-${member.role}`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-transform duration-200 hover:-translate-y-1"
-                >
-                  <div className="aspect-square w-full overflow-hidden bg-ink">
-                    {member.photo ? (
-                      <img
-                        src={member.photo}
-                        alt={`${member.name} - ${member.role} at NetBots`}
-                        loading="lazy"
-                        width={512}
-                        height={512}
-                        className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="ink-glow flex size-full items-center justify-center text-ink-foreground">
-                        <span className="font-display text-4xl font-medium tracking-wider text-brand">
-                          {initials}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <span className="eyebrow text-[0.68rem] text-brand-strong">{member.department}</span>
-                    <h3 className="mt-1.5 text-lg font-medium text-foreground">{member.name}</h3>
-                    <p className="mt-1 text-sm leading-snug text-muted-foreground">{member.role}</p>
-                  </div>
-                </li>
-              );
-            })}
+          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {teamMembers.map((member) => (
+              <TeamMemberCard key={`${member.name}-${member.role}`} member={member} />
+            ))}
           </ul>
         </section>
 
         {/* Operating Principles */}
         <section className="px-2 sm:px-4">
-          <div className="ink-glow rounded-3xl text-ink-foreground">
-            <div className={cn(container, "py-14 sm:py-20")}>
+          <div className="ink-glow relative overflow-hidden rounded-3xl text-ink-foreground">
+            <DarkPanelWatermark />
+            <div className={cn(container, "relative z-10 py-14 sm:py-20")}>
               <p className="eyebrow text-ink-muted">Operating Philosophy</p>
               <h2 className="mt-4 text-3xl font-medium sm:text-4xl lg:text-5xl">How We Architect</h2>
               <ul className="mt-10 grid gap-5 lg:grid-cols-3">
@@ -261,5 +253,45 @@ export default function AboutPage() {
 
       <Footer />
     </div>
+  );
+}
+
+function TeamMemberCard({ member }: { member: TeamMember }) {
+  const initials = member.name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  return (
+    <li className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-transform duration-200 hover:-translate-y-1">
+      <div className="aspect-square w-full overflow-hidden bg-ink">
+        {member.photo ? (
+          <img
+            src={member.photo}
+            alt={`${member.name} - ${member.role} at NetBots`}
+            loading="lazy"
+            width={512}
+            height={512}
+            className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="ink-glow flex size-full items-center justify-center text-ink-foreground">
+            <span className="font-display text-4xl font-medium tracking-wider text-brand">
+              {initials}
+            </span>
+          </div>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <span className="eyebrow text-[0.68rem] text-brand-strong">{member.department}</span>
+        <h3 className="mt-1.5 text-lg font-medium text-foreground">{member.name}</h3>
+        <p className="mt-1 text-sm leading-snug text-muted-foreground">{member.role}</p>
+        {member.bio ? (
+          <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">{member.bio}</p>
+        ) : null}
+      </div>
+    </li>
   );
 }

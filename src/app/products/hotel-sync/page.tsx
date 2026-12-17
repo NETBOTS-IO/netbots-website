@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://netbots.io/images/hotel-sync/1.jpg',
+        url: 'https://netbots.io/images/hotel-sync/dashboard.jpg',
         width: 1200,
         height: 630,
         alt: 'HotelSync Offline PMS Dashboard',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'HotelSync | Best Offline Hotel Management System in Pakistan',
     description: '100% offline desktop Hotel PMS and POS built for hospitality teams in Skardu, Hunza, and across Pakistan.',
     creator: '@thenetbots',
-    images: ['https://netbots.io/images/hotel-sync/1.jpg'],
+    images: ['https://netbots.io/images/hotel-sync/dashboard.jpg'],
   },
 };
 
@@ -68,7 +68,7 @@ export default function HotelSyncPage() {
   ];
 
   const comparisonFeatures = [
-    { name: "Cost & Licensing", ourProduct: "Lifetime option or Rs 4,500/mo", competitor: "Perpetual high monthly fees" },
+    { name: "Licensing Model", ourProduct: "Flexible licensing & lifetime ownership", competitor: "Perpetual high monthly fees" },
     { name: "Internet Resilience", ourProduct: "100% Offline-First (No downtime)", competitor: "Stops working without internet" },
     { name: "Data Privacy", ourProduct: "Local Database (You own your data)", competitor: "Data stored on shared cloud" },
     { name: "Local Network Speed", ourProduct: "Instant 0ms latency on LAN", competitor: "High latency during slow internet" },
@@ -90,11 +90,7 @@ export default function HotelSyncPage() {
         applicationCategory="BusinessApplication"
         operatingSystem="Windows Desktop / LAN"
         url="https://netbots.io/products/hotel-sync"
-        imageUrl="https://netbots.io/images/hotel-sync/1.jpg"
-        offers={{
-          price: "4500",
-          priceCurrency: "PKR"
-        }}
+        imageUrl="https://netbots.io/images/hotel-sync/dashboard.jpg"
       />
       <FAQPageSchema faqs={faqs} />
 

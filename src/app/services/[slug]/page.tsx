@@ -1,141 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { CtaBand, PageHero, container } from "@/components/site/ui";
+import { DarkPanelWatermark } from "@/components/site/NetworkLogoMark";
 import { TechBadge } from "@/components/site/TechBadge";
+import { BtnArrow, CtaBand, Eyebrow, PageHero, btn, container } from "@/components/site/ui";
 import { BreadcrumbListSchema } from "@/components/structured-data/BreadcrumbListSchema";
+import { FAQPageSchema } from "@/components/structured-data/FAQPageSchema";
 import { ProfessionalServiceSchema } from "@/components/structured-data/ProfessionalServiceSchema";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { serviceBySlug, servicesData } from "@/content/servicesData";
 import { cn } from "@/lib/utils";
 
-const serviceData: Record<
-  string,
-  {
-    title: string;
-    metaTitle: string;
-    metaDescription: string;
-    desc: string;
-    stack: string[];
-    approach: string;
-    impact: string;
-  }
-> = {
-  "software-dev": {
-    title: "Custom Web & System Architecture",
-    metaTitle: "Custom Web Development & System Architecture Services | NetBots Pakistan",
-    metaDescription:
-      "NetBots engineers scalable MERN-stack web platforms, PWAs, and enterprise portals with SSR for near-instant load times. Based in Skardu, Gilgit-Baltistan - serving clients globally. Book a free audit.",
-    desc: "Progressive Web Apps (PWAs) and enterprise portals with Server-Side Rendering (SSR) for near-instant load times.",
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Node.js",
-      "Express.js",
-      "PostgreSQL",
-      "MongoDB",
-      "Prisma ORM",
-      "Tailwind CSS",
-      "GraphQL",
-      "Redis",
-    ],
-    approach:
-      "We architect from the ground up, using no templates and no shortcuts. Every system is built for your specific scale, security, and performance requirements using the MERN stack and modern SSR frameworks.",
-    impact:
-      "Higher search rankings, zero user drop-off from lag, and a UI/UX built to convert visitors into customers.",
-  },
-  "ai-automation": {
-    title: "AI Integration & Autonomous Workflows",
-    metaTitle: "AI Automation & Agentic Workflow Services | NetBots Pakistan",
-    metaDescription:
-      "Bespoke AI agents, LLM integrations, and local-first models built for your business. NetBots deploys intelligent automation that runs 24/7 without manual bottlenecks. Book a free AI audit.",
-    desc: "Bespoke AI agents built around your specific business context, from intelligent customer service to automated data pipelines.",
-    stack: [
-      "OpenAI / Claude / Gemini",
-      "LangGraph",
-      "LangChain",
-      "Ollama (Local-First)",
-      "PyTorch",
-      "Python / FastAPI",
-      "RAG & Vector DBs",
-      "n8n / MCP Agents",
-      "Hugging Face",
-    ],
-    approach:
-      "We deploy AI that respects your data. Local-first models process sensitive information without ever routing through third-party providers, which is critical for finance and healthcare clients.",
-    impact:
-      "Drastic reduction in operational overhead; your business runs 24/7 on real-time, data-driven decisions without human bottlenecks.",
-  },
-  marketing: {
-    title: "Data-Driven Digital Marketing",
-    metaTitle: "Data-Driven Digital Marketing & SEO Services | NetBots Pakistan",
-    metaDescription:
-      "Enterprise SEO, precision PPC, and conversion rate optimization engineered to drive measurable revenue. NetBots builds dominant digital footprints in Gilgit-Baltistan and globally.",
-    desc: "Full-funnel SEO, precision PPC, and conversion rate optimization (CRO), mapping complete customer psychology from first click to final conversion.",
-    stack: [
-      "Technical SEO & Schema",
-      "AEO / GEO Optimization",
-      "Google Analytics 4",
-      "Google Search Console",
-      "Google & Meta Ads",
-      "Microsoft Clarity",
-      "Semrush / Ahrefs",
-      "CRO & Funnel Testing",
-    ],
-    approach:
-      "We don't guess; we map. Every campaign is built on customer intent data, deep SERP analysis, and conversion funnel architecture that turns clicks into revenue.",
-    impact:
-      "A predictable, scalable pipeline of qualified leads and a dominant digital footprint in your target market.",
-  },
-  devops: {
-    title: "Secure Infrastructure & DevOps",
-    metaTitle: "Secure Cloud Infrastructure & DevOps Services | NetBots Pakistan",
-    metaDescription:
-      "Docker containerization, Nginx reverse proxies, Linux security hardening, and zero-downtime CI/CD pipelines. NetBots engineers resilient cloud infrastructure.",
-    desc: "Automated SSL deployment, isolated container environments, and robust database management for maximum enterprise uptime.",
-    stack: [
-      "Docker",
-      "Kubernetes",
-      "Nginx",
-      "Linux Hardening",
-      "GitHub Actions CI/CD",
-      "Cloudflare WAF & CDN",
-      "AWS / DigitalOcean",
-      "Terraform",
-    ],
-    approach:
-      "Infrastructure as code, containerized microservices, and hardened security protocols. We build resilient systems engineered to scale seamlessly under heavy traffic.",
-    impact:
-      "Maximum uptime, hardened enterprise data security, and seamless auto-scaling during traffic spikes.",
-  },
-  "ui-ux": {
-    title: "UI/UX Design & Product Strategy",
-    metaTitle: "UI/UX Design & User Experience Engineering | NetBots Pakistan",
-    metaDescription:
-      "Human-centric UI/UX design, interactive prototypes, and design systems built to maximize conversion and user retention. Book a design consultation with NetBots.",
-    desc: "User-centered interface design, interactive design systems, and friction-free user journeys engineered to maximize conversion.",
-    stack: [
-      "Figma",
-      "Design Systems",
-      "Framer Motion",
-      "WCAG 2.2 AA",
-      "Tailwind Architecture",
-      "Interactive Prototyping",
-      "Storybook",
-      "UX Heatmaps & A/B Testing",
-    ],
-    approach:
-      "We combine behavioral psychology with modern aesthetic principles to craft digital interfaces that feel fluid, responsive, and intuitive.",
-    impact:
-      "Higher user engagement, reduced bounce rates, and intuitive workflows that drive customer retention and satisfaction.",
-  },
-};
-
 export async function generateStaticParams() {
-  return Object.keys(serviceData).map((slug) => ({ slug }));
+  return servicesData.map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({
@@ -144,7 +30,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const data = serviceData[slug];
+  const data = serviceBySlug[slug];
 
   if (!data) {
     return {
@@ -181,15 +67,17 @@ export default async function ServicePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const data = serviceData[slug];
+  const data = serviceBySlug[slug];
 
   if (!data) notFound();
+
+  const otherServices = servicesData.filter((s) => s.slug !== slug);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <ProfessionalServiceSchema
         name={data.title}
-        description={data.desc}
+        description={data.heroSubtitle}
         url={`https://netbots.io/services/${slug}`}
       />
       <BreadcrumbListSchema
@@ -199,56 +87,224 @@ export default async function ServicePage({
           { name: data.title, item: `https://netbots.io/services/${slug}` },
         ]}
       />
+      <FAQPageSchema
+        faqs={data.faqs.map((f) => ({
+          question: f.q,
+          answer: f.a,
+        }))}
+      />
       <Header />
 
       <main>
-        <PageHero eyebrow="Service" title={data.title}>
-          <p>{data.desc}</p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {data.stack.map((tech) => (
-              <li key={tech}>
-                <TechBadge name={tech} variant="dark" />
-              </li>
+        <PageHero eyebrow={`Service ${data.number} · ${data.badge}`} title={data.title}>
+          <p>{data.heroSubtitle}</p>
+
+          <dl className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {data.highlights.map((h) => (
+              <div
+                key={h.label}
+                className="rounded-2xl border border-ink-border bg-ink-raised/70 px-4 py-3.5"
+              >
+                <dt className="eyebrow text-[11px] text-ink-muted">{h.label}</dt>
+                <dd className="mt-1 font-display text-lg font-medium text-ink-foreground">
+                  {h.value}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/audit" className={btn.light}>
+              <BtnArrow />
+              Book a Strategy &amp; Architecture Call
+            </Link>
+            <a href="#execution-process" className={btn.outline}>
+              See How We Deliver
+            </a>
+          </div>
         </PageHero>
 
+        {/* Scope & Capabilities */}
         <section className={cn(container, "py-14 sm:py-20")}>
           <Link
             href="/services"
             className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
-            All Services
+            All Services Overview
           </Link>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="card-hover rounded-3xl bg-surface p-8 sm:p-10">
-              <p className="eyebrow text-xs text-brand-strong">Our Approach</p>
-              <p className="mt-4 text-lg leading-relaxed text-foreground">{data.approach}</p>
+          <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <Eyebrow>Scope of Work</Eyebrow>
+              <h2 className="mt-3 text-3xl font-medium sm:text-4xl">{data.capabilitiesTitle}</h2>
+              <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
+                {data.capabilitiesSubtitle}
+              </p>
             </div>
-            <div className="card-hover rounded-3xl bg-ink p-8 text-ink-foreground sm:p-10">
-              <p className="eyebrow text-xs text-brand">Business Impact</p>
-              <p className="mt-4 text-lg leading-relaxed text-ink-muted">{data.impact}</p>
+            <div className="rounded-2xl border border-border bg-surface px-5 py-4 lg:max-w-sm">
+              <p className="eyebrow text-[11px] text-brand-strong">Ideal Fit</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground">{data.idealFor}</p>
             </div>
           </div>
 
-          <div className="mt-8 rounded-3xl border border-border bg-surface p-8 sm:p-10">
-            <p className="eyebrow text-xs text-brand-strong">Tools, Stack &amp; Advanced Frameworks</p>
-            <h2 className="mt-2 text-2xl font-medium text-foreground">
-              Top-Rated Technologies We Use for {data.title}
-            </h2>
-            <div className="mt-5 flex flex-wrap gap-3">
-              {data.stack.map((tech) => (
-                <TechBadge key={tech} name={tech} />
+          <ul className="mt-10 grid gap-5 md:grid-cols-2">
+            {data.capabilities.map((cap, idx) => (
+              <li
+                key={cap.title}
+                className="card-hover rounded-3xl border border-border bg-surface p-7 sm:p-8"
+              >
+                <span className="font-mono text-sm font-medium text-brand-strong">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-3 text-xl font-medium text-foreground">{cap.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{cap.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Step-by-Step Professional Execution Process */}
+        <section id="execution-process" className={cn(container, "pb-14 sm:pb-20")}>
+          <div className="rounded-3xl bg-surface p-7 sm:p-10 lg:p-12">
+            <div className="max-w-3xl">
+              <Eyebrow>Execution Blueprint</Eyebrow>
+              <h2 className="mt-3 text-3xl font-medium sm:text-4xl">{data.processTitle}</h2>
+              <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
+                {data.processSubtitle}
+              </p>
+            </div>
+
+            <ol className="mt-10 space-y-5">
+              {data.process.map((phase) => (
+                <li
+                  key={phase.step}
+                  className="grid gap-6 rounded-2xl border border-border bg-card p-6 shadow-card lg:grid-cols-[12rem_1fr_18rem] lg:items-start lg:p-7"
+                >
+                  <div className="flex items-center gap-3 lg:block">
+                    <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-soft font-mono text-base font-semibold text-brand-strong">
+                      {phase.step}
+                    </span>
+                    <p className="eyebrow text-xs text-muted-foreground lg:mt-3">
+                      {phase.phaseLabel}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-medium text-foreground">{phase.title}</h3>
+                    <p className="mt-2.5 leading-relaxed text-muted-foreground">
+                      {phase.description}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-surface p-4">
+                    <p className="eyebrow text-[11px] text-brand-strong">Key Deliverables</p>
+                    <ul className="mt-2.5 space-y-2 text-sm text-foreground">
+                      {phase.deliverables.map((d) => (
+                        <li key={d} className="flex items-start gap-2">
+                          <CheckCircle2
+                            className="mt-0.5 size-4 shrink-0 text-brand-strong"
+                            aria-hidden="true"
+                          />
+                          <span>{d}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
               ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Business Impact & Technology Stack */}
+        <section className="px-2 sm:px-4">
+          <div className="ink-glow relative overflow-hidden rounded-3xl text-ink-foreground">
+            <DarkPanelWatermark />
+            <div className={cn(container, "relative z-10 grid gap-10 py-14 sm:py-20 lg:grid-cols-2")}>
+              <div>
+                <p className="eyebrow text-brand">Business Impact</p>
+                <h2 className="mt-3 text-3xl font-medium sm:text-4xl">{data.impactTitle}</h2>
+                <ul className="mt-7 space-y-4">
+                  {data.impactPoints.map((point) => (
+                    <li key={point} className="flex items-start gap-3 text-ink-muted">
+                      <CheckCircle2
+                        className="mt-1 size-5 shrink-0 text-brand"
+                        aria-hidden="true"
+                      />
+                      <span className="leading-relaxed">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-2xl border border-ink-border bg-ink-raised/65 p-7">
+                <p className="eyebrow text-xs text-brand">Technology &amp; Tooling</p>
+                <h3 className="mt-2 text-2xl font-medium">
+                  Stack &amp; Platforms Used for {data.shortTitle}
+                </h3>
+                {data.stackNote ? (
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{data.stackNote}</p>
+                ) : null}
+                <div className="mt-5 flex flex-wrap gap-2.5">
+                  {data.tools.map((tech) => (
+                    <TechBadge key={tech} name={tech} variant="dark" />
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
+        {/* Service-Specific FAQs */}
+        <section className={cn(container, "max-w-4xl py-14 sm:py-20")}>
+          <Eyebrow>Questions &amp; Answers</Eyebrow>
+          <h2 className="mt-3 text-3xl font-medium sm:text-4xl">
+            Frequently Asked Questions About {data.shortTitle}
+          </h2>
+          <Accordion type="single" collapsible className="mt-8 rounded-2xl bg-surface px-6">
+            {data.faqs.map((f) => (
+              <AccordionItem key={f.q} value={f.q}>
+                <AccordionTrigger className="py-5 text-left font-display text-lg font-normal">
+                  {f.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-base leading-relaxed text-muted-foreground">
+                  {f.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </section>
+
+        {/* Related Services */}
+        <section className={cn(container, "pb-14 sm:pb-20")}>
+          <Eyebrow>Explore More</Eyebrow>
+          <h2 className="mt-3 text-2xl font-medium sm:text-3xl">Other NetBots Services</h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {otherServices.map((s) => (
+              <li key={s.id}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="card-hover group flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-5"
+                >
+                  <div>
+                    <span className="font-mono text-xs text-brand-strong">{s.number}</span>
+                    <h3 className="mt-2 text-base font-medium text-foreground group-hover:text-brand-strong">
+                      {s.title}
+                    </h3>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-brand-strong">
+                    Explore <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <CtaBand
-          title="Not sure which service fits?"
-          text="Book a free architecture audit and we'll recommend the right approach for your challenge."
+          title={`Ready to launch ${data.shortTitle}?`}
+          text="Book a free architecture and strategy audit. We'll map your goals, recommend the right stack or campaign plan, and outline a clear timeline."
         />
       </main>
 

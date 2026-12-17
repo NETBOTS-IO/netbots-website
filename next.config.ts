@@ -87,6 +87,11 @@ const nextConfig: NextConfig = {
         destination: '/services/devops',
         permanent: true,
       },
+      {
+        source: '/sitemap',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
     ];
   },
 
