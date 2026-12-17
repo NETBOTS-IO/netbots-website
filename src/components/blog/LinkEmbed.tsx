@@ -1,6 +1,7 @@
-import React from 'react';
-import { ExternalLink, Globe, PlayCircle } from 'lucide-react';
-import { YouTubeEmbed, getYouTubeId } from './YouTubeEmbed';
+import React from "react";
+import Link from "next/link";
+import { ArrowUpRight, ExternalLink, Globe, PlayCircle } from "lucide-react";
+import { YouTubeEmbed, getYouTubeId } from "./YouTubeEmbed";
 
 interface LinkEmbedProps {
   url: string;
@@ -8,21 +9,28 @@ interface LinkEmbedProps {
   caption?: string;
 }
 
-function getEmbedTarget(rawUrl: string): { kind: 'youtube' | 'iframe' | 'card'; embedUrl?: string; provider?: string } {
-  if (!rawUrl) return { kind: 'card' };
+function getEmbedTarget(
+  rawUrl: string,
+): { kind: "youtube" | "video" | "iframe" | "card"; embedUrl?: string; provider?: string } {
+  if (!rawUrl) return { kind: "card" };
   const url = rawUrl.trim();
 
   if (getYouTubeId(url)) {
-    return { kind: 'youtube' };
+    return { kind: "youtube" };
+  }
+
+  // Direct video files (.mp4, .webm, .ogg)
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+    return { kind: "video", embedUrl: url };
   }
 
   // Vimeo: https://vimeo.com/123456789
   const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
   if (vimeoMatch) {
     return {
-      kind: 'iframe',
+      kind: "iframe",
       embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
-      provider: 'Vimeo',
+      provider: "Vimeo",
     };
   }
 
@@ -30,9 +38,9 @@ function getEmbedTarget(rawUrl: string): { kind: 'youtube' | 'iframe' | 'card'; 
   const loomMatch = url.match(/loom\.com\/share\/([a-zA-Z0-9]+)/i);
   if (loomMatch) {
     return {
-      kind: 'iframe',
+      kind: "iframe",
       embedUrl: `https://www.loom.com/embed/${loomMatch[1]}`,
-      provider: 'Loom',
+      provider: "Loom",
     };
   }
 
@@ -40,149 +48,133 @@ function getEmbedTarget(rawUrl: string): { kind: 'youtube' | 'iframe' | 'card'; 
   const codepenMatch = url.match(/codepen\.io\/([^/]+)\/pen\/([a-zA-Z0-9]+)/i);
   if (codepenMatch) {
     return {
-      kind: 'iframe',
+      kind: "iframe",
       embedUrl: `https://codepen.io/${codepenMatch[1]}/embed/${codepenMatch[2]}?default-tab=result`,
-      provider: 'CodePen',
+      provider: "CodePen",
     };
   }
 
   // Figma: https://www.figma.com/file/... or /design/...
   if (/figma\.com\/(file|design|proto)\//i.test(url)) {
     return {
-      kind: 'iframe',
+      kind: "iframe",
       embedUrl: `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(url)}`,
-      provider: 'Figma',
+      provider: "Figma",
     };
   }
 
   // Google Maps embed URL
   if (/google\.com\/maps\/embed/i.test(url)) {
     return {
-      kind: 'iframe',
+      kind: "iframe",
       embedUrl: url,
-      provider: 'Google Maps',
+      provider: "Google Maps",
     };
   }
 
-  return { kind: 'card' };
+  return { kind: "card" };
 }
 
 export function LinkEmbed({ url, title, caption }: LinkEmbedProps) {
   if (!url) return null;
   const target = getEmbedTarget(url);
 
-  if (target.kind === 'youtube') {
+  if (target.kind === "youtube") {
     return <YouTubeEmbed url={url} title={title} caption={caption} />;
   }
 
-  if (target.kind === 'iframe' && target.embedUrl) {
+  if (target.kind === "video" && target.embedUrl) {
     return (
-      <figure style={{ margin: '2.25rem 0', width: '100%' }}>
-        <div
-          style={{
-            position: 'relative',
-            paddingBottom: '56.25%',
-            height: 0,
-            overflow: 'hidden',
-            borderRadius: '16px',
-            backgroundColor: '#0b132b',
-            boxShadow: '0 12px 36px rgba(0, 54, 171, 0.08), 0 4px 12px rgba(0,0,0,0.06)',
-            border: '1px solid rgba(0, 54, 171, 0.16)',
-          }}
-        >
+      <figure className="my-8 w-full">
+        <div className="overflow-hidden rounded-2xl border border-border bg-ink-deep shadow-card">
+          <video controls preload="metadata" className="aspect-video w-full">
+            <source src={target.embedUrl} />
+          </video>
+        </div>
+        {caption || title ? (
+          <figcaption className="mt-3 text-center text-sm italic text-muted-foreground">
+            {caption || title}
+          </figcaption>
+        ) : null}
+      </figure>
+    );
+  }
+
+  if (target.kind === "iframe" && target.embedUrl) {
+    return (
+      <figure className="my-8 w-full">
+        <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border bg-ink-deep shadow-card">
           <iframe
             src={target.embedUrl}
             title={title || `${target.provider} Embed`}
             allow="autoplay; fullscreen; picture-in-picture"
             allowFullScreen
             loading="lazy"
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              border: 0,
-            }}
+            className="absolute inset-0 size-full border-0"
           />
         </div>
-        {(caption || title) && (
-          <figcaption
-            style={{
-              marginTop: '0.75rem',
-              textAlign: 'center',
-              fontSize: '0.85rem',
-              color: '#64748b',
-              fontStyle: 'italic',
-            }}
-          >
+        {caption || title ? (
+          <figcaption className="mt-3 text-center text-sm italic text-muted-foreground">
             {caption || title}
           </figcaption>
-        )}
+        ) : null}
       </figure>
     );
   }
 
-  let hostname = url;
+  const trimmedUrl = url.trim();
+  const isInternal = trimmedUrl.startsWith("/") || trimmedUrl.startsWith("https://netbots.io");
+  const internalHref = trimmedUrl.startsWith("https://netbots.io")
+    ? trimmedUrl.replace("https://netbots.io", "") || "/"
+    : trimmedUrl;
+
+  let hostname = trimmedUrl;
   try {
-    hostname = new URL(url).hostname.replace(/^www\./, '');
+    hostname = new URL(trimmedUrl, "https://netbots.io").hostname.replace(/^www\./, "");
   } catch {}
 
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '1rem',
-        margin: '1.75rem 0',
-        padding: '1.1rem 1.35rem',
-        borderRadius: '14px',
-        background: '#f8fafc',
-        border: '1px solid rgba(0, 54, 171, 0.16)',
-        textDecoration: 'none',
-        color: '#0b132b',
-        boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', minWidth: 0 }}>
-        <span
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '40px',
-            height: '40px',
-            borderRadius: '10px',
-            background: 'rgba(0, 54, 171, 0.08)',
-            color: '#0036AB',
-            flexShrink: 0,
-          }}
-        >
-          {/youtube|youtu\.be|vimeo|loom/i.test(url) ? <PlayCircle size={20} /> : <Globe size={20} />}
+  const content = (
+    <>
+      <div className="flex min-w-0 flex-1 items-center gap-3.5">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
+          {/youtube|youtu\.be|vimeo|loom/i.test(trimmedUrl) ? (
+            <PlayCircle className="size-5" aria-hidden="true" />
+          ) : (
+            <Globe className="size-5" aria-hidden="true" />
+          )}
         </span>
-        <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#0036AB' }}>
-            {hostname}
-          </div>
-          <div
-            style={{
-              fontSize: '0.98rem',
-              fontWeight: 700,
-              color: '#0b132b',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {title || caption || url}
-          </div>
+        <div className="min-w-0 flex-1">
+          <p className="eyebrow truncate text-[0.68rem] text-brand-strong">{hostname}</p>
+          <p className="mt-0.5 truncate text-base font-medium text-foreground group-hover:text-brand-strong">
+            {title || trimmedUrl}
+          </p>
+          {caption && title ? (
+            <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{caption}</p>
+          ) : null}
         </div>
       </div>
-      <ExternalLink size={18} style={{ color: '#0036AB', flexShrink: 0 }} aria-hidden="true" />
+      {isInternal ? (
+        <ArrowUpRight className="size-4 shrink-0 text-brand-strong transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+      ) : (
+        <ExternalLink className="size-4 shrink-0 text-brand-strong" aria-hidden="true" />
+      )}
+    </>
+  );
+
+  const cardClass =
+    "group my-6 flex w-full min-w-0 items-center justify-between gap-4 overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-xs transition-colors hover:border-brand-strong/40 hover:bg-card";
+
+  if (isInternal) {
+    return (
+      <Link href={internalHref} className={cardClass}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a href={trimmedUrl} target="_blank" rel="noopener noreferrer" className={cardClass}>
+      {content}
     </a>
   );
 }

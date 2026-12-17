@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 export function getYouTubeId(url: string): string | null {
   if (!url) return null;
@@ -18,71 +18,37 @@ export function YouTubeEmbed({ url, title, caption }: YouTubeEmbedProps) {
 
   if (!videoId) {
     return (
-      <div
-        style={{
-          padding: '1.5rem',
-          background: '#f8fafc',
-          border: '1px dashed #cbd5e1',
-          borderRadius: '12px',
-          color: '#64748b',
-          textAlign: 'center',
-          fontSize: '0.9rem',
-          margin: '2rem 0',
-        }}
-      >
-        Invalid YouTube URL: {url}
+      <div className="my-7 rounded-2xl border border-dashed border-border bg-surface p-5 text-center text-sm text-muted-foreground">
+        Invalid YouTube URL:{" "}
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-brand-strong underline underline-offset-2 break-all"
+        >
+          {url}
+        </a>
       </div>
     );
   }
 
   return (
-    <figure
-      style={{
-        margin: '2.5rem 0',
-        width: '100%',
-      }}
-    >
-      <div
-        style={{
-          position: 'relative',
-          paddingBottom: '56.25%', // 16:9 aspect ratio
-          height: 0,
-          overflow: 'hidden',
-          borderRadius: '16px',
-          backgroundColor: '#09101d',
-          boxShadow: '0 12px 36px rgba(0, 82, 255, 0.08), 0 4px 12px rgba(0,0,0,0.06)',
-          border: '1px solid rgba(0, 82, 255, 0.15)',
-        }}
-      >
+    <figure className="my-8 w-full">
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border bg-ink-deep shadow-card">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
-          title={title || 'Embedded YouTube Video - NetBots Articles'}
+          title={title || "Embedded YouTube Video - NetBots Insights"}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
           loading="lazy"
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            border: 0,
-          }}
+          className="absolute inset-0 size-full border-0"
         />
       </div>
-      {caption && (
-        <figcaption
-          style={{
-            marginTop: '0.75rem',
-            textAlign: 'center',
-            fontSize: '0.85rem',
-            color: '#64748b',
-            fontStyle: 'italic',
-          }}
-        >
-          {caption}
+      {caption || title ? (
+        <figcaption className="mt-3 text-center text-sm italic text-muted-foreground">
+          {caption || title}
         </figcaption>
-      )}
+      ) : null}
     </figure>
   );
 }

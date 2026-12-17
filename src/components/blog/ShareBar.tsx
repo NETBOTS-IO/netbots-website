@@ -1,18 +1,20 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Share2, Check, Link2 } from 'lucide-react';
+import React, { useState } from "react";
+import { Check, Link2, Share2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface ShareBarProps {
   title: string;
   url: string;
+  variant?: "light" | "dark";
 }
 
-export function ShareBar({ title, url }: ShareBarProps) {
+export function ShareBar({ title, url, variant = "light" }: ShareBarProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    if (typeof window !== 'undefined' && navigator.clipboard) {
+    if (typeof window !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
@@ -22,113 +24,64 @@ export function ShareBar({ title, url }: ShareBarProps) {
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
 
+  const pillClass =
+    variant === "dark"
+      ? "rounded-lg border border-ink-border bg-ink-raised/80 px-3 py-1.5 text-xs font-medium text-ink-foreground transition-colors hover:border-brand/60 hover:text-brand"
+      : "rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-brand-strong/40 hover:text-brand-strong";
+
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '0.65rem',
-        flexWrap: 'wrap',
-      }}
-    >
+    <div className="flex flex-wrap items-center gap-2">
       <span
-        style={{
-          fontSize: '0.78rem',
-          fontWeight: 800,
-          textTransform: 'uppercase',
-          letterSpacing: '0.08em',
-          color: '#64748b',
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.35rem',
-          marginRight: '0.25rem',
-        }}
+        className={cn(
+          "mr-1 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider",
+          variant === "dark" ? "text-ink-muted" : "text-muted-foreground",
+        )}
       >
-        <Share2 size={14} /> Share
+        <Share2 className="size-3.5" aria-hidden="true" />
+        <span>Share</span>
       </span>
 
-      {/* LinkedIn */}
       <a
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share on LinkedIn"
-        style={{
-          background: '#f1f5f9',
-          color: '#0a66c2',
-          padding: '0.4rem 0.75rem',
-          borderRadius: '8px',
-          fontSize: '0.8rem',
-          fontWeight: 700,
-          textDecoration: 'none',
-          transition: 'background 0.2s',
-        }}
+        className={pillClass}
       >
         LinkedIn
       </a>
 
-      {/* Twitter / X */}
       <a
         href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share on X"
-        style={{
-          background: '#f1f5f9',
-          color: '#0f172a',
-          padding: '0.4rem 0.75rem',
-          borderRadius: '8px',
-          fontSize: '0.8rem',
-          fontWeight: 700,
-          textDecoration: 'none',
-          transition: 'background 0.2s',
-        }}
+        className={pillClass}
       >
-        X (Twitter)
+        X
       </a>
 
-      {/* WhatsApp */}
       <a
         href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share on WhatsApp"
-        style={{
-          background: '#f0fdf4',
-          color: '#16a34a',
-          border: '1px solid #bbf7d0',
-          padding: '0.4rem 0.75rem',
-          borderRadius: '8px',
-          fontSize: '0.8rem',
-          fontWeight: 700,
-          textDecoration: 'none',
-          transition: 'background 0.2s',
-        }}
+        className={pillClass}
       >
         WhatsApp
       </a>
 
-      {/* Copy Link Button */}
       <button
         type="button"
         onClick={handleCopy}
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.35rem',
-          background: copied ? '#ecfdf5' : '#f8fafc',
-          color: copied ? '#10b981' : '#334155',
-          border: copied ? '1px solid #a7f3d0' : '1px solid #e2e8f0',
-          padding: '0.4rem 0.75rem',
-          borderRadius: '8px',
-          fontSize: '0.8rem',
-          fontWeight: 700,
-          cursor: 'pointer',
-          transition: 'all 0.2s',
-        }}
+        className={cn(
+          pillClass,
+          "inline-flex cursor-pointer items-center gap-1.5",
+          copied && "border-emerald-500/60 text-emerald-400",
+        )}
       >
-        {copied ? <Check size={14} /> : <Link2 size={14} />}
-        <span>{copied ? 'Copied!' : 'Copy Link'}</span>
+        {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Link2 className="size-3.5" aria-hidden="true" />}
+        <span>{copied ? "Copied" : "Copy link"}</span>
       </button>
     </div>
   );

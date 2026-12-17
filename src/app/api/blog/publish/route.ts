@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@sanity/client';
 import { revalidatePath, revalidateTag } from 'next/cache';
+import { normalizePortableText } from '@/components/blog/normalizePortableText';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CORS Headers - attached to EVERY response so local PC scripts never get
@@ -57,74 +58,21 @@ function estimateReadTime(paragraphs: string[]): string {
   return `${minutes} min read`;
 }
 
-/** Parse Markdown-flavoured paragraph array into Sanity PortableText blocks */
+/** Parse Markdown-flavoured paragraph array into normalized Sanity PortableText blocks */
 function markdownToPortableText(paragraphs: string[]): any[] {
-  const body: any[] = [];
   let keyIdx = 1;
+  const rawBlocks = paragraphs
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((text) => ({
+      _key: `b${keyIdx++}`,
+      _type: 'block',
+      style: 'normal',
+      markDefs: [],
+      children: [{ _key: `c${keyIdx++}`, _type: 'span', text }],
+    }));
 
-  for (const p of paragraphs) {
-    const trimmed = p.trim();
-    if (!trimmed) continue;
-
-    if (trimmed.startsWith('### ')) {
-      body.push({
-        _key: `b${keyIdx++}`,
-        _type: 'block',
-        style: 'h3',
-        children: [{ _key: `c${keyIdx++}`, _type: 'span', text: trimmed.replace('### ', '').trim() }],
-      });
-    } else if (trimmed.startsWith('## ')) {
-      body.push({
-        _key: `b${keyIdx++}`,
-        _type: 'block',
-        style: 'h2',
-        children: [{ _key: `c${keyIdx++}`, _type: 'span', text: trimmed.replace('## ', '').trim() }],
-      });
-    } else if (trimmed.startsWith('#### ')) {
-      body.push({
-        _key: `b${keyIdx++}`,
-        _type: 'block',
-        style: 'h4',
-        children: [{ _key: `c${keyIdx++}`, _type: 'span', text: trimmed.replace('#### ', '').trim() }],
-      });
-    } else if (trimmed.startsWith('> ')) {
-      body.push({
-        _key: `b${keyIdx++}`,
-        _type: 'block',
-        style: 'blockquote',
-        children: [{ _key: `c${keyIdx++}`, _type: 'span', text: trimmed.replace(/^>\s*/, '').trim() }],
-      });
-    } else if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-      // Bullet list item
-      body.push({
-        _key: `b${keyIdx++}`,
-        _type: 'block',
-        style: 'normal',
-        listItem: 'bullet',
-        level: 1,
-        children: [{ _key: `c${keyIdx++}`, _type: 'span', text: trimmed.replace(/^[-*]\s+/, '').trim() }],
-      });
-    } else if (/^\d+\.\s/.test(trimmed)) {
-      // Numbered list item
-      body.push({
-        _key: `b${keyIdx++}`,
-        _type: 'block',
-        style: 'normal',
-        listItem: 'number',
-        level: 1,
-        children: [{ _key: `c${keyIdx++}`, _type: 'span', text: trimmed.replace(/^\d+\.\s+/, '').trim() }],
-      });
-    } else {
-      body.push({
-        _key: `b${keyIdx++}`,
-        _type: 'block',
-        style: 'normal',
-        children: [{ _key: `c${keyIdx++}`, _type: 'span', text: trimmed }],
-      });
-    }
-  }
-
-  return body;
+  return normalizePortableText(rawBlocks);
 }
 
 /** Validate API key from header locations only (fail-closed in production) */

@@ -13,10 +13,9 @@ const nav = [
   { href: "/services", label: "Services" },
   { href: "/products", label: "Products" },
   { href: "/portfolio", label: "Portfolio" },
+  { href: "/blog", label: "Insights" },
   { href: "/training", label: "Training" },
-  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
-  { href: "/faq", label: "FAQ" },
 ] as const;
 
 export function Header() {
@@ -45,9 +44,11 @@ export function Header() {
     "/terms",
     "/refund",
     "/cookies",
-    "/sitemap",
   ]);
-  const hasDarkHero = darkHeroRoutes.has(pathname) || (pathname.startsWith("/services/") && pathname.split("/").length === 3);
+  const hasDarkHero =
+    darkHeroRoutes.has(pathname) ||
+    (pathname.startsWith("/services/") && pathname.split("/").length === 3) ||
+    (pathname.startsWith("/blog/") && pathname.split("/").length === 3);
   const isLightTopPage = !hasDarkHero;
 
   useEffect(() => {

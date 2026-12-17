@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { caseStudies } from "@/content/case-studies";
+import { aiBotVariants, caseStudies, portfolioProjects } from "@/content/case-studies";
 import {
   aboutFaqs,
   company,
@@ -85,6 +85,20 @@ ${faqText}`;
     )
     .join("\n");
 
+  const portfolioSection = portfolioProjects
+    .map(
+      (p) =>
+        `- **${p.client} (${p.category} - ${p.projectType}):** ${p.summary} Solution: ${p.solution} Impact: ${p.impact}`,
+    )
+    .join("\n");
+
+  const botsSection = aiBotVariants
+    .map(
+      (b) =>
+        `- **${b.title} (${b.subtitle}):** ${b.description} Capabilities: ${b.capabilities.join("; ")}.`,
+    )
+    .join("\n");
+
   const allFaqs = [...faqs, ...aboutFaqs]
     .map((f) => `- **Q:** ${f.q}\n  **A:** ${f.a}`)
     .join("\n");
@@ -139,9 +153,16 @@ ${techSection}
 
 ---
 
-## Selected Case Studies
+## Selected Case Studies & Client Portfolio
 
+### Flagship Case Studies
 ${caseStudiesSection}
+
+### Detailed Client Projects
+${portfolioSection}
+
+### AI Bot Variants Built by NetBots
+${botsSection}
 
 ---
 

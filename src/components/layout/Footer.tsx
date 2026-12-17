@@ -147,7 +147,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/blog" className={linkClass}>
-                  Engineering Blog
+                  Insights &amp; Articles
                 </Link>
               </li>
               <li>

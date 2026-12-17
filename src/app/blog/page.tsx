@@ -15,7 +15,7 @@ export default async function BlogPage() {
       <BreadcrumbListSchema
         items={[
           { name: "Home", item: "https://netbots.io" },
-          { name: "Blog", item: "https://netbots.io/blog" },
+          { name: "Insights", item: "https://netbots.io/blog" },
         ]}
       />
       <Header />
